@@ -1,0 +1,255 @@
+/* Clínica Ranieri · opção A (Filme) · o que as páginas da opção A dividem, além de base.css
+   Mesma grade, mesma letra, mesma escala de espaço. Cada tipo de página tem a sua composição,
+   mas toda página abre com uma cena em tela cheia e todo texto começa na margem da grade. */
+
+/* ---------- Passagem entre páginas: a página troca devagar e a foto de entrada funde na seguinte ---------- */
+@view-transition { navigation: auto; }
+.topo { view-transition-name: topo; }
+.entrada .cena__fundo { view-transition-name: entrada; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .45s; animation-timing-function: cubic-bezier(.22, .7, .16, 1); }
+::view-transition-group(entrada) { animation-duration: .7s; animation-timing-function: cubic-bezier(.22, .7, .16, 1); }
+
+/* ---------- Pular para o conteúdo ---------- */
+.pular {
+  position: fixed; left: var(--borda); top: 12px; z-index: 40;
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px;
+  background: var(--champanhe); color: var(--obsidiana);
+  font: 500 11px/1 var(--sans); letter-spacing: .2em; text-transform: uppercase;
+  transform: translateY(-200%); transition: transform .3s var(--calma);
+}
+.pular:focus { transform: none; }
+
+/* a página em que a pessoa está, no menu */
+.menu__lista a[aria-current="page"] { color: var(--champanhe); }
+
+/* quebra de linha que só vale no celular, para cada linha do título caber inteira */
+.quebra { display: none; }
+
+/* ---------- Primeira tela das páginas internas ---------- */
+.entrada .display { max-width: 100%; }
+.trilha { grid-column: 1 / -1; margin-bottom: var(--e4); font: 400 11px/1.4 var(--sans); letter-spacing: .2em; text-transform: uppercase; color: var(--apoio); }
+.trilha a { transition: color .3s var(--calma); }
+.trilha a:hover, .trilha a:focus-visible { color: var(--marfim); }
+.trilha span[aria-current] { color: var(--marfim); }
+.entrada .bloco .legal { color: var(--texto); }
+
+/* ---------- Leitura: uma coluna só, colunas 1 a 7, um trecho embaixo do outro ---------- */
+.leitura { padding-block: var(--secao); }
+.leitura > * { grid-column: 1 / span 7; }
+.trecho + .trecho { margin-top: var(--e7); }
+.trecho > .display { text-wrap: balance; }
+.trecho > * + * { margin-top: var(--e2); }
+.trecho > .display + * { margin-top: var(--e4); }
+.trecho p { max-width: 34em; }
+.trecho .destaque { max-width: 28em; }
+
+/* lista curta em duas colunas, tirada do próprio texto (o que entra, o que a gente acompanha) */
+.itens { columns: 2; column-gap: var(--calha); max-width: 34em; }
+.itens li {
+  break-inside: avoid;
+  padding-block: var(--e2); box-shadow: inset 0 1px 0 var(--fio);
+  font: 400 var(--t-destaque)/1.35 var(--serif); letter-spacing: .01em; color: var(--marfim);
+}
+.trecho > .itens + p { margin-top: var(--e4); }
+
+/* ---------- Pausa: fotografia de borda a borda, sem texto, no meio da leitura ---------- */
+.pausa { aspect-ratio: 21 / 9; }
+
+/* ---------- Lista com explicação: o item em Forum e, logo abaixo, a frase que o explica ---------- */
+.explica { grid-column: 1 / -1; margin-top: var(--e6); }
+.explica b { display: block; font: 400 var(--t-destaque)/1.35 var(--serif); letter-spacing: .01em; color: var(--marfim); }
+.explica span { display: block; margin-top: var(--e1); max-width: 40em; }
+
+/* ---------- As outras frentes, no pé das páginas de serviço ---------- */
+.outras .linhas { grid-column: 1 / -1; margin-top: var(--e5); }
+.outras .linhas a { font: 400 var(--t-destaque)/1.4 var(--serif); letter-spacing: .01em; color: var(--marfim); }
+.outras .linhas a:hover, .outras .linhas a:focus-visible { color: var(--champanhe); }
+
+/* ---------- Fecho: a assinatura da marca, com a frase da página ---------- */
+.fecho__titulo {
+  margin-top: var(--e5); max-width: 17em;
+  font: 400 var(--t-titulo)/1.1 var(--serif); text-transform: uppercase; letter-spacing: var(--rastro);
+  color: var(--marfim); text-wrap: balance;
+}
+.fecho__texto { margin-top: var(--e3); max-width: 32em; }
+
+/* ---------- Método: a fotografia fica parada à direita e troca a cada momento do texto ---------- */
+.metade { align-items: start; background: rgb(var(--tinta)); }
+.metade__textos { grid-column: 1 / span 5; grid-row: 1; }
+.metade__passo {
+  min-height: 100svh;
+  display: flex; flex-direction: column; justify-content: center;
+  padding-block: var(--e7);
+}
+.metade__passo > * + * { margin-top: var(--e2); }
+.metade__passo > .display + * { margin-top: var(--e4); }
+.metade__passo p { max-width: 32em; }
+.metade__foto-cel { display: none; }
+.metade__fotos {
+  grid-column: 7 / -1; grid-row: 1;
+  position: sticky; top: 0; height: 100svh;
+  margin-right: calc(var(--borda) * -1);
+  overflow: hidden; background: var(--noite);
+}
+.metade__fotos img {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+  opacity: 0; transform: scale(1.03);
+  transition: opacity 1.1s var(--calma), transform 2.4s var(--calma);
+}
+.metade__fotos img.ativa { opacity: 1; transform: none; }
+
+/* ---------- O médico: as quatro frases acendem uma de cada vez enquanto a tela rola ---------- */
+.quatro { position: relative; background: var(--noite); }
+.quatro__palco { min-height: 100svh; align-content: center; padding-block: var(--secao); }
+.quatro__lista { grid-column: 1 / -1; }
+.quatro__lista li + li { margin-top: var(--e5); }
+.quatro__lista b { display: block; font: 400 var(--t-abertura)/1.04 var(--serif); text-transform: uppercase; letter-spacing: var(--rastro); color: var(--marfim); }
+.quatro__lista span { display: block; margin-top: var(--e2); max-width: 30em; }
+.quatro__marcos { display: none; }
+.quatro.anima { height: 340svh; }
+.quatro.anima .quatro__palco { position: sticky; top: 0; height: 100svh; min-height: 0; padding-block: var(--barra) 0; }
+.quatro.anima .quatro__marcos { display: block; position: absolute; inset: 0; pointer-events: none; }
+.quatro__marcos i { position: absolute; left: 0; width: 1px; height: 70svh; }
+.quatro__marcos i:nth-child(1) { top: 50svh; }
+.quatro__marcos i:nth-child(2) { top: 120svh; }
+.quatro__marcos i:nth-child(3) { top: 190svh; }
+.quatro__marcos i:nth-child(4) { top: 260svh; }
+.quatro.anima li { opacity: .16; transition: opacity .9s var(--calma); }
+.quatro.anima li.acesa { opacity: 1; }
+
+/* ---------- Serviços: a lista das frentes; a foto da frente aparece atrás dela ---------- */
+.indice { position: relative; isolation: isolate; overflow: hidden; min-height: 100svh; align-content: center; padding-block: var(--secao); background: rgb(var(--tinta)); }
+.indice__fundos { position: absolute; inset: 0; z-index: -1; }
+.indice__fundos img {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+  opacity: 0; transform: scale(1.04);
+  transition: opacity .9s var(--calma), transform 2s var(--calma);
+}
+.indice__fundos img.ativa { opacity: .5; transform: none; }
+.indice__fundos::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(var(--tinta), .72) 0, rgba(var(--tinta), .3) 70%); }
+.indice__lista { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; }
+.indice__lista li { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; }
+.indice__lista li { box-shadow: inset 0 1px 0 var(--fio); }
+.indice__lista li:last-child { box-shadow: inset 0 1px 0 var(--fio), inset 0 -1px 0 var(--fio); }
+.indice__item { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; padding-block: var(--e5); }
+.indice__foto { display: none; }
+.indice__nome {
+  grid-column: 1 / -1; font: 400 var(--t-titulo)/1.08 var(--serif); text-transform: uppercase; letter-spacing: var(--rastro);
+  color: var(--marfim); transition: color .35s var(--calma);
+}
+.indice__desc { grid-column: 1 / span 6; margin-top: var(--e3); max-width: 34em; }
+.indice__ver {
+  grid-column: 1 / -1; justify-self: start; margin-top: var(--e3);
+  position: relative; padding-bottom: 10px;
+  font: 500 11px/1 var(--sans); letter-spacing: .2em; text-transform: uppercase; color: var(--marfim);
+}
+.indice__ver::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--champanhe); transform-origin: left; transition: transform .6s var(--calma); }
+.indice__item:hover .indice__nome, .indice__item:focus-visible .indice__nome, .indice__item.ativa .indice__nome { color: var(--champanhe); }
+.indice__item:hover .indice__ver::after, .indice__item:focus-visible .indice__ver::after { transform: scaleX(.35); }
+
+/* ---------- Atendimento: os passos do atendimento e as perguntas ---------- */
+.passos { grid-column: 1 / span 8; margin-top: var(--e6); }
+.passos li { padding-block: var(--e4); box-shadow: inset 0 1px 0 var(--fio); }
+.passos li:last-child { box-shadow: inset 0 1px 0 var(--fio), inset 0 -1px 0 var(--fio); }
+.passos h3 { font: 400 var(--t-destaque)/1.35 var(--serif); letter-spacing: .01em; color: var(--marfim); }
+.passos p { margin-top: var(--e2); max-width: 36em; }
+
+.perguntas { grid-column: 1 / span 8; margin-top: var(--e6); }
+.perguntas details { box-shadow: inset 0 1px 0 var(--fio); }
+.perguntas details:last-child { box-shadow: inset 0 1px 0 var(--fio), inset 0 -1px 0 var(--fio); }
+.perguntas summary {
+  position: relative; display: block; cursor: pointer; list-style: none;
+  padding: var(--e3) var(--e6) var(--e3) 0;
+  font: 400 var(--t-destaque)/1.35 var(--serif); letter-spacing: .01em; color: var(--marfim);
+  transition: color .3s var(--calma);
+}
+.perguntas summary::-webkit-details-marker { display: none; }
+.perguntas summary::before, .perguntas summary::after {
+  content: ''; position: absolute; right: 4px; top: 50%; width: 15px; height: 1px; background: var(--champanhe);
+  transition: transform .4s var(--calma);
+}
+.perguntas summary::after { transform: rotate(90deg); }
+.perguntas details[open] summary::after { transform: rotate(0deg); }
+.perguntas summary:hover { color: var(--champanhe); }
+.perguntas details p { padding-bottom: var(--e4); max-width: 36em; }
+
+/* ---------- Home: o Instagram dele, mais leve que os vídeos do site ---------- */
+.insta { padding-block: var(--secao); }
+.insta__feed { grid-column: 1 / -1; margin-top: var(--e6); }
+.insta__lista { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--calha); }
+.insta__lista li { aspect-ratio: 9 / 16; background: var(--noite); overflow: hidden; }
+.insta__lista a { display: block; height: 100%; }
+.insta__lista img { width: 100%; height: 100%; object-fit: cover; opacity: .86; transition: opacity .4s var(--calma); }
+.insta__lista a:hover img, .insta__lista a:focus-visible img { opacity: 1; }
+.insta .nota { grid-column: 1 / -1; margin-top: var(--e3); }
+
+/* ---------- Rodapé: quatro colunas, e a linha legal com a assinatura da Vitamina ---------- */
+.rodape { padding-bottom: var(--e5); }
+.rodape__legal { align-items: center; }
+.rodape__legal .vitamina { color: var(--marfim); }
+
+/* ---------- Agendar, sempre à mão no celular ---------- */
+.agendar-fixo { display: none; }
+
+/* ---------- Telas menores ---------- */
+@media (max-width: 860px) {
+  .quebra { display: inline; }
+  .leitura { padding-block: var(--e7); }
+  .leitura > * { grid-column: 1 / -1; }
+  .trecho + .trecho { margin-top: var(--e6); }
+  .pausa { aspect-ratio: 4 / 5; }
+  /* a primeira tela das páginas internas fica embaixo do cabeçalho: o alto volta a escurecer */
+  .cena.entrada::after {
+    background:
+      linear-gradient(0deg, rgba(var(--tinta), .92) 0, rgba(var(--tinta), .66) 34%, rgba(var(--tinta), 0) 64%),
+      linear-gradient(180deg, rgba(var(--tinta), .6) 0, rgba(var(--tinta), 0) 24%);
+  }
+
+  .metade__fotos { display: none; }
+  .metade__textos { grid-column: 1 / -1; }
+  .metade__passo { min-height: 0; padding-block: 0 var(--e7); }
+  .metade__passo:first-child { padding-top: 0; }
+  .metade__foto-cel { display: block; aspect-ratio: 4 / 5; margin: 0 calc(var(--borda) * -1) var(--e5); }
+  .metade__passo > .metade__foto-cel + * { margin-top: 0; }
+
+  .quatro.anima { height: 330svh; }
+  .quatro__lista li + li { margin-top: var(--e4); }
+  .quatro__lista b { font-size: clamp(28px, 8.2vw, 40px); line-height: 1.06; }
+
+  .indice { min-height: 0; padding-block: var(--e7); }
+  .indice__fundos { display: none; }
+  .indice__item { display: block; padding-block: 0 var(--e6); }
+  .indice__lista li, .indice__lista li:last-child { box-shadow: none; }
+  .indice__lista li + li { margin-top: 0; }
+  .indice__foto { display: block; aspect-ratio: 4 / 3; margin: 0 calc(var(--borda) * -1) var(--e4); }
+  .indice__nome, .indice__desc { display: block; }
+  .indice__ver { display: inline-block; }
+  .indice__nome { font-size: clamp(22px, 6.4vw, 32px); line-height: 1.12; }
+
+  .passos, .perguntas { grid-column: 1 / -1; }
+
+  .insta__lista { display: flex; gap: var(--e2); overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: calc(var(--borda) * -1); padding-inline: var(--borda); scroll-padding-inline: var(--borda); scrollbar-width: none; }
+  .insta__lista::-webkit-scrollbar { display: none; }
+  .insta__lista li { flex: 0 0 44vw; scroll-snap-align: start; }
+
+  .rodape__legal { flex-direction: column; align-items: flex-start; }
+
+  .agendar-fixo {
+    display: block; position: fixed; left: 0; right: 0; bottom: 0; z-index: 20;
+    padding: 12px var(--borda) calc(12px + env(safe-area-inset-bottom));
+    background: rgba(20, 23, 31, .94); box-shadow: 0 -1px 0 var(--fio);
+    transform: translateY(110%); transition: transform .5s var(--calma);
+  }
+  .agendar-fixo .btn { width: 100%; }
+  .agendar-fixo.visivel { transform: none; }
+  .menu-aberto .agendar-fixo { transform: translateY(110%); }
+}
+@media (max-width: 420px) {
+  .itens { columns: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+  .metade__fotos img, .indice__fundos img { transition: none; transform: none; }
+  .agendar-fixo { transition: none; }
+}

@@ -1,0 +1,118 @@
+{
+ "username": "dr.ranieri",
+ "exemplo": true,
+ "posts": [
+  {
+   "id": "01",
+   "permalink": "https://www.instagram.com/dr.ranieri/",
+   "mediaType": "VIDEO",
+   "isReel": true,
+   "thumbnailUrl": "reel-01.jpg",
+   "caption": "O que causa a vontade de doce no fim do dia?"
+  },
+  {
+   "id": "02",
+   "permalink": "https://www.instagram.com/dr.ranieri/",
+   "mediaType": "VIDEO",
+   "isReel": true,
+   "thumbnailUrl": "reel-02.jpg",
+   "caption": "Por que fazer dieta é simples e emagrecer é difícil?"
+  },
+  {
+   "id": "03",
+   "permalink": "https://www.instagram.com/dr.ranieri/",
+   "mediaType": "VIDEO",
+   "isReel": true,
+   "thumbnailUrl": "reel-03.jpg",
+   "caption": "Dormir mal engorda?"
+  },
+  {
+   "id": "04",
+   "permalink": "https://www.instagram.com/dr.ranieri/",
+   "mediaType": "VIDEO",
+   "isReel": true,
+   "thumbnailUrl": "reel-04.jpg",
+   "caption": "Estresse engorda?"
+  },
+  {
+   "id": "05",
+   "permalink": "https://www.instagram.com/dr.ranieri/",
+   "mediaType": "VIDEO",
+   "isReel": true,
+   "thumbnailUrl": "reel-05.jpg",
+   "caption": "Primeira consulta: quais exames entram na investigação?"
+  },
+  {
+   "id": "06",
+   "permalink": "https://www.instagram.com/dr.ranieri/",
+   "mediaType": "VIDEO",
+   "isReel": true,
+   "thumbnailUrl": "reel-06.jpg",
+   "caption": "Resultado dentro da referência significa que está tudo bem?"
+  },
+  {
+   "id": "07",
+   "permalink": "https://www.instagram.com/dr.ranieri/",
+   "mediaType": "VIDEO",
+   "isReel": true,
+   "thumbnailUrl": "reel-07.jpg",
+   "caption": "Tireoide e ganho de peso: qual é a relação?"
+  },
+  {
+   "id": "08",
+   "permalink": "https://www.instagram.com/dr.ranieri/",
+   "mediaType": "VIDEO",
+   "isReel": true,
+   "thumbnailUrl": "reel-08.jpg",
+   "caption": "Bioimpedância: o que ela mede além do peso?"
+  },
+  {
+   "id": "10",
+   "permalink": "https://www.instagram.com/dr.ranieri/",
+   "mediaType": "VIDEO",
+   "isReel": true,
+   "thumbnailUrl": "reel-10.jpg",
+   "caption": "Reposição hormonal engorda?"
+  },
+  {
+   "id": "11",
+   "permalink": "https://www.instagram.com/dr.ranieri/",
+   "mediaType": "VIDEO",
+   "isReel": true,
+   "thumbnailUrl": "reel-11.jpg",
+   "caption": "Lipedema ou gordura comum: como diferenciar?"
+  },
+  {
+   "id": "12",
+   "permalink": "https://www.instagram.com/dr.ranieri/",
+   "mediaType": "VIDEO",
+   "isReel": true,
+   "thumbnailUrl": "reel-12.jpg",
+   "caption": "Por que a gordura do lipedema não sai com dieta?"
+  },
+  {
+   "id": "13",
+   "permalink": "https://www.instagram.com/dr.ranieri/",
+   "mediaType": "VIDEO",
+   "isReel": true,
+   "thumbnailUrl": "reel-13.jpg",
+   "caption": "Pernas que engordam e tronco que não: pode ser lipedema?"
+  },
+  {
+   "id": "14",
+   "permalink": "https://www.instagram.com/dr.ranieri/",
+   "mediaType": "VIDEO",
+   "isReel": true,
+   "thumbnailUrl": "reel-14.jpg",
+   "caption": "Lipedema tem tratamento clínico?"
+  },
+  {
+   "id": "15",
+   "permalink": "https://www.instagram.com/dr.ranieri/",
+   "mediaType": "VIDEO",
+   "isReel": true,
+   "thumbnailUrl": "reel-15.jpg",
+   "caption": "Lipedema e hormônio: qual é a relação?"
+  }
+ ]
+}

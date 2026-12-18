@@ -332,6 +332,17 @@ p { text-wrap: pretty; }
   padding-top: var(--e3); box-shadow: inset 0 1px 0 var(--fio);
 }
 
+/* ---------- Assinatura da Vitamina (rodapé de todas as páginas) ----------
+   O "vitamina." é o mesmo desenho do site da agência (Inter Tight 800, entreletra -0,05em),
+   vetorizado em ../assets/marca/vitamina.svg e colado em linha no rodapé para herdar a cor. */
+.vitamina {
+  display: inline-flex; align-items: center; gap: 10px;
+  font: 400 11px/1 var(--sans); letter-spacing: .04em;
+  color: inherit; opacity: .75; transition: opacity .3s var(--calma);
+}
+.vitamina:hover, .vitamina:focus-visible { opacity: 1; }
+.vitamina__marca { display: block; width: 68px; height: auto; }
+
 /* ---------- Telas menores ---------- */
 @media (max-width: 960px) {
   .topo__nav { display: none; }

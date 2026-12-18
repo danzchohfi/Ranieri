@@ -3,11 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Clínica Ranieri · Home do site, três opções</title>
+<title>Clínica Ranieri · O site em três versões</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="assets/marca/simbolo-champanhe.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Forum&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/base.css?v=16">
+<link rel="stylesheet" href="assets/base.css?v=20">
 <style>
 /* Página de apresentação: não faz parte do site. Usa a mesma grade e a mesma escala das opções. */
 .mostra { padding: var(--e6) var(--borda) var(--e8); }
@@ -34,6 +36,8 @@
 .opcao__texto h2 { font: 400 var(--t-destaque)/1.3 var(--serif); letter-spacing: .01em; color: var(--marfim); }
 .opcao__texto p { margin-top: var(--e2); }
 .opcao__texto .btn { margin-top: var(--e4); }
+.opcao__paginas { margin-top: var(--e3); display: flex; flex-wrap: wrap; column-gap: var(--e3); row-gap: var(--e1); list-style: none; padding: 0; }
+.opcao__paginas a { font-size: 14px; color: inherit; text-underline-offset: 4px; }
 
 .notas { max-width: 46rem; margin-top: var(--e8); }
 .notas h2 { font: 400 var(--t-destaque)/1.3 var(--serif); letter-spacing: .01em; color: var(--marfim); }
@@ -52,48 +56,68 @@
 
   <header class="mostra__topo">
     <img src="assets/marca/logo-marfim.png" alt="Clínica Ranieri" width="116" height="94">
-    <h1 class="display"><span>A home do site,</span><span>em três opções</span></h1>
-    <p>As três usam o texto da direção de marca, as cores e as fontes do manual, e só fotografia e vídeo reais do Dr. Ranieri. As fotografias são as do ensaio no consultório. O que muda de uma para a outra é a primeira tela: um vídeo, uma página clara, um retrato que acompanha a leitura.</p>
+    <h1 class="display"><span>O site completo,</span><span>em três versões</span></h1>
+    <p>As três usam o mesmo texto, escrito a partir da direção de marca, as cores e as fontes do manual, e só fotografia e vídeo reais do Dr. Ranieri. Cada uma tem a home e as páginas internas: o método, o médico, os serviços e o atendimento. O que muda é a linguagem: um filme escuro, uma revista clara, uma visita à clínica.</p>
   </header>
 
   <article class="opcao">
-    <a class="opcao__janela" href="opcao-a.html" aria-label="Abrir a opção A, Filme">
-      <iframe src="opcao-a.html?miniatura&v=16" title="Miniatura da opção A" tabindex="-1"></iframe>
+    <a class="opcao__janela" href="a/" aria-label="Abrir a versão A, Filme">
+      <iframe src="a/?miniatura&v=20" title="Miniatura da versão A" tabindex="-1" loading="lazy"></iframe>
     </a>
     <div class="opcao__texto">
       <h2>A · Filme</h2>
-      <p>A primeira tela é um vídeo de fundo em tela cheia, como na Clinique La Prairie, com um véu escuro por cima para a frase ler. Depois, cenas de fotografia em tela cheia alternam com texto e fotografia lado a lado, e um carrossel com os vídeos do médico.</p>
-      <a class="btn btn--fio" href="opcao-a.html">Abrir a opção A</a>
+      <p>Escura e cinematográfica, na linha da Clinique La Prairie. A home abre com o vídeo de fundo em tela cheia; cada página interna abre com uma cena de fotografia e segue no mesmo ritmo, uma ideia por tela. É a versão principal.</p>
+      <a class="btn btn--fio" href="a/">Abrir a versão A</a>
+      <ul class="opcao__paginas">
+        <li><a href="a/metodo.html">O método</a></li>
+        <li><a href="a/medico.html">O médico</a></li>
+        <li><a href="a/servicos.html">Serviços</a></li>
+        <li><a href="a/atendimento.html">Atendimento</a></li>
+      </ul>
     </div>
   </article>
 
   <article class="opcao">
-    <a class="opcao__janela" href="opcao-b.html" aria-label="Abrir a opção B, Clara">
-      <iframe src="opcao-b.html?miniatura&v=16" title="Miniatura da opção B" tabindex="-1"></iframe>
+    <a class="opcao__janela" href="b/" aria-label="Abrir a versão B, Clara">
+      <iframe src="b/?miniatura&v=20" title="Miniatura da versão B" tabindex="-1" loading="lazy"></iframe>
     </a>
     <div class="opcao__texto">
       <h2>B · Clara</h2>
-      <p>A página inteira em papel calcário, com texto escuro. A primeira tela é a frase centrada, como a capa da referência, com uma faixa larga de fotografia logo abaixo. Daí para baixo, texto e fotografia seguem a mesma margem.</p>
-      <a class="btn btn--fio" href="opcao-b.html">Abrir a opção B</a>
+      <p>Papel calcário e texto escuro, como uma revista. A primeira tela é a fotografia horizontal dele em destaque. As páginas internas são compostas como matérias: o método é um artigo, o médico é um perfil, os serviços são um sumário.</p>
+      <a class="btn btn--fio" href="b/">Abrir a versão B</a>
+      <ul class="opcao__paginas">
+        <li><a href="b/metodo.html">O método</a></li>
+        <li><a href="b/medico.html">O médico</a></li>
+        <li><a href="b/servicos.html">Serviços</a></li>
+        <li><a href="b/atendimento.html">Atendimento</a></li>
+      </ul>
     </div>
   </article>
 
   <article class="opcao">
-    <a class="opcao__janela" href="opcao-c.html" aria-label="Abrir a opção C, Retrato">
-      <iframe src="opcao-c.html?miniatura&v=16" title="Miniatura da opção C" tabindex="-1"></iframe>
+    <a class="opcao__janela" href="c/" aria-label="Abrir a versão C, Clínica">
+      <iframe src="c/?miniatura&v=20" title="Miniatura da versão C" tabindex="-1" loading="lazy"></iframe>
     </a>
     <div class="opcao__texto">
-      <h2>C · Retrato</h2>
-      <p>A primeira tela é uma fotografia: o médico na sala dele ocupa a coluna da direita, de cima a baixo, e a frase fica à esquerda. A fotografia acompanha a leitura e troca a cada assunto, sempre do mesmo lado. No meio, o vídeo atravessa a grade.</p>
-      <a class="btn btn--fio" href="opcao-c.html">Abrir a opção C</a>
+      <h2>C · Clínica</h2>
+      <p>A clínica em primeiro plano, com foco em vídeo. A primeira tela é um vídeo produzido a partir das fotografias horizontais, com a marca; a home é uma visita ao espaço, e o site ganha uma página só da clínica.</p>
+      <a class="btn btn--fio" href="c/">Abrir a versão C</a>
+      <ul class="opcao__paginas">
+        <li><a href="c/clinica.html">A clínica</a></li>
+        <li><a href="c/metodo.html">O método</a></li>
+        <li><a href="c/medico.html">O médico</a></li>
+        <li><a href="c/servicos.html">Serviços</a></li>
+        <li><a href="c/atendimento.html">Atendimento</a></li>
+      </ul>
     </div>
   </article>
 
   <section class="notas">
     <h2>O que ainda é provisório</h2>
-    <p>O vídeo de fundo da opção A e os trechos do carrossel saíram de um vídeo do Dr. Ranieri que já está aprovado, o da reposição hormonal. Ele foi gravado em pé: para a tela larga o quadro foi aproximado e completado à esquerda com o próprio fundo, desfocado. O microfone de lapela aparece. No site final entra o material gravado para isso.</p>
-    <p>As fotografias são todas do ensaio dele no consultório. Nenhuma imagem foi gerada. No carrossel os títulos são de vídeos dele, mas todos os cartões tocam trechos do mesmo vídeo.</p>
-    <p>O texto é o da página 22 da direção de marca. O telefone é o fictício do manual e os botões de agendar ainda não levam ao WhatsApp.</p>
+    <p>Os vídeos do médico que tocam no site saíram de um vídeo dele que já está aprovado, o da reposição hormonal. No site final entram os vídeos escolhidos para isso.</p>
+    <p>O bloco do Instagram mostra as capas dos Reels aprovados como exemplo. Ele passa a trazer as publicações mais recentes do perfil sozinho quando a conta do Dr. Ranieri for ligada a um serviço de feed.</p>
+    <p>Na versão C, os blocos cinza marcam onde entram as cenas da clínica gravadas em novembro.</p>
+    <p>O telefone é o fictício do manual, o endereço completo ainda não está no site e a política de privacidade ainda não tem página. As páginas estão marcadas para o Google não indexar enquanto forem modelo.</p>
   </section>
 
 </main>
