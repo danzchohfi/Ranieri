@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clínica Ranieri · Home, opção C (Clara)</title>
+<meta name="description" content="Clínica Ranieri, no Itaim, em São Paulo. Um médico acompanhando você, do primeiro exame ao resultado.">
+<script>document.documentElement.className += ' js';</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Forum&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/base.css?v=12">
+<style>
+/* Opção C · Clara
+   A página inteira em papel calcário, com texto em obsidiana (o manual não deixa champanhe nem névoa sobre o calcário).
+   A primeira tela é a frase centrada, como na capa da referência, e logo abaixo uma faixa larga de fotografia
+   que vai até o pé da tela. Daí para baixo, tudo volta para a coluna 1. */
+
+.clara {
+  --texto: rgba(20, 23, 31, .8);
+  --apoio: rgba(20, 23, 31, .62);
+  --fio: rgba(20, 23, 31, .18);
+  background: var(--calcario); color: var(--texto); font-weight: 400;
+}
+.clara .display, .clara .destaque, .clara .nome b, .clara .assinatura__frase,
+.clara .linhas li, .clara .linhas a { color: var(--obsidiana); }
+.clara .btn { background: var(--obsidiana); color: var(--marfim); }
+.clara .btn:hover { background: var(--noite); }
+.clara .elo { color: var(--obsidiana); }
+.clara .elo::after, .clara .linhas--links a::after { background: var(--obsidiana); }
+.clara .linhas--links a:hover, .clara .linhas--links a:focus-visible { color: var(--noite); }
+.clara .moldura, .clara .filme { background: #D6CEBF; }
+
+/* cabeçalho e menu também claros */
+.clara .topo { color: var(--obsidiana); }
+.clara .topo::before { background: rgba(228, 221, 208, .95); }
+.clara .menu { background: var(--calcario); }
+.clara .menu__lista a { color: var(--obsidiana); }
+.clara .menu__lista a:hover { color: var(--noite); }
+
+/* 1 · capa: a frase centrada no alto; a fotografia ocupa o resto da tela, na largura da grade */
+.capa {
+  display: flex; flex-direction: column;
+  min-height: max(100svh, 680px);
+  padding-top: calc(var(--barra) + var(--e5)); padding-bottom: var(--e5);
+}
+.capa__texto { text-align: center; }
+.capa h1 { display: inline-grid; justify-items: start; text-align: left; }
+.capa h1 span + span { padding-left: 1.6em; }
+.capa__texto p { max-width: 34em; margin: var(--e3) auto 0; }
+.capa__texto .acao { justify-content: center; margin-top: var(--e4); }
+/* a faixa de fotografia vai da coluna 2 à 11, centrada como a frase */
+.capa__foto { flex: 1 1 0; min-height: 320px; margin: var(--e5) calc((100% - 11 * var(--calha)) / 12 + var(--calha)) 0; }
+.capa__foto picture { position: absolute; inset: 0; }
+.capa__foto img { object-position: 50% 12%; }
+
+/* 3 · método: a fotografia larga na grade inteira, e o texto logo abaixo, na mesma margem */
+.metodo { padding-block: var(--secao); }
+.metodo__foto { grid-column: 1 / -1; aspect-ratio: 16 / 9; margin-bottom: var(--e7); }
+.metodo__foto img { object-position: 50% 45%; }
+
+/* 4 e 6 · listas: uma linha por item */
+.cumpre .linhas { grid-column: 1 / span 8; margin-top: var(--e6); }
+.cumpre .linhas li, .frentes .linhas a { font: 400 var(--t-destaque)/1.4 var(--serif); letter-spacing: .01em; }
+.frentes .linhas { grid-column: 1 / -1; margin-top: var(--e6); }
+.frentes .legal { grid-column: 1 / -1; margin-top: var(--e3); }
+
+/* 6 · o vídeo, na largura da grade */
+.cinema { padding-bottom: var(--secao); }
+.cinema .filme { grid-column: 1 / -1; aspect-ratio: 21 / 9; margin-top: var(--e6); }
+.cinema .filme video { object-position: 50% 35%; }
+
+/* rodapé: a única faixa escura da página */
+.clara .rodape { color: rgba(240, 235, 226, .8); --fio: rgba(240, 235, 226, .16); --apoio: rgba(240, 235, 226, .62); }
+
+/* ---------- telas menores ---------- */
+@media (max-width: 860px) {
+  .capa { display: block; min-height: 0; padding-top: 168px; padding-bottom: var(--e6); }
+  .capa h1 span + span { padding-left: .9em; }
+  .capa__foto { aspect-ratio: 4 / 5; min-height: 0; margin: var(--e6) calc(var(--borda) * -1) 0; }
+  .capa__foto img { object-position: 50% 20%; }
+  .metodo { padding-block: var(--e7); }
+  .metodo__foto { aspect-ratio: 4 / 5; margin-inline: calc(var(--borda) * -1); margin-bottom: var(--e6); }
+  .cumpre .linhas, .frentes .linhas { grid-column: 1 / -1; margin-top: var(--e5); }
+  .cinema { padding-bottom: var(--e7); }
+  .cinema .filme { aspect-ratio: 4 / 5; margin-inline: calc(var(--borda) * -1); margin-top: var(--e5); }
+}
+</style>
+</head>
+<body class="clara">
+
+<header class="topo topo--esquerda" data-topo>
+  <a class="topo__marca" href="#topo" aria-label="Clínica Ranieri, início">
+    <img class="topo__assinatura" src="assets/marca/logo-obsidiana.png" alt="Clínica Ranieri" width="116" height="94">
+    <img class="topo__simbolo" src="assets/marca/simbolo-obsidiana.svg" alt="" width="34" height="33">
+  </a>
+  <div class="topo__fim">
+    <nav class="topo__nav" aria-label="Páginas do site">
+      <a href="#metodo">O método</a>
+      <a href="#medico">O médico</a>
+      <a href="#clinica">A clínica</a>
+      <a href="#servicos">Serviços</a>
+    </nav>
+    <a class="btn btn--pequeno" href="#agendar">Agendar avaliação</a>
+    <button class="hamburguer" type="button" data-menu aria-expanded="false" aria-controls="menu" aria-label="Abrir ou fechar o menu">
+      <span class="hamburguer__tracos"><i></i><i></i></span>
+    </button>
+  </div>
+</header>
+
+<nav class="menu" id="menu" aria-hidden="true" aria-label="Páginas do site">
+  <ul class="menu__lista">
+    <li><a href="#metodo">O método</a></li>
+    <li><a href="#medico">O médico</a></li>
+    <li><a href="#clinica">A clínica</a></li>
+    <li><a href="#servicos">Serviços</a></li>
+  </ul>
+  <div class="menu__pe"><a class="btn" href="#agendar">Agendar avaliação</a><span class="legal">Itaim Bibi, São Paulo</span></div>
+</nav>
+
+<main id="topo">
+
+  <section class="capa grade">
+    <div class="capa__texto">
+      <h1 class="display display--abertura">
+        <span class="entra" style="--d:0">Saúde por inteiro.</span>
+        <span class="entra" style="--d:1">Para viver melhor.</span>
+      </h1>
+      <p class="entra" style="--d:2">Clínica Ranieri · Itaim, São Paulo. Um médico acompanhando você, do primeiro exame ao resultado.</p>
+      <div class="acao entra" style="--d:3"><a class="btn" href="#agendar">Agendar avaliação</a></div>
+    </div>
+    <figure class="capa__foto moldura">
+      <picture>
+        <source media="(max-width: 860px)" srcset="assets/foto/sorriso-alto.jpg">
+        <img src="assets/foto/sorriso-g.jpg" alt="Dr. Ranieri Paiva sorrindo, de terno azul e camisa branca, no consultório" width="2400" height="1600">
+      </picture>
+    </figure>
+  </section>
+
+  <section class="dupla problema grade">
+    <div class="dupla__texto">
+      <h2 class="display degrau">
+        <span>Você já tentou.</span>
+        <span>E provavelmente</span>
+        <span>não foi por falta</span>
+        <span>de esforço.</span>
+      </h2>
+      <div class="bloco">
+        <p class="destaque">Dieta que durou um mês. Academia que parou em março. O peso que voltou, e a disposição que não.</p>
+        <p>Fazer sozinho funciona para uma minoria pequena. Para o resto, quase sempre tem alguma coisa no corpo atrapalhando, e ninguém foi medir.</p>
+      </div>
+    </div>
+    <figure class="dupla__foto moldura">
+      <img src="assets/foto/bracos-g.jpg" alt="Dr. Ranieri Paiva sentado à mesa do consultório, de braços cruzados, olhando para a câmera" loading="lazy" width="1400" height="2100">
+    </figure>
+  </section>
+
+  <section class="metodo grade" id="metodo">
+    <figure class="metodo__foto moldura">
+      <picture>
+        <source media="(max-width: 860px)" srcset="assets/foto/trabalho-alto.jpg">
+        <img src="assets/foto/trabalho-g.jpg" alt="Dr. Ranieri Paiva no consultório, trabalhando no notebook" loading="lazy" width="2400" height="1600">
+      </picture>
+    </figure>
+    <h2 class="display degrau">
+      <span>Olhar tudo</span>
+      <span>antes de tratar</span>
+      <span>qualquer coisa.</span>
+    </h2>
+    <div class="bloco">
+      <p>A primeira consulta varre a sua vida inteira. Depois vêm os exames: sangue, hormônio, tireoide, vitamina, cardiológico, abdominal. Uma semana depois a gente lê cada um deles junto, na tela, sem jargão. Só então o tratamento é montado, em cima do que eles disseram.</p>
+      <a class="elo" href="#metodo">Conhecer o método</a>
+    </div>
+  </section>
+
+  <section class="faixa cumpre grade">
+    <h2 class="display degrau">
+      <span>O que a gente</span>
+      <span>cumpre sempre</span>
+    </h2>
+    <ul class="linhas">
+      <li>Nenhuma receita antes de todos os exames</li>
+      <li>O mesmo médico da primeira consulta ao resultado</li>
+      <li>Acompanhamento toda semana, na clínica</li>
+      <li>Contato direto com o médico durante o tratamento</li>
+    </ul>
+  </section>
+
+  <section class="dupla quem grade" id="medico">
+    <div class="dupla__texto">
+      <h2 class="display degrau">
+        <span>Para quem passou dos 40</span>
+        <span>focado no trabalho</span>
+        <span>e agora quer cuidar</span>
+        <span>da saúde.</span>
+      </h2>
+      <div class="bloco">
+        <p>Se você quer perder dois quilos antes do verão, tem lugar melhor. Aqui o tratamento é completo, é acompanhado, e começa por entender o seu corpo inteiro.</p>
+        <p class="nome"><b>Dr. Ranieri Paiva</b><span class="legal">Diretor técnico · CRM-SP 253.807</span></p>
+        <a class="elo" href="#medico">Conhecer o médico</a>
+      </div>
+    </div>
+    <figure class="dupla__foto moldura">
+      <img src="assets/foto/mesa-g.jpg" alt="Dr. Ranieri Paiva à mesa do consultório, com as mãos apoiadas, olhando para a câmera" loading="lazy" width="1400" height="2100">
+    </figure>
+  </section>
+
+  <section class="cinema grade" aria-label="Vídeo do Dr. Ranieri">
+    <h2 class="display degrau">
+      <span>O médico</span>
+      <span>explica</span>
+    </h2>
+    <div class="bloco">
+      <p>O que o médico avalia antes de indicar reposição hormonal.</p>
+    </div>
+    <div class="filme" data-filme>
+      <video muted loop playsinline preload="none" poster="assets/video/fundo.jpg" src="assets/video/fundo.mp4" aria-label="Vídeo do Dr. Ranieri Paiva na clínica, falando para a câmera"></video>
+      <button class="filme__tocar" type="button" data-tocar aria-label="Tocar o vídeo"><span class="tocar"></span></button>
+    </div>
+  </section>
+
+  <section class="faixa frentes grade" id="servicos">
+    <h2 class="display degrau">
+      <span>As quatro</span>
+      <span>frentes</span>
+    </h2>
+    <ul class="linhas linhas--links">
+      <li><a href="#servicos">Emagrecimento e composição corporal</a></li>
+      <li><a href="#servicos">Avaliação hormonal</a></li>
+      <li><a href="#servicos">Lipedema</a></li>
+      <li><a href="#servicos">Check-up</a></li>
+    </ul>
+    <p class="legal">Cada uma tem a sua página.</p>
+  </section>
+
+  <section class="assinatura" id="agendar">
+    <img class="assinatura__logo" src="assets/marca/logo-obsidiana.png" alt="Clínica Ranieri" width="148" height="120">
+    <p class="assinatura__frase">Saúde por inteiro. Para viver melhor.</p>
+    <a class="btn" href="#agendar">Agendar avaliação</a>
+    <p class="legal">Pelo WhatsApp da clínica. Você fala com gente.</p>
+  </section>
+
+</main>
+
+<footer class="rodape grade" id="clinica">
+  <div class="rodape__col">
+    <p class="rodape__titulo">A clínica</p>
+    <p>Itaim Bibi, São Paulo</p>
+    <p>(11) 0000-0000</p>
+  </div>
+  <div class="rodape__col">
+    <p class="rodape__titulo">Páginas</p>
+    <ul class="rodape__nav">
+      <li><a href="#metodo">O método</a></li>
+      <li><a href="#medico">O médico</a></li>
+      <li><a href="#servicos">Serviços</a></li>
+    </ul>
+  </div>
+  <div class="rodape__col">
+    <p class="rodape__titulo">Instagram</p>
+    <p><a href="#clinica">@clinica_rnl</a></p>
+    <p><a href="#clinica">@dr.ranieri</a></p>
+  </div>
+  <div class="rodape__legal legal">
+    <span>Diretor Técnico: Dr. Ranieri Paiva · CRM-SP 253.807</span>
+    <a href="#clinica">Política de privacidade</a>
+  </div>
+</footer>
+
+<aside class="troca" aria-label="Apresentação das opções">
+  <a href="index.html">Opções</a>
+  <a href="opcao-a.html">A Filme</a>
+  <a href="opcao-b.html">B Retrato</a>
+  <a href="opcao-c.html" aria-current="page">C Clara</a>
+  <button type="button" data-fechar-troca aria-label="Fechar esta barra">×</button>
+</aside>
+
+<script src="assets/site.js?v=12"></script>
+</body>
+</html>
