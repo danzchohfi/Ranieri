@@ -332,21 +332,6 @@ p { text-wrap: pretty; }
   padding-top: var(--e3); box-shadow: inset 0 1px 0 var(--fio);
 }
 
-/* ---------- Barra da apresentação (não faz parte do site) ---------- */
-.troca {
-  position: fixed; left: 50%; bottom: 16px; z-index: 40;
-  transform: translateX(-50%);
-  display: flex; align-items: center; gap: 2px;
-  padding: 4px;
-  background: var(--marfim); color: var(--obsidiana);
-  font: 500 11px/1 var(--sans);
-  white-space: nowrap;
-  box-shadow: 0 10px 30px rgba(var(--tinta), .35);
-}
-.troca a, .troca button { padding: 10px 12px; }
-.troca a[aria-current] { background: var(--obsidiana); color: var(--marfim); }
-.troca[hidden] { display: none; }
-
 /* ---------- Telas menores ---------- */
 @media (max-width: 960px) {
   .topo__nav { display: none; }

@@ -62,7 +62,7 @@
     } else { revelarTudo(); }
   }
 
-  // Opção B: a fotografia fixa troca quando o texto ao lado cruza o meio da tela
+  // Opção C: a fotografia fixa troca quando o texto ao lado cruza o meio da tela
   document.querySelectorAll('.metade').forEach(function (bloco) {
     var fotos = bloco.querySelectorAll('[data-foto]');
     var passos = bloco.querySelectorAll('[data-mostra]');
@@ -172,9 +172,4 @@
     v.addEventListener('pause', function () { f.classList.remove('tocando'); b.setAttribute('aria-label', 'Tocar o vídeo'); });
   });
 
-  // Barra da apresentação
-  var troca = document.querySelector('.troca');
-  var fechar = document.querySelector('[data-fechar-troca]');
-  if (troca && fechar) fechar.addEventListener('click', function () { troca.hidden = true; });
-  if (troca && miniatura) troca.hidden = true;
 })();
