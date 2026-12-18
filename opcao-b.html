@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Forum&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/base.css?v=14">
+<link rel="stylesheet" href="assets/base.css?v=15">
 <style>
 /* Opção B · Retrato
    A primeira tela é uma fotografia dele na sala, em pé, nas colunas 8 a 12 e sangrando até a borda direita.
@@ -65,16 +65,13 @@
   .metade__fotos { display: none; }
   .metade__texto, .passo { display: block; }
   .metade__texto { grid-column: 1 / -1; }
-  /* cada passo só leva espaço em cima, como as partes das outras opções */
-  .passo { min-height: 0; padding-block: var(--vao) 0; }
-  .passo__foto { display: block; aspect-ratio: 4 / 5; margin: 0 calc(var(--borda) * -1) var(--par); }
-  .passo.capa { padding-block: 0; }
-  /* o último passo antes da faixa escura do vídeo fecha com um vão */
-  .metade:has(+ .cinema) { padding-bottom: var(--vao); }
+  .passo { min-height: 0; padding-block: var(--e7); }
+  .passo__foto { display: block; aspect-ratio: 4 / 5; margin: 0 calc(var(--borda) * -1) var(--e6); }
+  .passo.capa { padding-top: 0; padding-bottom: var(--e6); }
   .passo.capa .passo__foto::after { content: ''; position: absolute; inset: 0 0 auto 0; height: 45%; background: linear-gradient(180deg, rgba(var(--tinta), .7), rgba(var(--tinta), 0)); }
-  .passo .linhas { margin-top: var(--par); }
-  .cinema { padding-block: var(--vao) 0; }
-  .cinema .filme { aspect-ratio: 4 / 5; margin-inline: calc(var(--borda) * -1); margin-top: var(--par); }
+  .passo .linhas { margin-top: var(--e5); }
+  .cinema { padding-block: var(--e7) 0; }
+  .cinema .filme { aspect-ratio: 4 / 5; margin-inline: calc(var(--borda) * -1); margin-top: var(--e5); }
   /* o vídeo cola na foto do médico, os dois de tela cheia */
   .cinema + .metade .passo:first-child { padding-top: 0; }
 }
@@ -274,6 +271,6 @@
   <button type="button" data-fechar-troca aria-label="Fechar esta barra">×</button>
 </aside>
 
-<script src="assets/site.js?v=14"></script>
+<script src="assets/site.js?v=15"></script>
 </body>
 </html>

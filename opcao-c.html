@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Forum&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/base.css?v=14">
+<link rel="stylesheet" href="assets/base.css?v=15">
 <style>
 /* Opção C · Clara
    A página inteira em papel calcário, com texto em obsidiana (o manual não deixa champanhe nem névoa sobre o calcário).
@@ -76,17 +76,21 @@
 
 /* ---------- telas menores ---------- */
 @media (max-width: 860px) {
-  .capa { display: block; min-height: 0; padding-top: calc(var(--barra) + var(--vao)); }
+  /* ritmo do celular nesta opção: todo bloco de texto tem o mesmo espaço em cima e embaixo (--ar).
+     Cada parte só leva esse espaço em cima, então ele não soma entre duas partes. */
+  :root { --ar: var(--e6); }
+  .capa { display: block; min-height: 0; padding-top: 168px; }
   .capa h1 span + span { padding-left: .9em; }
-  .capa__foto { aspect-ratio: 4 / 5; min-height: 0; margin: var(--par) 0 0; }
+  .capa__foto { aspect-ratio: 4 / 5; min-height: 0; margin: var(--ar) 0 0; }
   .capa__foto img { object-position: 50% 20%; }
+  .faixa, .dupla, .cinema { padding-block: var(--ar) 0; }
+  .dupla__foto { margin-top: var(--ar); }
   /* foto que fecha a seção cola na foto do método, as duas de tela cheia */
-  .problema { padding-bottom: 0; }
   .metodo { padding-block: 0; }
-  .metodo__foto { aspect-ratio: 4 / 5; margin-inline: calc(var(--borda) * -1); margin-bottom: var(--par); }
-  .cumpre .linhas, .frentes .linhas { grid-column: 1 / -1; margin-top: var(--par); }
-  .cinema { padding-block: var(--vao) 0; }
-  .cinema .filme { aspect-ratio: 4 / 5; margin-inline: calc(var(--borda) * -1); margin-top: var(--par); }
+  .metodo__foto { aspect-ratio: 4 / 5; margin-inline: calc(var(--borda) * -1); margin-bottom: var(--ar); }
+  .cumpre .linhas, .frentes .linhas { grid-column: 1 / -1; margin-top: var(--e5); }
+  .cinema .filme { aspect-ratio: 4 / 5; margin-inline: calc(var(--borda) * -1); margin-top: var(--ar); }
+  .assinatura { padding-block: var(--ar); }
 }
 </style>
 </head>
@@ -278,6 +282,6 @@
   <button type="button" data-fechar-troca aria-label="Fechar esta barra">×</button>
 </aside>
 
-<script src="assets/site.js?v=14"></script>
+<script src="assets/site.js?v=15"></script>
 </body>
 </html>
