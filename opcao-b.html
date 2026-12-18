@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Forum&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/base.css?v=12">
+<link rel="stylesheet" href="assets/base.css?v=13">
 <style>
 /* Opção B · Retrato
    A primeira tela é uma fotografia dele na sala, em pé, nas colunas 8 a 12 e sangrando até a borda direita.
@@ -70,9 +70,9 @@
   .passo.capa { padding-top: 0; padding-bottom: var(--e6); }
   .passo.capa .passo__foto::after { content: ''; position: absolute; inset: 0 0 auto 0; height: 45%; background: linear-gradient(180deg, rgba(var(--tinta), .7), rgba(var(--tinta), 0)); }
   .passo .linhas { margin-top: var(--e5); }
-  .cinema { padding-block: var(--e7) var(--borda); }
+  .cinema { padding-block: var(--e7) 0; }
   .cinema .filme { aspect-ratio: 4 / 5; margin-inline: calc(var(--borda) * -1); margin-top: var(--e5); }
-  /* o vídeo encosta na foto do médico: o vão entre os dois é a margem lateral */
+  /* o vídeo cola na foto do médico, os dois de tela cheia */
   .cinema + .metade .passo:first-child { padding-top: 0; }
 }
 </style>
@@ -271,6 +271,6 @@
   <button type="button" data-fechar-troca aria-label="Fechar esta barra">×</button>
 </aside>
 
-<script src="assets/site.js?v=12"></script>
+<script src="assets/site.js?v=13"></script>
 </body>
 </html>

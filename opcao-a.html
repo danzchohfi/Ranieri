@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Forum&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/base.css?v=12">
+<link rel="stylesheet" href="assets/base.css?v=13">
 <style>
 /* Opção A · Filme
    A primeira tela é o vídeo do Dr. Ranieri, em tela cheia. Depois a página alterna cenas de fotografia
@@ -90,8 +90,8 @@
   .capa .cena__fundo video { object-position: 50% 30%; }
   .metodo .cena__fundo img { object-position: 50% 30%; }
   .cumpre .linhas { grid-column: 1 / -1; margin-top: var(--e5); }
-  /* foto que fecha uma seção encostando na foto que abre a seguinte: o vão é a margem lateral */
-  .problema, .cumpre { padding-bottom: var(--borda); }
+  /* foto que fecha uma seção cola na foto que abre a seguinte, as duas de tela cheia */
+  .problema, .cumpre { padding-bottom: 0; }
   .quem { padding-block: 0 var(--e7); }
   .quem__foto { aspect-ratio: 4 / 5; margin-inline: calc(var(--borda) * -1); margin-bottom: var(--e6); }
   .quem__foto img { object-position: 50% 30%; }
@@ -312,6 +312,6 @@
   <button type="button" data-fechar-troca aria-label="Fechar esta barra">×</button>
 </aside>
 
-<script src="assets/site.js?v=12"></script>
+<script src="assets/site.js?v=13"></script>
 </body>
 </html>

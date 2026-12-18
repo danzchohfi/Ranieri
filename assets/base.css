@@ -368,10 +368,15 @@ p { text-wrap: pretty; }
       linear-gradient(0deg, rgba(var(--tinta), .92) 0, rgba(var(--tinta), .66) 34%, rgba(var(--tinta), 0) 64%),
       linear-gradient(180deg, rgba(var(--tinta), .6) 0, rgba(var(--tinta), 0) 24%);
   }
+  /* fora da capa a cena pode encostar numa foto acima: sem o escuro no alto, a emenda fica limpa */
+  .cena:not(.capa)::after {
+    background: linear-gradient(0deg, rgba(var(--tinta), .92) 0, rgba(var(--tinta), .66) 34%, rgba(var(--tinta), 0) 64%);
+  }
   .faixa, .dupla { padding-block: var(--e7); }
   .dupla__texto, .dupla__texto > .bloco, .dupla__foto { grid-column: 1 / -1; }
   .dupla__texto { display: block; }
-  .dupla__foto { margin-top: var(--e6); }
+  /* no celular toda fotografia vai de borda a borda da tela */
+  .dupla__foto { margin-top: var(--e6); margin-inline: calc(var(--borda) * -1); }
   .rodape__col { grid-column: 1 / -1; }
   .topo .btn { display: none; }
   .hamburguer__rotulo { display: none; }
