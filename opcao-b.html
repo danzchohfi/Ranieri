@@ -70,8 +70,10 @@
   .passo.capa { padding-top: 0; padding-bottom: var(--e6); }
   .passo.capa .passo__foto::after { content: ''; position: absolute; inset: 0 0 auto 0; height: 45%; background: linear-gradient(180deg, rgba(var(--tinta), .7), rgba(var(--tinta), 0)); }
   .passo .linhas { margin-top: var(--e5); }
-  .cinema { padding-block: var(--e7); }
+  .cinema { padding-block: var(--e7) var(--borda); }
   .cinema .filme { aspect-ratio: 4 / 5; margin-inline: calc(var(--borda) * -1); margin-top: var(--e5); }
+  /* o vídeo encosta na foto do médico: o vão entre os dois é a margem lateral */
+  .cinema + .metade .passo:first-child { padding-top: 0; }
 }
 </style>
 </head>

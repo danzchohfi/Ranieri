@@ -90,7 +90,9 @@
   .capa .cena__fundo video { object-position: 50% 30%; }
   .metodo .cena__fundo img { object-position: 50% 30%; }
   .cumpre .linhas { grid-column: 1 / -1; margin-top: var(--e5); }
-  .quem { padding-block: var(--e7); }
+  /* foto que fecha uma seção encostando na foto que abre a seguinte: o vão é a margem lateral */
+  .problema, .cumpre { padding-bottom: var(--borda); }
+  .quem { padding-block: 0 var(--e7); }
   .quem__foto { aspect-ratio: 4 / 5; margin-inline: calc(var(--borda) * -1); margin-bottom: var(--e6); }
   .quem__foto img { object-position: 50% 30%; }
   .videos { padding-block: var(--e7); }
