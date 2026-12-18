@@ -353,7 +353,8 @@ p { text-wrap: pretty; }
   .topo__fim .hamburguer { display: inline-flex; }
 }
 @media (max-width: 860px) {
-  :root { --barra: 72px; --pe: var(--e6); }
+  /* ritmo no celular: --vao é o espaço entre duas partes da página, --par é o espaço entre um texto e a imagem dele */
+  :root { --barra: 72px; --pe: var(--e6); --vao: var(--e6); --par: var(--e4); }
   .grade { column-gap: var(--e2); }
   .bloco { grid-column: 1 / -1; }
   .bloco p { max-width: none; }
@@ -372,11 +373,14 @@ p { text-wrap: pretty; }
   .cena:not(.capa)::after {
     background: linear-gradient(0deg, rgba(var(--tinta), .92) 0, rgba(var(--tinta), .66) 34%, rgba(var(--tinta), 0) 64%);
   }
-  .faixa, .dupla { padding-block: var(--e7); }
+  /* cada parte só leva espaço em cima: entre duas partes da mesma cor o vão é sempre um --vao, sem somar dois */
+  .faixa, .dupla { padding-block: var(--vao) 0; }
+  .assinatura { padding-block: var(--vao); }
+  .rodape { padding-top: var(--vao); }
   .dupla__texto, .dupla__texto > .bloco, .dupla__foto { grid-column: 1 / -1; }
   .dupla__texto { display: block; }
   /* no celular toda fotografia vai de borda a borda da tela */
-  .dupla__foto { margin-top: var(--e6); margin-inline: calc(var(--borda) * -1); }
+  .dupla__foto { margin-top: var(--par); margin-inline: calc(var(--borda) * -1); }
   .rodape__col { grid-column: 1 / -1; }
   .topo .btn { display: none; }
   .hamburguer__rotulo { display: none; }

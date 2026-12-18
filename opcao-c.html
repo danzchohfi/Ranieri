@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Forum&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/base.css?v=13">
+<link rel="stylesheet" href="assets/base.css?v=14">
 <style>
 /* Opção C · Clara
    A página inteira em papel calcário, com texto em obsidiana (o manual não deixa champanhe nem névoa sobre o calcário).
@@ -38,21 +38,22 @@
 .clara .menu__lista a { color: var(--obsidiana); }
 .clara .menu__lista a:hover { color: var(--noite); }
 
-/* 1 · capa: a frase centrada no alto; a fotografia ocupa o resto da tela, na largura da grade */
+/* 1 · capa: a frase centrada no alto; a fotografia ocupa o resto da tela, de borda a borda */
 .capa {
   display: flex; flex-direction: column;
   min-height: max(100svh, 680px);
-  padding-top: calc(var(--barra) + var(--e5)); padding-bottom: var(--e5);
+  padding: calc(var(--barra) + var(--e5)) 0 0;
 }
-.capa__texto { text-align: center; }
+/* a margem fica só no texto, para a fotografia ir de uma borda à outra em qualquer largura de tela */
+.capa__texto { padding-inline: var(--borda); text-align: center; }
 .capa h1 { display: inline-grid; justify-items: start; text-align: left; }
 .capa h1 span + span { padding-left: 1.6em; }
 .capa__texto p { max-width: 34em; margin: var(--e3) auto 0; }
 .capa__texto .acao { justify-content: center; margin-top: var(--e4); }
-/* a faixa de fotografia vai da coluna 2 à 11, centrada como a frase */
-.capa__foto { flex: 1 1 0; min-height: 320px; margin: var(--e5) calc((100% - 11 * var(--calha)) / 12 + var(--calha)) 0; }
+/* a faixa de fotografia pega a largura toda da tela, alta o bastante para o rosto inteiro (16:7), e continua abaixo da primeira tela */
+.capa__foto { flex: 1 0 auto; aspect-ratio: 16 / 7; margin: var(--e5) 0 0; }
 .capa__foto picture { position: absolute; inset: 0; }
-.capa__foto img { object-position: 50% 12%; }
+.capa__foto img { object-position: 50% 5%; }
 
 /* 3 · método: a fotografia larga na grade inteira, e o texto logo abaixo, na mesma margem */
 .metodo { padding-block: var(--secao); }
@@ -75,17 +76,17 @@
 
 /* ---------- telas menores ---------- */
 @media (max-width: 860px) {
-  .capa { display: block; min-height: 0; padding-top: 168px; padding-bottom: var(--e6); }
+  .capa { display: block; min-height: 0; padding-top: calc(var(--barra) + var(--vao)); }
   .capa h1 span + span { padding-left: .9em; }
-  .capa__foto { aspect-ratio: 4 / 5; min-height: 0; margin: var(--e6) calc(var(--borda) * -1) 0; }
+  .capa__foto { aspect-ratio: 4 / 5; min-height: 0; margin: var(--par) 0 0; }
   .capa__foto img { object-position: 50% 20%; }
   /* foto que fecha a seção cola na foto do método, as duas de tela cheia */
   .problema { padding-bottom: 0; }
-  .metodo { padding-block: 0 var(--e7); }
-  .metodo__foto { aspect-ratio: 4 / 5; margin-inline: calc(var(--borda) * -1); margin-bottom: var(--e6); }
-  .cumpre .linhas, .frentes .linhas { grid-column: 1 / -1; margin-top: var(--e5); }
-  .cinema { padding-bottom: var(--e7); }
-  .cinema .filme { aspect-ratio: 4 / 5; margin-inline: calc(var(--borda) * -1); margin-top: var(--e5); }
+  .metodo { padding-block: 0; }
+  .metodo__foto { aspect-ratio: 4 / 5; margin-inline: calc(var(--borda) * -1); margin-bottom: var(--par); }
+  .cumpre .linhas, .frentes .linhas { grid-column: 1 / -1; margin-top: var(--par); }
+  .cinema { padding-block: var(--vao) 0; }
+  .cinema .filme { aspect-ratio: 4 / 5; margin-inline: calc(var(--borda) * -1); margin-top: var(--par); }
 }
 </style>
 </head>
@@ -277,6 +278,6 @@
   <button type="button" data-fechar-troca aria-label="Fechar esta barra">×</button>
 </aside>
 
-<script src="assets/site.js?v=13"></script>
+<script src="assets/site.js?v=14"></script>
 </body>
 </html>

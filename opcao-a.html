@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Forum&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/base.css?v=13">
+<link rel="stylesheet" href="assets/base.css?v=14">
 <style>
 /* Opção A · Filme
    A primeira tela é o vídeo do Dr. Ranieri, em tela cheia. Depois a página alterna cenas de fotografia
@@ -89,17 +89,19 @@
   .capa__pausa { grid-column: 1 / -1; grid-row: auto; justify-self: start; margin-top: var(--e4); }
   .capa .cena__fundo video { object-position: 50% 30%; }
   .metodo .cena__fundo img { object-position: 50% 30%; }
-  .cumpre .linhas { grid-column: 1 / -1; margin-top: var(--e5); }
+  .cumpre .linhas { grid-column: 1 / -1; margin-top: var(--par); }
   /* foto que fecha uma seção cola na foto que abre a seguinte, as duas de tela cheia */
   .problema, .cumpre { padding-bottom: 0; }
-  .quem { padding-block: 0 var(--e7); }
-  .quem__foto { aspect-ratio: 4 / 5; margin-inline: calc(var(--borda) * -1); margin-bottom: var(--e6); }
+  /* o médico fecha com um vão antes da faixa escura dos vídeos */
+  .quem { padding-block: 0 var(--vao); }
+  .quem__foto { aspect-ratio: 4 / 5; margin-inline: calc(var(--borda) * -1); margin-bottom: var(--par); }
   .quem__foto img { object-position: 50% 30%; }
-  .videos { padding-block: var(--e7); }
+  .videos { padding-block: var(--vao); }
   .videos__setas { display: none; }
-  .trilho { margin-inline: calc(var(--borda) * -1); padding-inline: var(--borda); scroll-padding-inline: var(--borda); }
+  .trilho { margin-top: var(--par); margin-inline: calc(var(--borda) * -1); padding-inline: var(--borda); scroll-padding-inline: var(--borda); }
+  .videos__nota { margin-top: var(--par); }
   .cartao { flex-basis: 72vw; }
-  .frentes .linhas { margin-top: var(--e5); }
+  .frentes .linhas { margin-top: var(--par); }
 }
 </style>
 </head>
@@ -312,6 +314,6 @@
   <button type="button" data-fechar-troca aria-label="Fechar esta barra">×</button>
 </aside>
 
-<script src="assets/site.js?v=13"></script>
+<script src="assets/site.js?v=14"></script>
 </body>
 </html>
