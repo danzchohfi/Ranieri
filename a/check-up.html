@@ -23,13 +23,13 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Forum&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/base.css?v=20">
-<link rel="stylesheet" href="../assets/a.css?v=20">
+<link rel="stylesheet" href="../assets/base.css?v=23">
+<link rel="stylesheet" href="../assets/a.css?v=23">
 <style>.entrada .cena__fundo img { object-position: 50% 35%; } @media (max-width: 860px) { .entrada .cena__fundo img { object-position: 50% 35%; } }</style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Início", "item": "https://pages.vitaminapublicitaria.com.br/Ranieri/a/"}, {"@type": "ListItem", "position": 2, "name": "Serviços", "item": "https://pages.vitaminapublicitaria.com.br/Ranieri/a/servicos.html"}, {"@type": "ListItem", "position": 3, "name": "Check-up", "item": "https://pages.vitaminapublicitaria.com.br/Ranieri/a/check-up.html"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "MedicalWebPage", "name": "Check-up", "description": "Check-up que não para no “dentro da referência”: hormônio, tireoide, vitamina, inflamação e risco cardiovascular, lidos com você, na tela.", "url": "https://pages.vitaminapublicitaria.com.br/Ranieri/a/check-up.html", "publisher": {"@type": "MedicalClinic", "name": "Clínica Ranieri", "url": "https://pages.vitaminapublicitaria.com.br/Ranieri/a/"}, "inLanguage": "pt-BR"}</script>
 </head>
-<body>
+<body class="interna">
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
 
 <header class="topo" data-topo>
@@ -65,41 +65,42 @@
       <p>A investigação que não para no “dentro da referência”.</p>
     </div>
   </section>
-  <section class="leitura grade">
-    <div class="trecho">
-      <h2 class="display">Você fez exame este ano. Fez de hormônio? De tireoide? De vitamina?</h2>
-      <p>A maioria das pessoas faz meia investigação e sai com um “está tudo normal” que não explica o cansaço, nem o peso, nem a disposição que sumiu.</p>
+  <section class="leitura frente grade" data-prancha>
+    <div class="leitura__parte" data-mostra="a">
+      <div class="trecho">
+        <h2 class="display">Você fez exame este ano. Fez de hormônio? De tireoide? De vitamina?</h2>
+        <p>A maioria das pessoas faz meia investigação e sai com um “está tudo normal” que não explica o cansaço, nem o peso, nem a disposição que sumiu.</p>
+      </div>
+      <div class="trecho">
+        <h2 class="display">Dentro da referência não é a mesma coisa que bom para você.</h2>
+        <p>A faixa de referência foi feita para a população inteira. O que o médico olha é o seu número, na sua história, junto com os outros.</p>
+      </div>
     </div>
-    <div class="trecho">
-      <h2 class="display">Dentro da referência não é a mesma coisa que bom para você.</h2>
-      <p>A faixa de referência foi feita para a população inteira. O que o médico olha é o seu número, na sua história, junto com os outros.</p>
-    </div>
-  </section>
-
-  <figure class="pausa moldura">
-    <picture><source media="(max-width: 860px)" srcset="../assets/a/olhar-faixa-alto.jpg"><img src="../assets/a/olhar-faixa.jpg" alt="Dr. Ranieri Paiva em close, olhando para a câmera" width="2400" height="1029" loading="lazy" decoding="async"></picture>
-  </figure>
-
-  <section class="leitura grade">
-    <div class="trecho">
-      <h2 class="display">O que entra</h2>
-      <ul class="itens"><li>Sangue completo</li><li>Hormônios</li><li>Tireoide</li><li>Vitaminas</li><li>Insulina e glicose</li><li>Inflamação</li><li>Colesterol e risco cardiovascular, além do colesterol total</li><li>Avaliação cardiológica e abdominal</li><li>Composição corporal</li></ul>
-      <p>A lista final depende da sua história.</p>
-    </div>
-    <div class="trecho">
-      <h2 class="display">Para quem é</h2>
-      <p>Para quem passou dos 40 focado no trabalho e nunca teve tempo de olhar para a saúde.</p>
-      <p>Para quem tem sintoma que persiste com exame normal.</p>
-      <p>Para quem toma remédio de uso contínuo há anos e nunca revisou.</p>
-    </div>
-    <div class="trecho">
-      <h2 class="display">Cada resultado na tela, explicado.</h2>
-      <p>Uma semana depois, a gente lê tudo junto. O que precisar de cuidado vira um plano, com o mesmo médico.</p>
+    <figure class="prancha">
+      <picture><source media="(max-width: 860px)" srcset="../assets/a/pr-teclado-p.jpg"><img class="ativa" data-foto="a" data-plano="detalhe" src="../assets/a/pr-teclado.jpg" srcset="../assets/a/pr-teclado-p.jpg 956w, ../assets/a/pr-teclado.jpg 1494w" sizes="43vw" alt="As mãos do Dr. Ranieri no notebook, com a pasta da clínica e uma caneta sobre a mesa" width="1494" height="2000" loading="lazy" decoding="async"></picture>
+      <img data-foto="b" src="../assets/a/pr-tela.jpg" srcset="../assets/a/pr-tela-p.jpg 960w, ../assets/a/pr-tela.jpg 1500w" sizes="43vw" alt="Dr. Ranieri Paiva lendo a tela do notebook, à mesa do consultório" width="1500" height="2000" loading="lazy" decoding="async">
+    </figure>
+    <div class="leitura__parte" data-mostra="b">
+      <div class="trecho">
+        <h2 class="display">O que entra</h2>
+        <ul class="itens"><li>Sangue completo</li><li>Hormônios</li><li>Tireoide</li><li>Vitaminas</li><li>Insulina e glicose</li><li>Inflamação</li><li>Colesterol e risco cardiovascular, além do colesterol total</li><li>Avaliação cardiológica e abdominal</li><li>Composição corporal</li></ul>
+        <p>A lista final depende da sua história.</p>
+      </div>
+      <div class="trecho">
+        <h2 class="display">Para quem é</h2>
+        <p>Para quem passou dos 40 focado no trabalho e nunca teve tempo de olhar para a saúde.</p>
+        <p>Para quem tem sintoma que persiste com exame normal.</p>
+        <p>Para quem toma remédio de uso contínuo há anos e nunca revisou.</p>
+      </div>
+      <div class="trecho">
+        <h2 class="display">Cada resultado na tela, explicado.</h2>
+        <p>Uma semana depois, a gente lê tudo junto. O que precisar de cuidado vira um plano, com o mesmo médico.</p>
+      </div>
     </div>
   </section>
 
   <section class="faixa outras grade" aria-labelledby="outras">
-    <h2 id="outras" class="display degrau"><span>As outras</span><span>frentes</span></h2>
+    <h2 id="outras" class="display degrau"><span>As outras</span> <span>frentes</span></h2>
     <ul class="linhas linhas--links">
       <li><a href="emagrecimento.html">Emagrecimento e composição corporal</a></li>
       <li><a href="avaliacao-hormonal.html">Avaliação hormonal</a></li>
@@ -155,7 +156,7 @@
 
 <div class="agendar-fixo" data-agendar-fixo><a class="btn" href="https://wa.me/5511000000000?text=Ol%C3%A1%2C%20quero%20agendar%20uma%20avalia%C3%A7%C3%A3o" target="_blank" rel="noopener">Agendar avaliação</a></div>
 
-<script src="../assets/site.js?v=20"></script>
-<script src="../assets/a.js?v=20"></script>
+<script src="../assets/site.js?v=23"></script>
+<script src="../assets/a.js?v=23"></script>
 </body>
 </html>

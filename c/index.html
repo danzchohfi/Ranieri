@@ -24,9 +24,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Forum&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/c.css?v=20">
-<script src="../assets/c.js?v=20" defer></script>
-<script src="../assets/instagram.js?v=20" defer></script>
+<link rel="stylesheet" href="../assets/c.css?v=23">
+<script src="../assets/c.js?v=23" defer></script>
+<script src="../assets/instagram.js?v=23" defer></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "MedicalClinic", "name": "Clínica Ranieri", "description": "Um médico acompanhando você do primeiro exame ao resultado. Investigação completa antes de qualquer tratamento, no Itaim Bibi, em São Paulo.", "url": "https://pages.vitaminapublicitaria.com.br/Ranieri/c/", "image": "https://pages.vitaminapublicitaria.com.br/Ranieri/assets/c/og.jpg", "telephone": "+55 11 0000-0000", "address": {"@type": "PostalAddress", "addressLocality": "Itaim Bibi, São Paulo", "addressRegion": "SP", "addressCountry": "BR"}, "sameAs": ["https://www.instagram.com/dr.ranieri/", "https://www.instagram.com/clinica_rnl/"], "employee": {"@type": "Physician", "name": "Dr. Ranieri Paiva", "description": "Diretor Técnico da Clínica Ranieri", "identifier": {"@type": "PropertyValue", "propertyID": "CRM-SP", "value": "253.807"}}}</script>
 </head>
 <body>
@@ -63,27 +63,23 @@
 </div>
 <main id="conteudo">
 <section class="capa grade" aria-labelledby="capa-titulo">
-  <div class="capa__filme">
-    <picture>
-      <source media="(max-width: 860px)" srcset="../assets/c/capa-cel.jpg" width="1080" height="1350">
-      <img src="../assets/c/capa.jpg" width="1920" height="1080" alt="Dr. Ranieri Paiva trabalhando no consultório da Clínica Ranieri, entre madeira, couro e luz baixa" fetchpriority="high">
-    </picture>
-    <video id="filme-capa" data-filme data-pc="../assets/c/capa.mp4" data-cel="../assets/c/capa-cel.mp4" muted loop playsinline preload="none" aria-label="Filme da clínica: o consultório, a mesa, o Dr. Ranieri e o símbolo da clínica"></video>
-    <button class="pausa" type="button" data-pausa aria-controls="filme-capa" aria-pressed="false"><span class="pausa__icone" aria-hidden="true"></span><span data-pausa-rotulo>Pausar o filme</span></button>
-  </div>
   <div class="capa__texto pilha">
     <h1 class="titulo titulo--abertura" id="capa-titulo"><span class="entra" style="--d:0">Saúde por inteiro.</span> <span class="entra" style="--d:1">Para viver melhor.</span></h1>
     <p class="texto entra" style="--d:2">Clínica Ranieri · Itaim, São Paulo. Um médico acompanhando você, do primeiro exame ao resultado.</p>
     <div class="acao entra" style="--d:3"><a class="btn" href="https://wa.me/5511000000000?text=Ol%C3%A1%2C%20quero%20agendar%20uma%20avalia%C3%A7%C3%A3o" target="_blank" rel="noopener">Agendar avaliação</a><span class="nota">Itaim Bibi, São Paulo</span></div>
   </div>
+  <figure class="capa__foto">
+    <img src="../assets/c/capa-foto-1400.jpg" srcset="../assets/c/capa-foto-900.jpg 900w, ../assets/c/capa-foto-1400.jpg 1400w, ../assets/c/capa-foto-2000.jpg 2000w" sizes="(max-width: 860px) 100vw, 50vw" width="1400" height="2100" alt="Dr. Ranieri Paiva sentado à mesa do consultório da Clínica Ranieri, de terno azul-marinho, com a pasta da clínica à frente, entre prateleiras iluminadas e uma planta" fetchpriority="high">
+  </figure>
 </section>
 
-<section class="secao secao--depois-capa grade" aria-labelledby="problema-titulo">
-  <div class="bloco pilha surge">
+<section class="secao secao--depois-capa grade dupla" aria-labelledby="problema-titulo">
+  <div class="dupla__texto pilha surge">
     <h2 class="titulo" id="problema-titulo">Você já tentou. E provavelmente não foi por falta de esforço.</h2>
     <p class="texto">Dieta que durou um mês. Academia que parou em março. O peso que voltou, e a disposição que não.</p>
     <p class="texto">Fazer sozinho funciona para uma minoria pequena. Para o resto, quase sempre tem alguma coisa no corpo atrapalhando, e ninguém foi medir.</p>
   </div>
+  <figure class="dupla__foto so-pc surge"><img src="../assets/c/oliveira.jpg" srcset="../assets/c/oliveira-p.jpg 900w, ../assets/c/oliveira.jpg 2000w" sizes="(max-width: 860px) 100vw, 44vw" width="2000" height="1667" alt="A oliveira do consultório, com a sombra das folhas na parede azul" loading="lazy" decoding="async"></figure>
 </section>
 
 <section class="secao visita" data-visita aria-labelledby="visita-titulo">
@@ -98,17 +94,9 @@
       <div class="quadro__midia"><img src="../assets/c/pedra.jpg" width="720" height="1280" alt="O símbolo da Clínica Ranieri, o R dourado, na parede de pedra" loading="lazy" decoding="async"></div>
       <figcaption><b>A pedra</b><span class="nota">O R dourado na parede de pedra.</span></figcaption>
     </figure>
-    <figure class="quadro quadro--em-pe">
-      <div class="quadro__midia"><div class="cena-vazia"><span>cena da clínica (gravação de novembro)</span></div></div>
-      <figcaption><b>A recepção</b><span class="nota">A equipe que responde o seu WhatsApp.</span></figcaption>
-    </figure>
     <figure class="quadro quadro--deitado">
       <div class="quadro__midia"><img src="../assets/foto/trabalho-g.jpg" srcset="../assets/foto/trabalho-p.jpg 1200w, ../assets/foto/trabalho-g.jpg 2400w" sizes="(max-width: 860px) 100vw, 960px" width="2400" height="1600" alt="O consultório: mesa de madeira, cadeira de couro, estante com luz baixa e uma oliveira" loading="lazy" decoding="async" style="object-position:50% 40%"></div>
       <figcaption><b>O consultório</b><span class="nota">Madeira, couro e luz baixa.</span></figcaption>
-    </figure>
-    <figure class="quadro quadro--em-pe">
-      <div class="quadro__midia"><div class="cena-vazia"><span>cena da clínica (gravação de novembro)</span></div></div>
-      <figcaption><b>O café</b><span class="nota">Antes de entrar, um café.</span></figcaption>
     </figure>
     <figure class="quadro quadro--deitado">
       <div class="quadro__midia"><img src="../assets/c/mesa.jpg" srcset="../assets/c/mesa-p.jpg 900w, ../assets/c/mesa.jpg 1800w" sizes="(max-width: 860px) 100vw, 960px" width="1800" height="782" alt="A pasta da Clínica Ranieri e uma caneta sobre a mesa de madeira do consultório" loading="lazy" decoding="async"></div>
@@ -128,12 +116,13 @@
 </section>
 
 <section class="pedra" aria-labelledby="metodo-titulo">
-  <div class="grade secao">
-    <div class="bloco pilha surge">
+  <div class="grade secao dupla">
+    <div class="dupla__texto pilha surge">
       <h2 class="titulo" id="metodo-titulo">Olhar tudo antes de tratar qualquer coisa.</h2>
       <p class="texto">A primeira consulta varre a sua vida inteira. Depois vêm os exames: sangue, hormônio, tireoide, vitamina, cardiológico, abdominal. Uma semana depois a gente lê cada um deles junto, na tela, sem jargão, e só então o tratamento é montado, em cima do que eles disseram.</p>
-      <div class="acao"><a class="elo" href="metodo.html">Como funciona o método</a></div>
+      <div class="acao acao--elos"><a class="elo" href="metodo.html">Como funciona o método</a></div>
     </div>
+    <figure class="dupla__foto so-pc surge"><img src="../assets/c/estante.jpg" srcset="../assets/c/estante-p.jpg 900w, ../assets/c/estante.jpg 2000w" sizes="(max-width: 860px) 100vw, 44vw" width="2000" height="1250" alt="A estante do consultório, com um bonsai, uma escultura e a luz quente embutida" loading="lazy" decoding="async"></figure>
   </div>
   <figure class="faixa">
     <video id="filme-investigacao" data-filme data-src="../assets/c/faixa-investigacao.mp4" poster="../assets/c/faixa-investigacao.jpg" width="1920" height="816" muted loop playsinline preload="none" aria-label="O Dr. Ranieri no computador, com a pasta da clínica sobre a mesa"></video>
@@ -156,7 +145,7 @@
 <figure class="faixa"><img src="../assets/foto/sorriso-g.jpg" srcset="../assets/foto/sorriso-p.jpg 1200w, ../assets/foto/sorriso-g.jpg 2400w" sizes="100vw" width="2400" height="1600" alt="Dr. Ranieri Paiva sorrindo no consultório" loading="lazy" decoding="async" style="object-position:50% 30%"></figure>
 
 <section class="secao grade" aria-labelledby="quem-titulo">
-  <div class="bloco pilha surge">
+  <div class="bloco--largo pilha surge">
     <h2 class="titulo" id="quem-titulo">Para quem passou dos 40 focado no trabalho e agora quer cuidar da saúde.</h2>
     <p class="texto">Se você quer perder dois quilos antes do verão, tem lugar melhor. Aqui o tratamento é completo, é acompanhado, e começa por entender o seu corpo inteiro.</p>
   </div>
@@ -167,18 +156,18 @@
     <h2 class="titulo" id="medico-titulo">Quem pede os exames é quem lê os exames.</h2>
     <blockquote class="citacao"><p>“Eu não começo pelo tratamento. Eu começo pela sua história, peço os exames que ela pede e explico cada resultado antes de propor qualquer coisa. Depois, eu acompanho.”</p></blockquote>
     <p class="assina"><b>Dr. Ranieri Paiva</b><span class="nota">Diretor Técnico · CRM-SP 253.807</span></p>
-    <div class="acao"><a class="elo" href="medico.html">Conhecer o médico</a></div>
+    <div class="acao acao--elos"><a class="elo" href="medico.html">Conhecer o médico</a></div>
   </div>
-  <figure class="dupla__foto surge"><img src="../assets/foto/bracos-g.jpg" srcset="../assets/foto/bracos-p.jpg 800w, ../assets/foto/bracos-g.jpg 1400w" sizes="(max-width: 860px) 100vw, 40vw" width="1400" height="2100" alt="Dr. Ranieri Paiva de braços cruzados, sentado à mesa do consultório" loading="lazy" decoding="async" style="object-position:50% 30%"></figure>
+  <figure class="dupla__foto dupla__foto--media surge"><img src="../assets/c/olhar-largo.jpg" srcset="../assets/c/olhar-largo-p.jpg 900w, ../assets/c/olhar-largo.jpg 2000w" sizes="(max-width: 860px) 100vw, 44vw" width="2000" height="1590" alt="Dr. Ranieri Paiva à mesa do consultório, de terno azul-marinho, olhando para a câmera" loading="lazy" decoding="async" style="object-position:50% 0%"></figure>
 </section>
 
 <section class="secao grade" aria-labelledby="frentes-titulo">
-  <div class="bloco pilha surge">
+  <div class="bloco--largo pilha surge">
     <h2 class="titulo" id="frentes-titulo">Quatro portas de entrada. Uma investigação inteira.</h2>
     <p class="texto">Quase todo mundo chega por um motivo só. Aqui ele é o começo da conversa, não o limite dela.</p>
   </div>
   <ul class="frentes"><li><a href="emagrecimento.html"><span class="frentes__nome">Emagrecimento e composição corporal</span><span class="frentes__linha">Para quem já tentou sozinho e quer entender o que trava.</span><span class="frentes__ir" aria-hidden="true"></span></a></li><li><a href="avaliacao-hormonal.html"><span class="frentes__nome">Avaliação hormonal</span><span class="frentes__linha">Disposição, sono, libido e humor, lidos no exame e na conversa.</span><span class="frentes__ir" aria-hidden="true"></span></a></li><li><a href="lipedema.html"><span class="frentes__nome">Lipedema</span><span class="frentes__linha">A gordura que a dieta não alcança tem nome.</span><span class="frentes__ir" aria-hidden="true"></span></a></li><li><a href="check-up.html"><span class="frentes__nome">Check-up</span><span class="frentes__linha">A investigação que não para no “dentro da referência”.</span><span class="frentes__ir" aria-hidden="true"></span></a></li></ul>
-  <div class="bloco acao"><a class="elo" href="servicos.html">Ver os serviços</a></div>
+  <div class="bloco acao acao--elos"><a class="elo" href="servicos.html">Ver os serviços</a></div>
 </section>
 
 <section class="secao grade responde" data-responde aria-labelledby="responde-titulo">
@@ -212,7 +201,7 @@
       <template data-instagram-modelo><li><a data-link><img data-foto alt="" width="540" height="960" data-slop-allow="broken-image"><span data-legenda></span></a></li></template>
       <div class="grade ig__pe">
         <p class="nota ig__exemplo">Exemplo com as capas de vídeos já aprovados. Com o perfil ligado, aqui entram os posts mais recentes dele, sem ninguém mexer no site.</p>
-        <div class="acao"><a class="elo" href="https://www.instagram.com/dr.ranieri/" target="_blank" rel="noopener">Seguir @dr.ranieri</a></div>
+        <div class="acao acao--elos"><a class="elo" href="https://www.instagram.com/dr.ranieri/" target="_blank" rel="noopener">Seguir @dr.ranieri</a></div>
       </div>
     </div>
   </div>

@@ -253,3 +253,173 @@
   .metade__fotos img, .indice__fundos img { transition: none; transform: none; }
   .agendar-fixo { transition: none; }
 }
+
+/* =====================================================================================================
+   PÁGINAS INTERNAS · composição sem vazios
+   Tudo daqui para baixo só vale com <body class="interna">. A home não tem essa classe e não muda.
+
+   A geometria é uma só, em todas as páginas internas:
+   · TEXTO nas colunas 1 a 6, sempre na margem esquerda da grade. A coluna 7 é o respiro entre o texto e a foto.
+   · FOTOGRAFIA em prancha: da coluna 8 até a borda direita da tela (sangra a margem da grade), do pé do
+     cabeçalho até o pé da tela. Fica presa (sticky) enquanto o texto ao lado rola. Borda reta, sem degradê
+     e sem zoom. A foto é sempre à direita, nunca alterna de lado.
+   · Quando o assunto muda dentro da mesma seção, uma foto funde na outra (só opacidade). Entre duas seções,
+     uma prancha encosta na outra: corte seco, como dois quadros de um filme.
+   · A mesma prancha serve a leitura (.leitura), os três momentos do método (.metade), as quatro frases do
+     médico (.quatro) e a lista das frentes em Serviços (.indice). Nenhuma foto fica atrás de texto.
+   · Texto mais baixo que a prancha fica centrado na altura dela, na mesma margem.
+   · Bloco curto sem foto: título largo (até 11 colunas), o parágrafo embaixo, 96 px de respiro.
+   · Lista com fio: ocupa as 12 colunas, a 48 px do título.
+   · Entre duas seções de texto: 96 + 96 px. Nenhum vão acima de 200 px.
+   · Celular: uma coluna, foto de borda a borda em 4:5, 64 px em cima e embaixo de cada bloco de texto,
+     48 + 48 entre dois textos de seções vizinhas no mesmo fundo, 64 + 64 quando o fundo muda,
+     48 px entre um título e a lista dele.
+   ===================================================================================================== */
+
+/* A margem real da tela, em vw: é o quanto a prancha anda para a direita para sangrar até a borda.
+   (--borda não serve aqui: os 50% dela valem a largura de quem usa, e dentro da grade isso dá a margem errada em tela larga.) */
+.interna {
+  --sangra: max(var(--margem), calc(50vw - 760px));
+  /* A prancha tem a altura da tela. Só em tela em pé (janela mais alta que larga) ela para em 70vw de altura e fica
+     centrada: mais alta que isso, viraria uma tira estreita e cortaria o rosto pelos lados. */
+  --prancha-alt: min(calc(100svh - var(--barra)), 70vw);
+  --prancha-topo: calc(var(--barra) + max(0px, (100svh - var(--barra) - 70vw) / 2));
+}
+
+/* ---------- Prancha: a fotografia de uma seção de leitura ---------- */
+.interna .prancha { position: relative; margin: 0; overflow: hidden; background: var(--noite); }
+.interna .prancha img, .interna .quatro__fotos img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 28%; }
+.interna .prancha img[data-plano="detalhe"], .interna .quatro__fotos img[data-plano="detalhe"] { object-position: 50% 50%; }
+/* quadro de vídeo em pé (9:16), com a sala inteira: o rosto fica mais embaixo, então a prancha mostra a parte de baixo */
+.interna img[data-plano="quadro"] { object-position: 50% 65%; }
+.interna .prancha--cel, .interna .quatro__fotos { display: none; }
+
+/* ---------- O médico: o palco das quatro frases prende logo abaixo do cabeçalho (e não por baixo dele),
+   para a prancha dele encostar na prancha da seção de cima e o respiro acima da lista ser só o da lista.
+   A primeira frase acende quando o palco chega ao meio da tela. ---------- */
+.interna .quatro.anima .quatro__palco { top: var(--barra); height: calc(100svh - var(--barra)); padding-block: 0; }
+.interna .quatro__marcos i:nth-child(1) { top: 0; height: 120svh; }
+/* a linha de apoio de cada frase não deixa uma palavra sozinha na segunda linha */
+.interna .quatro__lista span { max-width: 34em; text-wrap: pretty; }
+
+@media (min-width: 861px) {
+  /* respiro das seções de texto: 96 em cima e embaixo, 96 + 96 entre duas */
+  .interna .faixa, .interna .assinatura { padding-block: var(--e7); }
+  /* onde há barra de rolagem que ocupa espaço, 50vw passa alguns px da borda: a seção corta a sobra sem virar caixa de rolagem */
+  .interna .leitura, .interna .quatro, .interna .metade { overflow-x: clip; }
+
+  /* ----- Leitura com prancha: texto nas colunas 1 a 6, prancha da coluna 8 até a borda da tela ----- */
+  .interna .leitura { padding-block: 0; align-items: center; }
+  .interna .leitura > .leitura__parte {
+    grid-column: 1 / span 6; grid-row: 1;
+    display: grid; grid-template-columns: subgrid; align-content: start;   /* o título em degrau continua na grade */
+    padding-block: var(--e7);
+  }
+  .interna .leitura__parte > * { grid-column: 1 / -1; }
+  .interna .leitura__parte > .bloco { grid-column: 1 / span 5; }
+  .interna .leitura > .prancha {
+    grid-column: 8 / -1; grid-row: 1; align-self: start;
+    position: sticky; top: var(--prancha-topo); height: var(--prancha-alt);
+    margin-right: calc(var(--sangra) * -1);
+  }
+  .interna .prancha img { position: absolute; inset: 0; }
+  .interna .prancha [data-foto] { opacity: 0; transition: opacity 1.1s var(--calma); }
+  .interna .prancha [data-foto].ativa { opacity: 1; }
+  /* leitura em duas partes (páginas de serviço, atendimento): a mesma prancha acompanha as duas e troca de foto */
+  .interna .frente > .leitura__parte { padding-bottom: 0; }
+  .interna .frente > .prancha ~ .leitura__parte { grid-row: 2; padding-bottom: var(--e7); }
+  .interna .frente > .prancha { grid-row: 1 / span 2; }
+
+  /* ----- O médico: as quatro frases à esquerda, e a prancha troca de foto com a frase acesa ----- */
+  .interna .quatro__palco { min-height: 0; padding-block: 0; align-content: normal; align-items: center; }
+  .interna .quatro__lista { grid-column: 1 / span 6; grid-row: 1; padding-block: var(--e7); }
+  .interna .quatro__fotos {
+    display: block; grid-column: 8 / -1; grid-row: 1; align-self: start;
+    position: sticky; top: var(--prancha-topo); height: var(--prancha-alt);
+    margin-right: calc(var(--sangra) * -1);
+    overflow: hidden; background: var(--obsidiana);
+  }
+  .interna .quatro__fotos img { position: absolute; inset: 0; opacity: 0; transition: opacity 1.1s var(--calma); }
+  .interna .quatro__fotos img.ativa { opacity: 1; }
+  .interna .quatro.anima .quatro__palco { grid-template-rows: minmax(0, 1fr); }
+  .interna .quatro.anima .quatro__lista { padding-block: 0; }
+  .interna .quatro.anima .quatro__fotos { position: relative; top: auto; align-self: center; }
+
+  /* ----- O método: a mesma prancha, e os três momentos um embaixo do outro, sem tela vazia entre eles ----- */
+  .interna .metade__textos { grid-column: 1 / span 6; }
+  .interna .metade__passo { min-height: 0; display: block; padding-block: var(--e7); }
+  .interna .metade__passo p { max-width: 34em; }
+  .interna .metade__fotos { grid-column: 8 / -1; top: var(--prancha-topo); height: var(--prancha-alt); margin-right: calc(var(--sangra) * -1); }
+  .interna .metade__fotos img { transform: none; transition: opacity 1.1s var(--calma); object-position: 50% 28%; }
+  .interna .metade__fotos img[data-plano="detalhe"] { object-position: 50% 50%; }
+  .interna .metade__fotos img[data-plano="quadro"] { object-position: 50% 65%; }
+
+  /* ----- Serviços: a lista das frentes à esquerda e a foto da frente em prancha, ao lado, e não mais atrás do texto ----- */
+  .interna .indice { min-height: 0; padding-block: 0; align-content: normal; align-items: center; overflow: visible; overflow-x: clip; }
+  .interna .indice__lista { grid-column: 1 / span 6; grid-row: 1; padding-block: var(--e7); }
+  .interna .indice__fundos {
+    position: sticky; inset: auto; top: var(--prancha-topo); z-index: auto;
+    grid-column: 8 / -1; grid-row: 1; align-self: start;
+    height: var(--prancha-alt); margin-right: calc(var(--sangra) * -1);
+    overflow: hidden; background: var(--noite);
+  }
+  .interna .indice__fundos::after { content: none; }
+  .interna .indice__fundos img { transform: none; transition: opacity .9s var(--calma); object-position: 50% 28%; }
+  .interna .indice__fundos img.ativa { opacity: 1; }
+  .interna .indice__fundos img[data-plano="quadro"] { object-position: 50% 65%; }
+
+  /* ----- Bloco curto: título largo numa linha (ou duas), o parágrafo embaixo ----- */
+  .interna .faixa--larga > .degrau { grid-column: 1 / span 11; display: block; }
+  .interna .faixa--larga > .degrau > span { display: inline-block; }
+  .interna .faixa--larga > .bloco { grid-column: 1 / span 6; }
+  .interna .faixa--larga > .bloco p { max-width: 34em; }
+  .interna .problema { padding-bottom: var(--e6); }
+
+  /* ----- Listas: ocupam a largura, a 48 px do título ----- */
+  .interna .explica, .interna .passos { margin-top: var(--e5); }
+  .interna .perguntas { grid-column: 1 / -1; margin-top: var(--e5); }
+}
+
+@media (max-width: 860px) {
+  /* 64 px em cima e embaixo de cada bloco de texto; fecho e rodapé com 64 + 64 */
+  .interna .faixa, .interna .leitura, .interna .assinatura { padding-block: var(--e6); }
+  .interna .rodape { padding-top: var(--e6); }
+  /* dois textos de seções vizinhas no mesmo fundo: 48 + 48 */
+  .interna .frente, .interna .publico { padding-bottom: var(--e5); }
+  .interna .outras { padding-block: var(--e5); }
+  .interna .outras + .fecho, .interna .publico + .fecho { padding-top: var(--e5); }
+  /* quando a leitura termina numa lista, o respiro de baixo do último item (que não tem fio embaixo) não soma aos 48 + 48 */
+  .interna .frente > .leitura__parte:last-child > .trecho:last-child > .itens:last-child li:last-child { padding-bottom: 0; }
+  /* a seção que termina em foto encosta na seguinte: os 64 px ficam do lado do texto */
+  .interna .estudo, .interna .como { padding-bottom: 0; }
+  /* título curto numa linha só */
+  .interna .outras .degrau > span { display: inline; padding-left: 0; }
+  /* 48 px entre um título e a lista dele */
+  .interna .explica, .interna .passos, .interna .perguntas { margin-top: var(--e5); }
+
+  /* a prancha no celular é a foto da seção: de borda a borda, 4:5, a 64 px do texto.
+     Só a primeira foto aparece; a segunda (a que funde no computador) fica sem caixa, para o celular nem baixar. */
+  .interna .prancha { aspect-ratio: 4 / 5; margin: var(--e6) calc(var(--borda) * -1) 0; }
+  .interna .prancha picture + picture, .interna .prancha picture ~ img, .interna .prancha--pc { display: none; }
+  .interna .prancha--cel { display: block; }
+  .interna .prancha + .leitura__parte { margin-top: var(--e6); }
+
+  /* sem a animação (reduzir movimento), as quatro frases são um bloco de texto comum */
+  .interna .quatro__palco { min-height: 0; padding-block: var(--e6); }
+
+  .interna .metade__passo { padding-bottom: var(--e6); }
+  .interna .metade__foto-cel { margin-bottom: var(--e6); }
+  /* nesta cena o texto ocupa quase a tela inteira: o véu de baixo sobe junto com ele */
+  .interna .chegar::after {
+    background: linear-gradient(0deg, rgba(var(--tinta), .92) 0, rgba(var(--tinta), .76) 48%, rgba(var(--tinta), .56) 72%, rgba(var(--tinta), 0) 96%);
+  }
+
+  .interna .indice { padding-block: var(--e6) 0; }
+  .interna .indice__foto { margin-bottom: var(--e6); }
+  .interna .indice__lista li:last-child .indice__item { padding-bottom: var(--e5); }   /* o filete do link já ocupa 11 px */
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .interna .prancha [data-foto], .interna .quatro__fotos img, .interna .metade__fotos img, .interna .indice__fundos img,
+  .interna .indice__nome { transition: none; }
+}

@@ -45,7 +45,6 @@
 .indice__lista a {
   display: block; padding-block: 8px;
   font: 400 clamp(30px, 8.6vw, 44px)/1.2 var(--serif); letter-spacing: var(--rastro); text-transform: uppercase;
-  transition: color .3s var(--calma);
 }
 .indice__lista a:hover { color: var(--champanhe); }
 @supports not selector(:popover-open) { .indice, .cab__menu { display: none; } }
@@ -144,10 +143,9 @@
   .cab__nav a {
     display: flex; align-items: center; min-height: 44px; white-space: nowrap;
     font: 400 11px/1 var(--sans); letter-spacing: .2em; text-transform: uppercase;
-    transition: color .3s var(--calma);
   }
   .cab__nav a:hover { color: var(--champanhe); }
-  .cab__agendar { display: inline-flex; flex: none; min-height: 44px; margin-top: 6px; }
+  .cab__agendar { display: inline-flex; flex: none; min-height: 44px; margin-top: 6px; font-size: 11px; }   /* o mesmo corpo do menu */
   .heroi { --cab: 126px; --respiro: 48px; }
 }
 @media (min-width: 960px) and (max-width: 1099px) {
@@ -174,7 +172,7 @@
     --folga: 28px;         /* do queixo até a base da tela, no mínimo */
     --col: calc((100cqw - 2 * var(--bd) - 11 * var(--calha)) / 12);
     /* o corpo do título: pela largura, a 2ª linha começa na coluna 3 com o segundo V no eixo da cabeça
-       (e acaba na coluna 10); pela altura, o rosto cabe inteiro na tela */
+       (e acaba perto do fim da coluna 10); pela altura, o rosto cabe inteiro na tela */
     --tf-l: calc((var(--apice) * 100cqw - var(--bd) - 2 * (var(--col) + var(--calha))) / var(--kv));
     --tf-a: calc((100cqh - var(--cab) - var(--respiro) - 30cqw - var(--folga)) / (2 * var(--lh) - var(--desce)));
     --tf: clamp(4.2cqw, var(--tf-a), var(--tf-l));
@@ -230,9 +228,10 @@
   .heroi { max-width: 2560px; margin-inline: auto; min-height: max(100svh, calc(var(--cab) + var(--respiro) + 940px + var(--folga))); }
 }
 
-/* ---------- Ponteiro: o título desliza uns pixels por trás dele (só com mouse) ---------- */
+/* ---------- Ponteiro: enquanto o mouse anda, o título desliza até 8 px por trás dele; quando o mouse para,
+   o título volta para a margem (heroi.js zera --px e --py) ---------- */
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .manchete { transform: translate3d(calc(var(--px, 0) * -8px), calc(var(--py, 0) * -4px), 0); transition: transform 1s var(--calma); }
+  .manchete { transform: translate3d(calc(var(--px, 0) * -8px), calc(var(--py, 0) * -4px), 0); transition: transform 1.2s var(--calma); }
 }
 
 @media (prefers-reduced-motion: reduce) {

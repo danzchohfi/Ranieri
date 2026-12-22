@@ -23,17 +23,17 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Forum&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/base.css?v=20">
-<link rel="stylesheet" href="../assets/a.css?v=20">
+<link rel="stylesheet" href="../assets/base.css?v=23">
+<link rel="stylesheet" href="../assets/a.css?v=23">
 <style>.entrada .cena__fundo img { object-position: 50% 35%; }
-.insta-linha { background: var(--noite); }
-.insta-linha .destaque { grid-column: 1 / span 7; }
-.leitura .nota { margin-top: var(--e5); }
-@media (max-width: 860px) { .entrada .cena__fundo img { object-position: 50% 35%; } .insta-linha .destaque { grid-column: 1 / -1; } }</style>
+.leitura .nota { margin-top: var(--e5); max-width: none; }
+.estudo .insta-linha { margin-top: var(--e7); }
+.estudo .insta-linha .elo { margin-top: var(--e4); }
+@media (max-width: 860px) { .entrada .cena__fundo img { object-position: 50% 35%; } .estudo .insta-linha { margin-top: var(--e5); } }</style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Início", "item": "https://pages.vitaminapublicitaria.com.br/Ranieri/a/"}, {"@type": "ListItem", "position": 2, "name": "O médico", "item": "https://pages.vitaminapublicitaria.com.br/Ranieri/a/medico.html"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Physician", "name": "Dr. Ranieri Paiva", "jobTitle": "Diretor Técnico", "identifier": {"@type": "PropertyValue", "propertyID": "CRM-SP", "value": "253.807"}, "worksFor": {"@type": "MedicalClinic", "name": "Clínica Ranieri", "url": "https://pages.vitaminapublicitaria.com.br/Ranieri/a/"}, "url": "https://pages.vitaminapublicitaria.com.br/Ranieri/a/medico.html", "image": "https://pages.vitaminapublicitaria.com.br/Ranieri/assets/foto/bracos-largo.jpg", "sameAs": ["https://www.instagram.com/dr.ranieri/"]}</script>
 </head>
-<body>
+<body class="interna">
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
 
 <header class="topo" data-topo>
@@ -70,12 +70,17 @@
     </div>
   </section>
   <section class="leitura grade" aria-labelledby="porque">
-    <div class="trecho">
-      <h2 id="porque" class="display">Por que eu atendo assim</h2>
-      <p class="destaque">“A maior parte das pessoas que chega aqui já tentou. Fez dieta, voltou para a academia, parou, tentou de novo, e saiu de cada tentativa achando que o problema era a própria força de vontade. Quase nunca é. Quase sempre tem alguma coisa no corpo atrapalhando junto, e ninguém foi medir.</p>
-      <p class="destaque">Por isso eu não começo pelo tratamento. Eu começo pela história, peço os exames que ela pede, e só depois proponho alguma coisa.”</p>
-      <p class="nota">Aqui entram a trajetória e a formação do Dr. Ranieri, contadas sem recitar currículo, quando ele mandar.</p>
+    <div class="leitura__parte">
+      <div class="trecho">
+        <h2 id="porque" class="display">Por que eu atendo assim</h2>
+        <p class="destaque">“A maior parte das pessoas que chega aqui já tentou. Fez dieta, voltou para a academia, parou, tentou de novo, e saiu de cada tentativa achando que o problema era a própria força de vontade. Quase nunca é. Quase sempre tem alguma coisa no corpo atrapalhando junto, e ninguém foi medir.</p>
+        <p class="destaque">Por isso eu não começo pelo tratamento. Eu começo pela história, peço os exames que ela pede, e só depois proponho alguma coisa.”</p>
+        <p class="nota">Aqui entram a trajetória e a formação do Dr. Ranieri, contadas sem recitar currículo, quando ele mandar.</p>
+      </div>
     </div>
+    <figure class="prancha prancha--pc">
+      <picture><source media="(max-width: 860px)" srcset="../assets/a/pr-sorriso-p.jpg"><img src="../assets/a/pr-sorriso.jpg" srcset="../assets/a/pr-sorriso-p.jpg 960w, ../assets/a/pr-sorriso.jpg 1500w" sizes="43vw" alt="Dr. Ranieri Paiva sorrindo, em retrato próximo, no consultório" width="1500" height="2000" loading="lazy" decoding="async"></picture>
+    </figure>
   </section>
 
   <section class="quatro" data-quatro aria-labelledby="faco">
@@ -87,25 +92,30 @@
         <li data-linha><b>Eu explico.</b><span>Cada resultado, na tela, sem jargão.</span></li>
         <li data-linha><b>Eu acompanho.</b><span>Toda semana, até o resultado.</span></li>
       </ul>
+      <div class="quatro__fotos">
+        <img class="ativa" data-foto="0" src="../assets/a/pr-olha.jpg" srcset="../assets/a/pr-olha-p.jpg 960w, ../assets/a/pr-olha.jpg 1500w" sizes="43vw" alt="Dr. Ranieri Paiva escrevendo no notebook e olhando para a câmera" width="1500" height="2000" loading="lazy" decoding="async">
+        <img data-foto="1" data-plano="detalhe" src="../assets/a/pr-pasta.jpg" srcset="../assets/a/pr-pasta-p.jpg 960w, ../assets/a/pr-pasta.jpg 1501w" sizes="43vw" alt="As mãos do Dr. Ranieri sobre a mesa, ao lado da pasta da Clínica Ranieri e de uma caneta" width="1501" height="2000" loading="lazy" decoding="async">
+        <img data-foto="2" src="../assets/a/pr-tela.jpg" srcset="../assets/a/pr-tela-p.jpg 960w, ../assets/a/pr-tela.jpg 1500w" sizes="43vw" alt="Dr. Ranieri Paiva lendo a tela do notebook, à mesa do consultório" width="1500" height="2000" loading="lazy" decoding="async">
+        <img data-foto="3" src="../assets/a/pr-digita.jpg" srcset="../assets/a/pr-digita-p.jpg 960w, ../assets/a/pr-digita.jpg 1500w" sizes="43vw" alt="Dr. Ranieri Paiva sorrindo enquanto escreve no notebook, à mesa do consultório" width="1500" height="2000" loading="lazy" decoding="async">
+      </div>
     </div>
     <div class="quatro__marcos" aria-hidden="true"><i data-marco="0"></i><i data-marco="1"></i><i data-marco="2"></i><i data-marco="3"></i></div>
   </section>
 
-  <section class="dupla grade" aria-labelledby="estudo">
-    <div class="dupla__texto">
+  <section class="leitura estudo grade" aria-labelledby="estudo">
+    <div class="leitura__parte">
       <h2 id="estudo" class="display degrau"><span>O que eu indico</span><span>tem estudo por trás.</span></h2>
       <div class="bloco">
         <p class="destaque">“Eu leio, vou a congresso e trago para a consulta o que a evidência mostra, inclusive quando ela desmonta um boato. Se um tratamento não tem estudo que sustente, ele não entra.”</p>
       </div>
+      <div class="bloco insta-linha" role="group" aria-label="Instagram do Dr. Ranieri">
+        <p class="destaque">“No Instagram eu respondo as perguntas que mais chegam ao consultório.”</p>
+        <a class="elo" href="https://www.instagram.com/dr.ranieri/" target="_blank" rel="noopener">Seguir @dr.ranieri</a>
+      </div>
     </div>
-    <figure class="dupla__foto moldura">
+    <figure class="prancha">
       <img src="../assets/perto.jpg" alt="Dr. Ranieri Paiva em close, olhando para o lado, no consultório" width="1280" height="1884" loading="lazy" decoding="async">
     </figure>
-  </section>
-
-  <section class="faixa insta-linha grade" aria-label="Instagram do Dr. Ranieri">
-    <p class="destaque">“No Instagram eu respondo as perguntas que mais chegam ao consultório.”</p>
-    <div class="bloco"><a class="elo" href="https://www.instagram.com/dr.ranieri/" target="_blank" rel="noopener">Seguir @dr.ranieri</a></div>
   </section>
 
   <section class="assinatura fecho" aria-labelledby="fecho">
@@ -156,7 +166,7 @@
 
 <div class="agendar-fixo" data-agendar-fixo><a class="btn" href="https://wa.me/5511000000000?text=Ol%C3%A1%2C%20quero%20agendar%20uma%20avalia%C3%A7%C3%A3o" target="_blank" rel="noopener">Agendar avaliação</a></div>
 
-<script src="../assets/site.js?v=20"></script>
-<script src="../assets/a.js?v=20"></script>
+<script src="../assets/site.js?v=23"></script>
+<script src="../assets/a.js?v=23"></script>
 </body>
 </html>

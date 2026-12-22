@@ -12,9 +12,14 @@
   --texto: rgba(20, 23, 31, .8);
   --apoio: rgba(20, 23, 31, .7);
   --fio: rgba(20, 23, 31, .18);
-  --papel-escuro: #D6CEBF;        /* fundo da moldura enquanto a foto carrega */
+  /* o papel: o claro da marca "em matéria" (papel de algodão, grão visível, no fundo inteiro; manual v1.1, p. 9),
+     na cor Pedra da direção de marca (#D8CFBF, o "claro" da paleta da p. 4), que lê como bege e não como branco.
+     Nada na página é mais claro que o papel. O ladrilho tem 1024 pontos e é mostrado em 512 px (nítido em retina). */
+  --papel: #D8CFBF;
+  --papel-grao: url(b/papel.webp?p=2);
+  --papel-escuro: #C9BFAE;        /* fundo da moldura enquanto a foto carrega */
   --ar: var(--secao);              /* respiro entre partes da página */
-  background: var(--calcario); color: var(--texto); font-weight: 400;
+  background: var(--papel) var(--papel-grao) 0 0 / 512px 512px; color: var(--texto); font-weight: 400;
 }
 .clara :focus-visible { outline-color: var(--obsidiana); }
 .clara ::selection { background: var(--obsidiana); color: var(--marfim); }
@@ -29,13 +34,13 @@
 
 /* cabeçalho e menu também claros */
 .clara .topo { color: var(--obsidiana); }
-.clara .topo::before { background: rgba(228, 221, 208, .95); }
+.clara .topo::before { background: rgba(216, 207, 191, .96); }
 .clara .topo__nav a:hover, .clara .topo__nav a[aria-current="page"] { color: var(--obsidiana); }
 .clara .topo__nav a { position: relative; color: rgba(20, 23, 31, .74); }
 .clara .topo__nav a[aria-current="page"]::after {
   content: ''; position: absolute; left: 0; right: 0; bottom: -10px; height: 1px; background: var(--obsidiana);
 }
-.clara .menu { background: var(--calcario); }
+.clara .menu { background: var(--papel) var(--papel-grao) 0 0 / 512px 512px; }
 .clara .menu__lista a { color: var(--obsidiana); }
 .clara .menu__lista a:hover { color: var(--noite); }
 .clara .menu__lista a[aria-current="page"] { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .18em; }
@@ -69,13 +74,18 @@
    HOME
    ============================================================ */
 
-/* 1 · capa: a fotografia deitada vem primeiro e ocupa a tela de uma borda à outra, desde o alto da página;
-   a frase, o texto e o botão ficam logo abaixo, empilhados na margem da grade, e tudo cabe na primeira tela */
-.capa-b { display: flex; flex-direction: column; min-height: max(100svh, 720px); }
-.capa-b__foto { position: relative; flex: 1 1 auto; min-height: 400px; margin: 0; overflow: hidden; background: var(--noite); }
+/* 1 · capa: a fotografia deitada do consultório ocupa a primeira tela inteira, de borda a borda e do alto ao pé,
+   sem nada cortando a foto; a frase, o texto e o botão ficam direto sobre a parte escura da sala, à esquerda */
+.capa-b { position: relative; height: 100svh; min-height: 620px; overflow: hidden; background: #0E141B; }
+.capa-b__foto { position: absolute; inset: 0; margin: 0; }
 .capa-b__foto picture { position: absolute; inset: 0; }
-.capa-b__foto img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0%; }
-.capa-b__texto .display--abertura { font-size: clamp(32px, 3.4vw, 54px); }
+.capa-b__foto img { width: 100%; height: 100%; object-fit: cover; object-position: 42% 38%; filter: brightness(.86); }
+.capa-b__texto { position: absolute; left: 0; right: 0; bottom: clamp(120px, 21svh, 250px); color: var(--marfim); }
+.capa-b__texto .display--abertura { font-size: clamp(28px, min(2.9vw, 5svh), 48px); color: var(--marfim); text-shadow: 0 1px 28px rgba(8, 12, 18, .55); }
+.capa-b__texto .bloco p { color: rgba(240, 235, 226, .92); text-shadow: 0 1px 18px rgba(8, 12, 18, .7); }
+.capa-b__texto .legal { color: rgba(240, 235, 226, .82); text-shadow: 0 1px 14px rgba(8, 12, 18, .7); }
+.capa-b__texto .btn { background: var(--papel); color: var(--obsidiana); }
+.capa-b__texto .btn:hover { background: var(--papel-escuro); }
 
 /* enquanto o cabeçalho está sobre a foto da capa, marca, links e botão ficam claros;
    depois de rolar ele volta a ser a barra de papel com o símbolo */
@@ -83,8 +93,8 @@
 .sobre-foto .topo:not(.is-rolado) { color: var(--marfim); }
 .sobre-foto .topo:not(.is-rolado) .topo__nav a { color: rgba(240, 235, 226, .9); }
 .sobre-foto .topo:not(.is-rolado) .topo__nav a:hover { color: var(--marfim); }
-.sobre-foto .topo:not(.is-rolado) .btn { background: var(--marfim); color: var(--obsidiana); }
-.sobre-foto .topo:not(.is-rolado) .btn:hover { background: var(--calcario); }
+.sobre-foto .topo:not(.is-rolado) .btn { background: var(--papel); color: var(--obsidiana); }
+.sobre-foto .topo:not(.is-rolado) .btn:hover { background: var(--papel-escuro); }
 .sobre-foto .topo:not(.is-rolado) :focus-visible { outline-color: var(--marfim); }
 .sobre-foto .topo:not(.is-rolado) .topo__assinatura--sobre { opacity: 1; }
 .sobre-foto .topo:not(.is-rolado) .topo__assinatura:not(.topo__assinatura--sobre) { opacity: 0; }
@@ -92,11 +102,8 @@
 .menu-aberto .sobre-foto .topo:not(.is-rolado) { color: var(--obsidiana); }
 .menu-aberto .sobre-foto .topo:not(.is-rolado) .topo__assinatura--sobre { opacity: 0; }
 .menu-aberto .sobre-foto .topo:not(.is-rolado) .topo__assinatura:not(.topo__assinatura--sobre) { opacity: 1; }
-@keyframes assenta { from { transform: scale(1.04); } to { transform: none; } }
-.capa-b__foto img { animation: assenta 2.6s var(--calma) both; }
-.capa-b__texto { padding-block: var(--e5); }
-.capa-b__texto .bloco { grid-column: 1 / span 9; margin-top: var(--e3); }
-.capa-b__texto .bloco p { max-width: 52em; }
+.capa-b__texto .bloco { grid-column: 1 / span 4; margin-top: var(--e3); }
+.capa-b__texto .bloco p { max-width: 20em; }
 .capa-b__texto .bloco > .acao { margin-top: var(--e4); }
 
 /* 3 · método: a fotografia larga na grade inteira, e o texto logo abaixo, na mesma margem */
@@ -138,40 +145,66 @@
 .insta__nota { display: none; margin-top: var(--e3); }
 [data-instagram-exemplo] .insta__nota { display: block; }
 .insta .elo { grid-column: 1 / -1; justify-self: start; margin-top: var(--e5); }
-.clara .nota { color: rgba(20, 23, 31, .62); }
+.clara .nota { color: rgba(20, 23, 31, .7); }
 
 /* ============================================================
    PÁGINAS INTERNAS
-   ============================================================ */
-
-/* abertura de página: trilha, título e linha fina, empilhados na coluna 1 */
-.abertura { padding-top: calc(var(--barra) + var(--e7)); padding-bottom: var(--e7); }
-.abertura .trilha { grid-column: 1 / -1; margin-bottom: var(--e4); }
-.abertura h1 { grid-column: 1 / span 10; }
-.abertura .lead { grid-column: 1 / span 7; margin-top: var(--e4); }
-.abertura .acao { grid-column: 1 / -1; margin-top: var(--e5); }
+   ============================================================
+   A geometria, decidida uma vez e igual nas oito páginas (computador):
+   · TEXTO nas colunas 1 a 7 da grade, sempre a partir da margem, com o parágrafo em no máximo 36em.
+   · FOTOGRAFIA nas colunas 8 a 12, dentro da grade (não sangra até a borda da tela), sempre à direita e de
+     borda reta sobre o papel: é a mesma coluna da foto em pé da home (.dupla). Em pé quando acompanha a leitura
+     (4:5; 2:3 no retrato que abre o médico); ao lado de bloco curto (a faixa de cor, o endereço, o fecho e o trecho final do médico) ela tem
+     a altura do texto desse bloco: vai do alto das maiúsculas do título até a base da última linha ou do botão.
+   · O alto da foto fica na altura das maiúsculas da primeira linha do texto ao lado (o título ou a trilha):
+     o título começa no alto, sem retângulo vazio em cima dele.
+   · Quando o texto é mais alto que a foto, a coluna da foto fica presa logo abaixo do cabeçalho (sticky)
+     enquanto o texto rola, e a fotografia troca conforme o capítulo, só por opacidade (sem zoom, sem movimento).
+     Nas páginas de serviço o índice "Nesta página" vem logo abaixo da foto, como legenda dela.
+   · As listas de links ocupam a largura: "As outras frentes" vai da coluna 1 à 12; no sumário dos serviços a
+     lista fica nas colunas 1 a 7 (nome, linha e link empilhados na margem) e a foto da frente apontada, nas 8 a 12.
+   · Respiros: --secao entre uma parte e outra da página; --e7 (96) entre capítulos da mesma folha e em volta
+     da faixa de cor; 48 entre um título e a lista dele. Nunca dois respiros somados.
+   No celular a página continua em uma coluna, com a foto de borda a borda logo depois da abertura. */
 
 /* bloco de texto que divide as colunas da grade com a página (para o título em degrau funcionar dentro dele) */
-.sub { display: grid; grid-template-columns: subgrid; align-content: end; }
+.sub { display: grid; grid-template-columns: subgrid; align-content: start; }
 .sub > * { grid-column: 1 / -1; }
 
-/* abertura com prancha em pé à direita: o texto assenta na base da foto */
-.abertura--prancha { align-items: end; }
-.abertura--prancha .abertura__texto { grid-column: 1 / span 7; }
-.abertura--prancha .abertura__texto .lead { margin-top: var(--e4); }
-.abertura__foto { position: relative; grid-column: 8 / -1; aspect-ratio: 4 / 5; margin: 0; overflow: hidden; background: var(--papel-escuro); }
-.abertura__foto img { width: 100%; height: 100%; object-fit: cover; }
-.abertura__foto--alta { aspect-ratio: 2 / 3; }
-.abertura--prancha .abertura__texto > * { grid-column: 1 / -1; }
-.abertura__texto .legal { margin-top: var(--e2); }
-.sumario__foto { overflow: hidden; background: var(--papel-escuro); }
-.sumario__foto img { width: 100%; height: 100%; object-fit: cover; }
+/* a folha: a leitura à esquerda e a coluna da fotografia à direita. Cada bloco de texto ocupa uma linha da grade;
+   a última linha (1fr) recebe a sobra quando a foto é mais alta que o texto, para a foto nunca afastar os blocos. */
+.folha { grid-template-rows: repeat(8, auto) 1fr; align-items: start; }
+.folha > * { grid-column: 1 / span 7; }
+.folha--abre { padding-top: calc(var(--barra) + var(--e7)); }
+.folha + .folha, .lugar + .folha { padding-top: var(--secao); }
+.prancha-linha + .folha, .marfim + .folha { padding-top: var(--e7); }
+
+/* a coluna da fotografia: nasce na altura do título e fica presa logo abaixo do cabeçalho enquanto o texto rola.
+   A altura máxima é a que cabe inteira na primeira tela (o alto da página fica em --barra + --e7). */
+.folha > .lado {
+  grid-column: 8 / -1; grid-row: 1 / -1; justify-self: stretch; position: sticky; top: calc(var(--barra) + var(--e4));
+  max-height: calc(100vh - var(--barra) - var(--e7) - var(--e3)); max-height: calc(100svh - var(--barra) - var(--e7) - var(--e3));
+}
+aside.lado { display: flex; flex-direction: column; }
+.lado__foto { position: relative; flex: 0 1 auto; min-height: 0; aspect-ratio: 4 / 5; margin: 0; overflow: hidden; background: var(--papel-escuro); }
+.lado__foto--alta { aspect-ratio: 2 / 3; }
+.lado__foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--foco, 50% 22%); }
+/* as fotografias de uma mesma coluna ficam empilhadas; aparece a do capítulo que está sendo lido */
+[data-prancha] { opacity: 0; transition: opacity .6s var(--calma); }
+[data-prancha].ativa { opacity: 1; }
+/* o que só existe numa das larguras */
+.so-cel { display: none; }
+
+/* abertura de página: trilha, título, linha fina e botão, empilhados na coluna 1, no alto da folha */
+.abre .trilha { margin-bottom: var(--e4); }
+.abre .legal { margin-top: var(--e2); }
+.abre .lead { margin-top: var(--e4); }
+.abre .acao { margin-top: var(--e5); }
 
 /* prancha: fotografia larga entre capítulos. Onde o navegador acompanha a rolagem,
    ela abre de dentro para fora enquanto entra na tela; sem isso, já nasce aberta. */
 .prancha { margin: 0; overflow: hidden; background: var(--papel-escuro); }
 .prancha img { width: 100%; height: 100%; object-fit: cover; }
-.prancha--sangra { aspect-ratio: 21 / 9; }
 .prancha--grade { grid-column: 1 / -1; aspect-ratio: 16 / 9; }
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
@@ -181,40 +214,52 @@
     .prancha img { animation: prancha-foto linear both; animation-timeline: view(); animation-range: entry 0% cover 60%; }
   }
 }
-.prancha + .capitulo, .prancha-linha + .capitulo { padding-top: var(--e7); }
 .prancha-linha { padding-top: var(--secao); }
 
 /* capítulo de leitura: título, linha fina e texto numa coluna só, na margem da grade */
-.capitulo { padding-top: var(--secao); }
-.capitulo > h2 { grid-column: 1 / span 9; }
-.capitulo .lead { grid-column: 1 / span 7; margin-top: var(--e3); }
-.texto { grid-column: 1 / span 6; margin-top: var(--e4); }
+.capitulo { padding-top: var(--e7); }
+.capitulo:first-child { padding-top: 0; }
+.capitulo .lead { margin-top: var(--e3); }
+.texto { margin-top: var(--e4); }
 .texto > * + * { margin-top: var(--e2); }
 .texto .fala + p, .texto p + .fala { margin-top: var(--e3); }
 .texto p { max-width: 36em; }
 .texto .elo { margin-top: var(--e5); }
 
-/* faixa de papel mais claro: um respiro de cor só, uma vez por página */
-.marfim { background: var(--marfim); padding-block: var(--secao); margin-top: var(--secao); }
-.marfim > h2 { grid-column: 1 / span 9; }
-.marfim .lead { grid-column: 1 / span 7; margin-top: var(--e3); }
-.marfim + .capitulo, .marfim + .fecho { padding-top: var(--secao); }
+/* faixa de papel um tom mais fechado (o grão continua por baixo): um respiro de cor só, uma vez por página */
+.marfim { background: rgba(20, 23, 31, .055); padding-block: var(--e7); margin-top: var(--e7); align-items: start; }
+.marfim__texto { grid-column: 1 / span 7; }
+.marfim__texto .lead { margin-top: var(--e3); }
+
+/* fotografia ao lado de bloco curto (a faixa, o endereço, o fecho e a folha curta do médico): vai do alto das
+   maiúsculas do título até a base do bloco de texto, para o texto nunca acabar antes da foto. O ::before segura
+   a altura mínima em tela larga, onde o texto fica mais baixo: 3:2 em geral, uma tira (2,6:1) no fecho. */
+.marfim__foto, .lugar__vista, .fecho__foto, .folha__vista {
+  position: relative; grid-column: 8 / -1; align-self: stretch; margin: 0; overflow: hidden; background: var(--papel-escuro);
+}
+.folha > .folha__vista { grid-column: 8 / -1; grid-row: 1 / -1; }
+.marfim__foto::before, .lugar__vista::before, .fecho__foto::before, .folha__vista::before { content: ''; display: block; padding-top: 66.667%; }
+.fecho__foto::before { padding-top: 38%; }
+.marfim__foto img, .lugar__vista img, .fecho__foto img, .folha__vista img {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--foco, 50% 50%);
+}
 
 /* lista de compromissos: cada um com a explicação logo abaixo */
-.compromissos { grid-column: 1 / span 8; margin-top: var(--e6); }
+.compromissos { margin-top: var(--e5); }
 .compromissos li { padding-block: var(--e4); box-shadow: inset 0 1px 0 var(--fio); }
+.compromissos li:last-child { box-shadow: inset 0 1px 0 var(--fio), inset 0 -1px 0 var(--fio); }
 .compromissos b { display: block; font: 400 var(--t-destaque)/1.35 var(--serif); letter-spacing: .01em; color: var(--obsidiana); }
 .compromissos span { display: block; margin-top: var(--e1); max-width: 36em; }
 
-/* fechamento de página: título, texto e botão na coluna 1 */
-.fecho { padding-block: var(--secao); }
-.fecho h2 { grid-column: 1 / span 10; }
+/* fechamento de página: título, texto e botão na coluna 1; a fotografia deitada ao lado.
+   Embaixo sobra menos respiro, porque o rodapé já traz o dele. */
+.fecho { padding-top: var(--secao); padding-bottom: var(--e7); align-items: start; }
+.fecho__texto { grid-column: 1 / span 7; }
 .fecho .bloco { grid-column: 1 / span 6; margin-top: var(--e4); }
-.fecho .bloco:empty { display: none; }
-.fecho .acao { grid-column: 1 / -1; margin-top: var(--e5); }
+.fecho .acao { margin-top: var(--e5); }
 
 /* ---------- O médico ---------- */
-.carta .texto { grid-column: 1 / span 7; margin-top: var(--e5); }
+.carta .texto { margin-top: var(--e5); }
 .carta .fala { max-width: 30em; }
 .carta .fala + .fala { margin-top: var(--e3); }
 .assina { margin-top: var(--e5); }
@@ -222,15 +267,16 @@
 .assina .legal { display: block; margin-top: 4px; }
 
 /* as quatro frases dele, uma por linha, grandes; a explicação logo abaixo de cada uma */
-.verbos { grid-column: 1 / span 9; margin-top: var(--e6); }
+.verbos { margin-top: var(--e5); }
 .verbos li { padding-block: var(--e5); box-shadow: inset 0 1px 0 var(--fio); }
 .verbos li:last-child { box-shadow: inset 0 1px 0 var(--fio), inset 0 -1px 0 var(--fio); }
 .verbos b { display: block; font: 400 var(--t-titulo)/1.08 var(--serif); text-transform: uppercase; letter-spacing: var(--rastro); color: var(--obsidiana); }
 .verbos span { display: block; margin-top: var(--e2); max-width: 36em; }
 
 /* ---------- Serviços: o sumário ---------- */
-.sumario { align-items: start; }
-.sumario__lista { grid-column: 1 / span 7; }
+.folha > .sumario { padding-top: var(--e7); }
+.sumario__foto { overflow: hidden; background: var(--papel-escuro); }
+.sumario__foto img { width: 100%; height: 100%; object-fit: cover; }
 .sumario__item { box-shadow: inset 0 1px 0 var(--fio); }
 .sumario__item:last-child { box-shadow: inset 0 1px 0 var(--fio), inset 0 -1px 0 var(--fio); }
 .sumario__item a { display: block; padding-block: var(--e5); }
@@ -244,24 +290,25 @@
 .sumario__item a:hover .elo::after, .sumario__item a:focus-visible .elo::after { transform: scaleX(.35); }
 .sumario__nome { transition: color .3s var(--calma); }
 .sumario__item a:hover .sumario__nome, .sumario__item a.ativa .sumario__nome { color: var(--noite); }
-.vitrine { grid-column: 9 / -1; position: sticky; top: calc(var(--barra) + var(--e4)); aspect-ratio: 4 / 5; margin: 0; overflow: hidden; background: var(--papel-escuro); }
-.vitrine img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .6s var(--calma); }
+/* a vitrine: a foto da frente apontada, na coluna da fotografia */
+.vitrine img { opacity: 0; transition: opacity .6s var(--calma); }
 .vitrine img.ativa { opacity: 1; }
 
 /* ---------- Páginas de serviço ---------- */
-.servico { align-items: start; padding-bottom: var(--secao); }
-.servico__texto { grid-column: 1 / span 7; }
+.folha > .servico__texto { padding-top: var(--e7); }
 .servico__parte { padding-top: var(--e7); scroll-margin-top: calc(var(--barra) + var(--e4)); }
 .servico__parte:first-child { padding-top: 0; }
 .servico__parte .lead { margin-top: var(--e3); }
 .servico__parte .texto { margin-top: var(--e3); }
-.servico__parte > .texto, .servico__parte > .itens { grid-column: auto; }
-.indice { grid-column: 10 / -1; position: sticky; top: calc(var(--barra) + var(--e4)); }
+
+/* o índice da página, logo abaixo da fotografia, como legenda dela: em duas colunas */
+.indice { flex: none; margin-top: var(--e3); }
 .indice__titulo { font: 500 10.5px/1 var(--sans); letter-spacing: .2em; text-transform: uppercase; color: var(--obsidiana); }
-.indice ol { margin-top: var(--e3); box-shadow: inset 1px 0 0 var(--fio); }
+.indice ol { margin-top: var(--e2); columns: 2; column-gap: var(--calha); }
+.indice li { break-inside: avoid; box-shadow: inset 1px 0 0 var(--fio); }
 .indice a {
-  position: relative; display: block; padding: var(--e1) 0 var(--e1) var(--e3);
-  font: 400 13.5px/1.45 var(--sans); color: var(--apoio); transition: color .3s var(--calma);
+  position: relative; display: block; padding: 7px 0 7px var(--e2);
+  font: 400 13px/1.45 var(--sans); color: var(--apoio); transition: color .3s var(--calma);
 }
 .indice a::before {
   content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 1px; background: var(--obsidiana);
@@ -271,31 +318,31 @@
 .indice a[aria-current="true"] { color: var(--obsidiana); }
 .indice a[aria-current="true"]::before { transform: none; }
 
-/* o que entra: duas colunas de itens, um fio só em cima */
-.itens { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--e5); margin-top: var(--e4); padding-top: var(--e2); box-shadow: inset 0 1px 0 var(--fio); }
-.itens li { padding-block: var(--e2); font: 400 var(--t-destaque)/1.35 var(--serif); letter-spacing: .01em; color: var(--obsidiana); }
+/* o que entra: a lista em duas colunas da mesma altura (lê-se de cima para baixo), um fio só em cima */
+.itens { columns: 2; column-gap: var(--e5); margin-top: var(--e4); padding-top: var(--e2); box-shadow: inset 0 1px 0 var(--fio); }
+.itens li { break-inside: avoid; padding-block: var(--e2); font: 400 var(--t-destaque)/1.35 var(--serif); letter-spacing: .01em; color: var(--obsidiana); }
 
-/* as outras frentes, para seguir lendo */
+/* as outras frentes, para seguir lendo: a lista ocupa a largura da grade */
 .outras { padding-top: var(--secao); }
 .outras h2 { grid-column: 1 / span 9; }
-.outras .linhas { grid-column: 1 / span 8; margin-top: var(--e5); }
+.outras .linhas { grid-column: 1 / -1; margin-top: var(--e5); }
 .outras .linhas a { font: 400 var(--t-destaque)/1.4 var(--serif); letter-spacing: .01em; }
 
 /* ---------- Atendimento ---------- */
-.passos { grid-column: 1 / span 7; }
+.folha > .guia { padding-top: var(--e7); }
 .passos li { padding-block: var(--e5); box-shadow: inset 0 1px 0 var(--fio); }
 .passos li:last-child { box-shadow: inset 0 1px 0 var(--fio), inset 0 -1px 0 var(--fio); }
 .passos h2 { font: 400 var(--t-destaque)/1.35 var(--serif); letter-spacing: .01em; color: var(--obsidiana); }
 .passos p { margin-top: var(--e2); max-width: 36em; }
 
-.lugar { padding-top: var(--secao); align-items: end; }
+/* o endereço: bloco curto, com a fotografia deitada do consultório ao lado. A parede de pedra (.lugar__foto),
+   que só existe em arquivo pequeno, fica para o celular. */
+.lugar { padding-top: var(--secao); align-items: start; }
 .lugar__texto { grid-column: 1 / span 7; }
-.lugar__texto > .texto { grid-column: 1 / span 6; }
-.lugar__texto .texto { margin-top: var(--e4); }
-.lugar__foto { grid-column: 8 / -1; aspect-ratio: 4 / 5; }
+.lugar__foto { aspect-ratio: 4 / 5; }
 .lugar__foto img { object-position: 60% 40%; }
 
-.perguntas { grid-column: 1 / span 8; margin-top: var(--e6); }
+.perguntas { margin-top: var(--e5); }
 .perguntas details { box-shadow: inset 0 1px 0 var(--fio); }
 .perguntas details:last-child { box-shadow: inset 0 1px 0 var(--fio), inset 0 -1px 0 var(--fio); }
 .perguntas summary {
@@ -312,6 +359,17 @@
 .perguntas details[open] summary::after { transform: rotate(0deg); }
 .perguntas details p { padding-bottom: var(--e4); max-width: 36em; }
 
+/* só no computador: o alto das maiúsculas da primeira linha fica na mesma altura do alto da fotografia ao lado
+   (a caixa da linha da Forum começa um pouco acima da letra; estes recuos tiram essa diferença) */
+@media (min-width: 861px) {
+  /* quem chega por um link do índice encontra o título da parte na altura do alto da fotografia */
+  .servico__parte { scroll-margin-top: calc(var(--barra) + var(--e4) - var(--e7)); }
+  .servico__parte:first-child { scroll-margin-top: calc(var(--barra) + var(--e4)); }
+  .abre > h1:first-child { margin-top: -.165em; }
+  .abre > .trilha:first-child { margin-top: -.46em; }
+  .folha > .capitulo:first-child > h2, .marfim__texto > h2, .lugar__texto > h2, .fecho__texto > h2 { margin-top: -.185em; }
+}
+
 /* ---------- Botão de agendar preso ao pé, só no celular ---------- */
 .agendar-fixo { display: none; }
 
@@ -325,8 +383,12 @@
    ============================================================ */
 @media (max-width: 1100px) {
   .indice { display: none; }
-  .servico__texto { grid-column: 1 / span 9; }
 }
+/* tela baixa para a largura que tem: sem o índice, a fotografia fica com a altura toda da coluna
+   (com ele a foto em pé ficaria achatada, quase quadrada) */
+@media (max-height: 859px) { .indice { display: none; } }
+@media (min-width: 1500px) and (max-height: 939px) { .indice { display: none; } }
+@media (min-width: 1700px) and (max-height: 1019px) { .indice { display: none; } }
 
 @media (max-width: 860px) {
   /* ritmo do celular: todo bloco de texto tem o mesmo espaço em cima (--ar), e as partes não somam espaço */
@@ -334,12 +396,16 @@
   /* espaço para o botão preso ao pé, dentro do rodapé escuro */
   .clara .rodape { padding-bottom: calc(var(--e6) + 56px + env(safe-area-inset-bottom)); }
 
-  .capa-b { display: block; min-height: 0; }
-  .capa-b__foto { aspect-ratio: 4 / 5; min-height: 0; }
-  .capa-b__foto img { object-position: 50% 0%; }
-  .capa-b__texto { padding-block: var(--ar) 0; }
+  /* no celular a foto deitada não cabe inteira em pé: ela vem primeiro, de borda a borda, e o texto segue no papel */
+  .capa-b { height: auto; min-height: 0; overflow: visible; background: none; }
+  .capa-b__foto { position: relative; inset: auto; aspect-ratio: 4 / 5; overflow: hidden; background: var(--noite); }
+  .capa-b__foto img { object-position: 50% 0%; filter: none; }
+  .capa-b__texto { position: static; padding-block: var(--ar) 0; color: inherit; }
+  .capa-b__texto .display--abertura { font-size: min(30px, 7.6vw); color: inherit; text-shadow: none; }
   .capa-b__texto .bloco { grid-column: 1 / -1; }
-  .capa-b__texto .display--abertura { font-size: min(30px, 7.6vw); }
+  .capa-b__texto .bloco p { max-width: none; color: inherit; text-shadow: none; }
+  .capa-b__texto .legal { color: var(--apoio); text-shadow: none; }
+  .capa-b__texto .btn { background: var(--obsidiana); color: var(--marfim); }
   .display--secao { font-size: 22px; }
 
   .faixa, .dupla, .cinema, .insta { padding-block: var(--ar) 0; }
@@ -360,27 +426,30 @@
   .insta__nota { padding-inline: var(--borda); }
   .assinatura { padding-block: var(--ar); }
 
-  .abertura { padding-top: calc(var(--barra) + var(--e6)); padding-bottom: 0; }
-  .abertura h1, .abertura .lead { grid-column: 1 / -1; }
-  .abertura--prancha .abertura__texto, .abertura--prancha .abertura__foto { grid-column: 1 / -1; }
-  .abertura--prancha .abertura__foto { margin-top: var(--ar); margin-inline: calc(var(--borda) * -1); }
+  /* a folha no celular: uma coluna, na ordem do HTML; a coluna da foto volta a ser a prancha de borda a borda */
+  .folha { grid-template-rows: none; }
+  .folha > *, .folha > .lado { grid-column: 1 / -1; grid-row: auto; }
+  .folha--abre { padding-top: calc(var(--barra) + var(--e6)); }
+  .folha + .folha, .marfim + .folha, .lugar + .folha, .prancha-linha + .folha { padding-top: var(--ar); }
+  .folha > .lado { position: relative; top: auto; max-height: none; margin-top: var(--ar); }
+  aside.lado { display: block; }
+  .lado__foto { margin-inline: calc(var(--borda) * -1); }
+  figure.lado { aspect-ratio: 4 / 3; opacity: 1; }
+  figure.lado img { object-position: var(--foco-cel, 50% 50%); }
+  .lado__foto img[data-prancha] { display: none; }
+  .lado__foto img[data-prancha]:first-child { display: block; opacity: 1; }
+  .folha > .lado--pc, .folha > .folha__vista, .marfim__foto, .lugar__vista, .fecho__foto { display: none; }
+  .so-cel { display: block; }
 
   .prancha-linha { padding-top: var(--ar); }
-  .abertura + .prancha { margin-top: var(--ar); }
-  .prancha--sangra { aspect-ratio: 4 / 3; }
   .prancha--grade { aspect-ratio: 4 / 3; margin-inline: calc(var(--borda) * -1); }
-  .prancha + .capitulo, .prancha-linha + .capitulo { padding-top: var(--ar); }
   .capitulo { padding-top: var(--ar); }
-  .capitulo > h2, .capitulo .lead, .texto, .compromissos, .verbos, .carta .texto,
-  .marfim > h2, .marfim .lead, .filme__titulo { grid-column: 1 / -1; }
+  .filme__titulo { grid-column: 1 / -1; }
   .marfim { padding-block: var(--ar); margin-top: var(--ar); }
-  .marfim + .capitulo, .marfim + .fecho { padding-top: var(--ar); }
-  .compromissos, .verbos { margin-top: var(--e5); }
+  .marfim__texto, .fecho__texto, .fecho .bloco { grid-column: 1 / -1; }
   .fecho { padding-block: var(--ar); }
-  .fecho h2, .fecho .bloco { grid-column: 1 / -1; }
 
-  .sumario { padding-top: var(--ar); }
-  .sumario__lista { grid-column: 1 / -1; }
+  .folha > .sumario { padding-top: var(--ar); }
   .vitrine { display: none; }
   .sumario__item a { padding-block: 0 var(--e5); }
   .sumario__item .sumario__foto { display: block; aspect-ratio: 4 / 5; margin: 0 calc(var(--borda) * -1) var(--e4); }
@@ -388,18 +457,19 @@
   .sumario__item + .sumario__item { margin-top: var(--e3); }
   .sumario__item:last-child { box-shadow: none; }
 
-  .servico { padding-bottom: 0; }
-  .servico__texto { grid-column: 1 / -1; padding-top: var(--ar); }
+  .folha > .servico__texto { padding-top: var(--ar); }
   .servico__parte { padding-top: var(--ar); }
-  .itens { grid-template-columns: 1fr; }
+  .itens { columns: auto; }
   .outras { padding-top: var(--ar); }
   .outras h2, .outras .linhas { grid-column: 1 / -1; }
 
-  .passos { grid-column: 1 / -1; margin-top: var(--ar); }
+  .folha > .guia { padding-top: var(--ar); }
   .lugar { padding-top: var(--ar); }
-  .lugar__texto, .lugar__foto, .lugar__texto > .texto { grid-column: 1 / -1; }
+  .lugar__texto, .lugar__foto { grid-column: 1 / -1; }
   .lugar__foto { margin-top: var(--ar); margin-inline: calc(var(--borda) * -1); }
-  .perguntas { grid-column: 1 / -1; margin-top: var(--e5); }
+
+  /* fecho e rodapé com o mesmo respiro (64 + 64) nas páginas internas; a home não entra nesta regra */
+  .interna .rodape { padding-top: var(--e6); }
 
   .rodape__legal .vitamina { margin-left: 0; }
   .clara .rodape__col a { display: inline-flex; align-items: center; min-height: 44px; }
@@ -415,6 +485,5 @@
 
 @media (prefers-reduced-motion: reduce) {
   @view-transition { navigation: none; }
-  .capa-b__foto img { animation: none; }
-  .vitrine img, .indice a::before, .agendar-fixo { transition: none; }
+  .vitrine img, [data-prancha], .indice a, .indice a::before, .agendar-fixo { transition: none; }
 }

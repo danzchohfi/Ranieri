@@ -7,7 +7,7 @@
 <meta name="description" content="Como agendar a avaliação, como é a primeira consulta, onde fica a clínica no Itaim Bibi e as perguntas mais comuns.">
 <!-- Modelo de apresentação (três versões do mesmo site): nenhuma página entra no Google. remover no lançamento -->
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#E4DDD0">
+<meta name="theme-color" content="#D8CFBF">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:site_name" content="Clínica Ranieri">
@@ -24,11 +24,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Forum&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/base.css?v=20">
-<link rel="stylesheet" href="../assets/b.css?v=20">
+<link rel="stylesheet" href="../assets/base.css?v=23">
+<link rel="stylesheet" href="../assets/b.css?v=23">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Preciso de pedido médico para marcar?", "acceptedAnswer": {"@type": "Answer", "text": "Não. Se você tiver exames recentes, traga. Se não tiver, a investigação começa na primeira consulta."}}, {"@type": "Question", "name": "A consulta é presencial?", "acceptedAnswer": {"@type": "Answer", "text": "Sim, na clínica, no Itaim Bibi."}}, {"@type": "Question", "name": "Quanto tempo dura a primeira consulta?", "acceptedAnswer": {"@type": "Answer", "text": "Cerca de uma hora."}}, {"@type": "Question", "name": "Quando o tratamento começa?", "acceptedAnswer": {"@type": "Answer", "text": "Depois que todos os exames chegam e a gente lê cada um junto, no retorno. Nenhuma receita antes disso."}}, {"@type": "Question", "name": "Com que frequência são os retornos?", "acceptedAnswer": {"@type": "Answer", "text": "Durante o tratamento, toda semana, na clínica. Entre um e outro, você fala direto com o médico."}}, {"@type": "Question", "name": "Valores e formas de pagamento?", "acceptedAnswer": {"@type": "Answer", "text": "A equipe passa no WhatsApp, antes de marcar."}}]}</script>
 </head>
-<body class="clara">
+<body class="clara interna">
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
 
 <header class="topo topo--esquerda" data-topo>
@@ -54,24 +54,27 @@
 
 <main id="conteudo">
 
-  <section class="abertura abertura--prancha grade">
-    <div class="abertura__texto sub">
+  <div class="folha folha--abre grade">
+    <header class="abre sub" data-abre>
       <h1 class="display display--abertura">Atendimento</h1>
       <p class="lead">A conversa começa no WhatsApp, com gente do outro lado.</p>
       <div class="acao"><a class="btn" href="https://wa.me/5511000000000?text=Ol%C3%A1%2C%20quero%20agendar%20uma%20avalia%C3%A7%C3%A3o" target="_blank" rel="noopener">Agendar avaliação</a></div>
-    </div>
-    <figure class="abertura__foto">
-      <img src="../assets/b/atendimento.jpg" alt="Dr. Ranieri Paiva sorrindo à mesa do consultório, com as mãos juntas sobre a mesa" width="1200" height="1500" fetchpriority="high">
-    </figure>
-  </section>
+    </header>
 
-  <section class="guia grade" aria-label="Do agendamento ao retorno">
-    <ol class="passos">
-      <li><h2>O agendamento</h2><p>Você chama no WhatsApp e quem responde é a equipe da clínica. A gente marca a primeira consulta e manda a confirmação junto com um vídeo curto do Dr. Ranieri explicando como ela vai ser.</p></li>
-      <li><h2>A primeira consulta</h2><p>Dura cerca de uma hora. Traga os exames que você já tiver, mesmo os antigos, e a lista dos remédios que usa. Na saída, você leva o pedido dos exames e recebe um lembrete para fazê-los antes do retorno.</p></li>
-      <li><h2>O retorno</h2><p>Cerca de uma semana depois, com todos os resultados, a gente lê tudo junto e monta o tratamento. A partir daí, o acompanhamento é toda semana, na clínica.</p></li>
-    </ol>
-  </section>
+    <aside class="lado" data-abre>
+      <figure class="lado__foto">
+        <img src="../assets/b/atendimento.jpg" alt="Dr. Ranieri Paiva sorrindo à mesa do consultório, com as mãos juntas sobre a mesa" width="1200" height="1500" fetchpriority="high" style="--foco: 50% 15%">
+      </figure>
+    </aside>
+
+    <section class="guia sub" aria-label="Do agendamento ao retorno">
+      <ol class="passos">
+        <li><h2>O agendamento</h2><p>Você chama no WhatsApp e quem responde é a equipe da clínica. A gente marca a primeira consulta e manda a confirmação junto com um vídeo curto do Dr. Ranieri explicando como ela vai ser.</p></li>
+        <li><h2>A primeira consulta</h2><p>Dura cerca de uma hora. Traga os exames que você já tiver, mesmo os antigos, e a lista dos remédios que usa. Na saída, você leva o pedido dos exames e recebe um lembrete para fazê-los antes do retorno.</p></li>
+        <li><h2>O retorno</h2><p>Cerca de uma semana depois, com todos os resultados, a gente lê tudo junto e monta o tratamento. A partir daí, o acompanhamento é toda semana, na clínica.</p></li>
+      </ol>
+    </section>
+  </div>
 
   <section class="lugar grade" id="clinica" aria-labelledby="clinica-t">
     <div class="lugar__texto sub">
@@ -83,27 +86,42 @@
         <a class="elo" href="https://www.google.com/maps/search/?api=1&query=Cl%C3%ADnica%20Ranieri%20Itaim%20Bibi%20S%C3%A3o%20Paulo" target="_blank" rel="noopener">Como chegar</a>
       </div>
     </div>
-    <figure class="lugar__foto moldura">
+    <figure class="lugar__foto moldura so-cel">
       <img src="../assets/parede.jpg" alt="O símbolo da Clínica Ranieri em metal dourado na parede de pedra da clínica" loading="lazy" width="720" height="1280">
+    </figure>
+    <figure class="lugar__vista">
+      <img src="../assets/b/lugar-estante.jpg" srcset="../assets/b/lugar-estante-p.jpg 900w, ../assets/b/lugar-estante.jpg 1500w" sizes="(max-width: 860px) 100vw, 34vw" alt="Estante do consultório com luz quente, uma escultura de pantera, um frasco de perfume e a poltrona de couro" width="1500" height="1000" loading="lazy" style="--foco: 50% 50%">
     </figure>
   </section>
 
-  <section class="capitulo grade" aria-labelledby="perguntas">
-    <h2 class="display degrau" id="perguntas"><span>Perguntas</span><span>frequentes</span></h2>
-    <div class="perguntas">
+  <div class="folha grade">
+    <section class="capitulo sub" aria-labelledby="perguntas">
+      <h2 class="display degrau" id="perguntas"><span>Perguntas</span><span>frequentes</span></h2>
+      <div class="perguntas">
       <details><summary>Preciso de pedido médico para marcar?</summary><p>Não. Se você tiver exames recentes, traga. Se não tiver, a investigação começa na primeira consulta.</p></details>
       <details><summary>A consulta é presencial?</summary><p>Sim, na clínica, no Itaim Bibi.</p></details>
       <details><summary>Quanto tempo dura a primeira consulta?</summary><p>Cerca de uma hora.</p></details>
       <details><summary>Quando o tratamento começa?</summary><p>Depois que todos os exames chegam e a gente lê cada um junto, no retorno. Nenhuma receita antes disso.</p></details>
       <details><summary>Com que frequência são os retornos?</summary><p>Durante o tratamento, toda semana, na clínica. Entre um e outro, você fala direto com o médico.</p></details>
       <details><summary>Valores e formas de pagamento?</summary><p>A equipe passa no WhatsApp, antes de marcar.</p></details>
-    </div>
-  </section>
+      </div>
+    </section>
+
+    <aside class="lado lado--pc">
+      <figure class="lado__foto">
+        <img src="../assets/b/retrato-olha.jpg" srcset="../assets/b/retrato-olha-p.jpg 720w, ../assets/b/retrato-olha.jpg 1280w" sizes="(max-width: 860px) 100vw, 34vw" alt="Dr. Ranieri Paiva à mesa do consultório, digitando no notebook e olhando para a câmera" width="1280" height="1600" loading="lazy" style="--foco: 50% 15%">
+      </figure>
+    </aside>
+  </div>
 
   <section class="fecho grade" data-fecho>
-    <h2 class="display degrau"><span>A primeira consulta</span><span>é a mais longa.</span><span>É de propósito.</span></h2>
-    
-    <div class="acao"><a class="btn" href="https://wa.me/5511000000000?text=Ol%C3%A1%2C%20quero%20agendar%20uma%20avalia%C3%A7%C3%A3o" target="_blank" rel="noopener">Agendar avaliação</a></div>
+    <div class="fecho__texto sub">
+      <h2 class="display degrau"><span>A primeira consulta</span><span>é a mais longa.</span><span>É de propósito.</span></h2>
+      <div class="acao"><a class="btn" href="https://wa.me/5511000000000?text=Ol%C3%A1%2C%20quero%20agendar%20uma%20avalia%C3%A7%C3%A3o" target="_blank" rel="noopener">Agendar avaliação</a></div>
+    </div>
+    <figure class="fecho__foto">
+      <img src="../assets/b/fecho-oliveira.jpg" srcset="../assets/b/fecho-oliveira-p.jpg 900w, ../assets/b/fecho-oliveira.jpg 1600w" sizes="(max-width: 860px) 100vw, 34vw" alt="A oliveira do consultório e a sombra das folhas na parede" width="1600" height="800" loading="lazy">
+    </figure>
   </section>
 
 </main>
@@ -136,7 +154,7 @@
 
 <a class="btn agendar-fixo" href="https://wa.me/5511000000000?text=Ol%C3%A1%2C%20quero%20agendar%20uma%20avalia%C3%A7%C3%A3o" target="_blank" rel="noopener" data-agendar-fixo aria-hidden="true" tabindex="-1">Agendar avaliação</a>
 
-<script src="../assets/site.js?v=20"></script>
-<script src="../assets/b.js?v=20"></script>
+<script src="../assets/site.js?v=23"></script>
+<script src="../assets/b.js?v=23"></script>
 </body>
 </html>

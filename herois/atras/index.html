@@ -14,14 +14,18 @@
 <link rel="stylesheet" href="../../assets/base.css">
 <link rel="stylesheet" href="heroi.css">
 <script>
-/* A entrada do título espera a Forum chegar (no máximo 1,4 s), para a frase não subir numa letra e trocar por outra. */
+/* A entrada do título espera a Forum e as duas fotografias (no máximo 1,8 s): a frase não sobe numa letra para
+   trocar por outra, e já sobe por trás dele, com a camada da frente no lugar. */
 (function (d) {
-  var h = d.documentElement;
+  var h = d.documentElement, feito = false;
   h.classList.add('js');
-  function vai() { h.classList.add('pronto'); }
-  if (d.fonts && d.fonts.load) {
-    Promise.race([d.fonts.load('400 1em Forum'), new Promise(function (r) { setTimeout(r, 1400); })]).then(vai, vai);
-  } else { vai(); }
+  function vai() { if (!feito) { feito = true; h.classList.add('pronto'); } }
+  function pronta(img) { return img && img.decode ? img.decode().catch(function () {}) : Promise.resolve(); }
+  var fonte = d.fonts && d.fonts.load ? d.fonts.load('400 1em Forum') : Promise.resolve();
+  d.addEventListener('DOMContentLoaded', function () {
+    Promise.all([fonte, pronta(d.querySelector('.palco__foto')), pronta(d.querySelector('.palco__frente'))]).then(vai, vai);
+  });
+  setTimeout(vai, 1800);
 })(document);
 </script>
 <script src="heroi.js" defer></script>

@@ -1,8 +1,8 @@
 /* Clínica Ranieri · versão C · Clínica
    O que a página faz sozinha: o topo marca quando a página rola, o menu do celular abre e fecha (Esc fecha),
    os blocos assentam quando chegam na tela, os filmes só tocam enquanto estão à vista, a visita desliza pelos
-   botões, o player do médico troca de vídeo, a lista de serviços troca a foto, a visita guiada da clínica troca
-   a imagem conforme a leitura, e o Instagram não repete o que o player já mostra. */
+   botões, o player do médico troca de vídeo, a lista de serviços troca a foto (pelo ponteiro, pelo foco e pela
+   leitura), e o Instagram não repete o que o player já mostra. */
 (function () {
   'use strict';
 
@@ -162,26 +162,20 @@
       l.addEventListener('mouseenter', function () { ativar(nome); });
       l.addEventListener('focus', function () { ativar(nome); });
     });
-  });
-
-  /* ---------- a visita guiada da clínica: a imagem fixa troca conforme o passo lido ---------- */
-  document.querySelectorAll('[data-jornada]').forEach(function (bloco) {
-    var passos = bloco.querySelectorAll('[data-passo]');
-    var palco = bloco.querySelectorAll('[data-palco]');
-    if (!vigia) return;
-    var io = new IntersectionObserver(function (itens) {
-      itens.forEach(function (it) {
-        if (!it.isIntersecting) return;
-        var n = it.target.getAttribute('data-passo');
-        palco.forEach(function (p) {
-          var ativo = p.getAttribute('data-palco') === n;
-          p.classList.toggle('ativo', ativo);
-          var v = p.querySelector('video');
-          if (v) { if (ativo) tocar(v); else v.pause(); }
-        });
-      });
-    }, { rootMargin: '-45% 0px -45% 0px' });
-    passos.forEach(function (p) { io.observe(p); });
+    /* e acompanha a leitura: a frente que cruza o meio da tela mostra a foto dela */
+    if (vigia) {
+      var ioIndice = new IntersectionObserver(function (itens) {
+        itens.forEach(function (it) { if (it.isIntersecting) ativar(it.target.getAttribute('data-indice-link')); });
+      }, { rootMargin: '-45% 0px -45% 0px' });
+      links.forEach(function (l) { ioIndice.observe(l); });
+      /* de volta ao topo (inclusive num salto), vale a primeira frente */
+      var cabeca = bloco.querySelector('.abre');
+      if (cabeca && links.length) {
+        new IntersectionObserver(function (itens) {
+          itens.forEach(function (it) { if (it.isIntersecting) ativar(links[0].getAttribute('data-indice-link')); });
+        }).observe(cabeca);
+      }
+    }
   });
 
   /* ---------- Instagram: sem repetir o que o player do site já mostra ---------- */
