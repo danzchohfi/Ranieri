@@ -1,0 +1,240 @@
+/* Clínica Ranieri · herói "Atrás dele"
+   Profundidade: a fotografia ocupa a tela inteira, o título atravessa o quadro e a base da segunda linha
+   passa por trás da cabeça dele. São três camadas no mesmo quadro (.palco), com a mesma posição e o mesmo
+   tamanho: a foto, o título e a mesma foto só com a cabeça e os ombros. A fotografia continua inteira.
+
+   Cores, letra, margens e botão vêm de assets/base.css. Tudo em canto vivo, sem sombra e sem degradê.
+
+   GRADE · 12 colunas, margem --borda e calha --calha do site
+   · cabeçalho ........ marca na coluna 1, encostada na margem; menu e botão pequeno terminam na coluna 12
+   · título ........... 1ª linha começa na coluna 1. No computador a 2ª linha começa na coluna 3 e termina
+                        perto do fim da coluna 10; no celular o recuo é de 1,1 em e a linha vai até a coluna 12
+   · texto e botão .... celular: colunas 1 a 12; computador: colunas 1 a 4 (1 a 6 abaixo de 1024 px),
+                        sem nunca chegar à cabeça dele
+   · bloco seguinte ... título nas colunas 1 a 12 (2ª linha a partir da coluna 2); texto nas colunas 1 a 8
+   Marca, 1ª linha do título, texto de apoio e botão começam no mesmo x. */
+
+/* ---------- Cabeçalho ---------- */
+.cab {
+  position: absolute; z-index: 5; inset: 0 0 auto 0;
+  display: flex; align-items: center; gap: var(--e4);
+  padding: max(16px, env(safe-area-inset-top)) var(--borda) 0;
+  color: var(--marfim);
+}
+.cab__marca { display: flex; flex: none; align-items: center; min-width: 44px; min-height: 44px; margin-right: auto; }
+.cab__assinatura { display: none; width: 120px; height: auto; }
+.cab__simbolo { width: 42px; height: 40px; }
+.cab__nav, .cab__agendar { display: none; }
+.cab__menu, .indice__fechar {
+  min-width: 44px; min-height: 44px; margin-right: -.2em;
+  font: 400 11px/1 var(--sans); letter-spacing: .2em; text-transform: uppercase; text-align: right;
+  color: var(--marfim);
+}
+
+/* ---------- Menu do celular: uma lista em tela cheia ---------- */
+.indice {
+  position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none;
+  margin: 0; border: 0; padding: 96px var(--borda) var(--e6);
+  background: var(--obsidiana); color: var(--marfim);
+  opacity: 0; transition: opacity .35s var(--calma), display .35s allow-discrete, overlay .35s allow-discrete;
+}
+.indice:popover-open { display: grid; align-content: center; justify-items: start; gap: var(--e5); opacity: 1; }
+@starting-style { .indice:popover-open { opacity: 0; } }
+.indice::backdrop { background: var(--obsidiana); }
+.indice__fechar { position: absolute; top: max(16px, env(safe-area-inset-top)); right: var(--borda); }
+.indice__lista a {
+  display: block; padding-block: 8px;
+  font: 400 clamp(30px, 8.6vw, 44px)/1.2 var(--serif); letter-spacing: var(--rastro); text-transform: uppercase;
+  transition: color .3s var(--calma);
+}
+.indice__lista a:hover { color: var(--champanhe); }
+@supports not selector(:popover-open) { .indice, .cab__menu { display: none; } }
+
+/* ---------- A primeira tela ---------- */
+.heroi {
+  /* o quadro do celular é a foto inteira, em pé (2:3) */
+  --ar: .66667;            /* largura ÷ altura do quadro */
+  --cabelo: .24;           /* onde fica o alto do cabelo, em fração da altura do quadro */
+  --apice: .44;            /* e em fração da largura */
+  --kv: 3.55;              /* do começo da 2ª linha até o meio do segundo V de VIVER, em em */
+  --bd: max(var(--margem), calc(50cqw - 760px));   /* a margem do site, medida dentro da cena */
+  --tf: 7.9cqw;            /* corpo do título: as duas linhas cabem entre as margens */
+  --lh: 1.08;
+  --desce: .5;             /* quanto a caixa do título desce abaixo do alto do cabelo, em em */
+  --recuo: calc(1.1 * var(--tf));   /* o recuo que o celular procura para a 2ª linha */
+  --cab: 58px;             /* onde acaba a marca do cabeçalho */
+  --respiro: clamp(24px, calc(100svh - 619px), 40px);   /* da marca ao título, no mínimo */
+  --pe: clamp(18px, calc((100svh - 600px) * .3), 40px);
+  /* o quadro (.palco): cobre a tela, preso no alto; cresce um pouco só se faltar espaço para a marca e o
+     título. Para os lados ele se ajusta até o alto da cabeça ficar debaixo do segundo V de VIVER. Em tela
+     mais larga que a foto (tablet em pé) ele sobe até o título encostar na marca, para a mesa aparecer. */
+  --yh: calc(var(--cab) + var(--respiro) + (2 * var(--lh) - var(--desce)) * var(--tf));   /* y do alto do cabelo */
+  --cw: max(100cqw, calc(100cqh * var(--ar)), calc(var(--yh) / var(--cabelo) * var(--ar)));
+  --ch: calc(var(--cw) / var(--ar));
+  --palco-x: clamp(calc(100cqw - var(--cw)), calc(var(--bd) + var(--recuo) + var(--kv) * var(--tf) - var(--apice) * var(--cw)), 0px);
+  --palco-y: max(calc(100cqh - var(--ch)), min(0px, calc(var(--yh) - var(--cabelo) * var(--ch))));
+  position: relative; isolation: isolate; overflow: hidden;
+  height: 100svh; min-height: max(520px, 123vw);
+  container-type: size;
+  background: var(--obsidiana);
+}
+
+.palco { position: absolute; z-index: 0; left: var(--palco-x); top: var(--palco-y); width: var(--cw); height: var(--ch); }
+.palco img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; }
+.palco__foto { z-index: 0; }
+.palco__frente { z-index: 2; pointer-events: none; }
+
+/* o título, entre as duas fotografias: a base da segunda linha fica --desce abaixo do alto do cabelo */
+.manchete {
+  position: absolute; z-index: 1;
+  left: calc(var(--bd) - var(--palco-x));
+  bottom: calc((1 - var(--cabelo)) * var(--ch) - var(--desce) * var(--tf));
+  font: 400 var(--tf)/var(--lh) var(--serif);
+  letter-spacing: var(--rastro); text-transform: uppercase; white-space: nowrap;
+  color: var(--marfim);
+}
+.manchete span { display: block; }
+/* o recuo da 2ª linha sai da cabeça dele: o segundo V de VIVER fica sempre no eixo do alto do cabelo */
+.manchete span + span { margin-left: calc(var(--palco-x) + var(--apice) * var(--cw) - var(--bd) - var(--kv) * var(--tf)); }
+
+/* texto de apoio e botão, empilhados na margem, no pé da tela */
+.heroi__texto { position: absolute; z-index: 3; inset: auto 0 0 0; padding-bottom: max(var(--pe), env(safe-area-inset-bottom)); }
+.heroi__bloco { grid-column: 1 / -1; max-width: 340px; }
+.heroi__apoio { font: 300 14px/1.5 var(--sans); letter-spacing: .01em; color: rgba(240, 235, 226, .92); }
+.heroi__apoio span { display: block; text-wrap: balance; }
+.heroi__bloco .btn { margin-top: var(--e2); }
+
+/* celular baixo (barras do navegador abertas num aparelho pequeno): o pé da tela fica mais enxuto */
+@media (max-width: 899px) and (max-height: 600px) {
+  .heroi { --pe: 14px; }
+  .heroi__apoio { font-size: 13px; line-height: 1.45; }
+  .heroi__bloco .btn { min-height: 48px; margin-top: 12px; }
+}
+
+/* ---------- A entrada: o título sobe para o lugar, por trás dele. É o único movimento da tela.
+   Com movimento reduzido no sistema, nada se esconde nem se mexe. ---------- */
+@keyframes sobe { from { opacity: 0; transform: translateY(.42em); } to { opacity: 1; transform: none; } }
+@keyframes chega { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: no-preference) {
+  .js .manchete span, .js .heroi__bloco { opacity: 0; }
+  .js.pronto .manchete span { animation: sobe .9s var(--calma) both; }
+  .js.pronto .manchete span + span { animation-delay: .11s; }
+  .js.pronto .heroi__bloco { animation: chega .8s var(--calma) .42s both; }
+}
+
+/* ---------- O bloco seguinte da home: uma faixa escura, título e texto empilhados na mesma margem ---------- */
+.tentou { padding-block: var(--e6); background: var(--noite); }
+.tentou__titulo {
+  grid-column: 1 / -1;
+  font: 400 clamp(24px, 7vw, 32px)/1.14 var(--serif); letter-spacing: var(--rastro); text-transform: uppercase;
+  color: var(--marfim);
+}
+.tentou__titulo span { display: block; }
+.tentou__titulo span + span { padding-left: 1.1em; text-wrap: balance; }
+.tentou__texto { grid-column: 1 / -1; margin-top: var(--e5); max-width: 33em; font-size: 16px; line-height: 1.7; }
+.tentou__texto p + p { margin-top: var(--e2); }
+
+/* ---------- Telas largas: cabeçalho completo (a partir de 960 px, onde a marca, o menu e o botão cabem
+   numa linha só) ---------- */
+@media (min-width: 960px) {
+  .cab { align-items: flex-start; padding-top: 28px; }
+  .cab__assinatura { display: block; }
+  .cab__simbolo, .cab__menu { display: none; }
+  .cab__nav { display: flex; gap: clamp(20px, 2.4vw, 40px); margin-top: 6px; }   /* no eixo do símbolo da marca */
+  .cab__nav a {
+    display: flex; align-items: center; min-height: 44px; white-space: nowrap;
+    font: 400 11px/1 var(--sans); letter-spacing: .2em; text-transform: uppercase;
+    transition: color .3s var(--calma);
+  }
+  .cab__nav a:hover { color: var(--champanhe); }
+  .cab__agendar { display: inline-flex; flex: none; min-height: 44px; margin-top: 6px; }
+  .heroi { --cab: 126px; --respiro: 48px; }
+}
+@media (min-width: 960px) and (max-width: 1099px) {
+  .cab { gap: var(--e3); }
+}
+
+@media (min-width: 900px) {
+  .tentou { padding-block: var(--e7); }
+  .tentou__titulo { font-size: var(--t-titulo); line-height: 1.1; }
+  .tentou__titulo span + span { padding-left: calc((100% - 11 * var(--calha)) / 12 + var(--calha)); }
+  .tentou__texto { grid-column: 1 / span 8; font-size: clamp(18px, 1.5vw, 22px); line-height: 1.6; }
+}
+
+/* ---------- Computador (e toda tela deitada ou quase quadrada, de tablet para cima): a mesma foto na
+   largura da tela, do alto da sala até os ombros. Celular deitado fica com a composição em pé e rola. ---------- */
+@media (min-width: 900px) and (min-aspect-ratio: 21/25) and (min-height: 440px), (min-width: 600px) and (min-aspect-ratio: 21/25) and (min-height: 500px) {
+  .heroi {
+    --ar: 1.11111;         /* o quadro do computador: os 60% de cima da foto */
+    --cabelo: .4;
+    --lh: 1.04;
+    --kv: 3.48;            /* com o espaço entre letras de .01em do computador */
+    --desce: .49;
+    --respiro: 52px;
+    --folga: 28px;         /* do queixo até a base da tela, no mínimo */
+    --col: calc((100cqw - 2 * var(--bd) - 11 * var(--calha)) / 12);
+    /* o corpo do título: pela largura, a 2ª linha começa na coluna 3 com o segundo V no eixo da cabeça
+       (e acaba na coluna 10); pela altura, o rosto cabe inteiro na tela */
+    --tf-l: calc((var(--apice) * 100cqw - var(--bd) - 2 * (var(--col) + var(--calha))) / var(--kv));
+    --tf-a: calc((100cqh - var(--cab) - var(--respiro) - 30cqw - var(--folga)) / (2 * var(--lh) - var(--desce)));
+    --tf: clamp(4.2cqw, var(--tf-a), var(--tf-l));
+    --pe: clamp(32px, 5.4svh, 56px);
+    /* o alto do cabelo cai sempre logo abaixo do título; o quadro cobre a tela nas quatro bordas. Quando a
+       janela é mais alta que o quadro, ele cresce preso à esquerda: quem sai do quadro é a planta da direita
+       e sobra mais espaço para o texto ao lado dele. Só recua o que for preciso para a 2ª linha do título
+       (que vai até 5,54 em depois da cabeça) acabar antes da margem direita. */
+    --cw: max(100cqw, calc((100cqh - var(--yh)) / (1 - var(--cabelo)) * var(--ar)), calc(var(--yh) / var(--cabelo) * var(--ar)));
+    --palco-x: max(calc(100cqw - var(--cw)), min(0px, calc(100cqw - var(--bd) - var(--apice) * var(--cw) - 5.54 * var(--tf))));
+    --palco-y: calc(var(--yh) - var(--cabelo) * var(--ch));
+    /* até onde o texto de apoio pode ir sem encostar nele. Medido na foto, em fração da largura do quadro:
+       a orelha fica a 31%, o maxilar a 33% e a gola da camisa a 34,2%. --tv é a altura em que o texto começa
+       (em largura do quadro): acima de 56% da altura vale a orelha, de 64% a 72% o maxilar, de 76% para baixo
+       a gola. --livre é a largura que sobra, da margem até ele, com 16 px de ar. */
+    --tv: calc((100svh - var(--pe) - 160px - var(--palco-y)) * var(--ar));
+    --gola: calc(clamp(.31 * var(--cw), .31 * var(--cw) + .25 * (var(--tv) - .56 * var(--cw)), .33 * var(--cw))
+               + clamp(0px, .3 * (var(--tv) - .72 * var(--cw)), .012 * var(--cw)));
+    --livre: calc(var(--palco-x) + var(--gola) - var(--bd) - 16px);
+    min-height: max(100svh, calc(var(--cab) + var(--respiro) + 36.7vw + var(--folga)));
+  }
+  .manchete { letter-spacing: .01em; }
+  .heroi__texto { bottom: max(0px, calc(100cqh - 100svh)); }
+  .heroi__bloco { grid-column: 1 / span 6; max-width: var(--livre); }
+  /* o corpo do texto encolhe (até 13 px) antes de as três linhas deixarem de caber nesse espaço */
+  .heroi__apoio { font-size: clamp(13px, calc(var(--livre) / 17.3), var(--t-corpo)); line-height: 1.6; }
+  .heroi__bloco .btn { margin-top: var(--e3); }
+}
+
+@media (min-width: 1024px) and (min-aspect-ratio: 21/25) {
+  .heroi__bloco { grid-column: 1 / span 4; }
+}
+
+/* janelas largas e bem baixas: o pé da tela mais enxuto */
+@media (min-width: 900px) and (min-aspect-ratio: 21/25) and (min-height: 440px) and (max-height: 499px) {
+  .heroi { --pe: 16px; }
+  .heroi__apoio { line-height: 1.45; }
+  .heroi__bloco .btn { min-height: 48px; margin-top: 12px; }
+}
+
+/* janelas baixas no computador (ou muito largas para a altura): só o símbolo no cabeçalho, para o título
+   e o rosto caberem inteiros */
+@media (min-width: 960px) and (min-aspect-ratio: 21/25) and (max-height: 859px), (min-width: 960px) and (min-aspect-ratio: 20/9) {
+  .cab { align-items: center; padding-top: 20px; }
+  .cab__nav, .cab__agendar { margin-top: 0; }
+  .cab__assinatura { display: none; }
+  .cab__simbolo { display: block; width: 50px; height: 48px; }
+  .heroi { --cab: 68px; --respiro: 44px; }
+}
+
+/* telas além de 2560 px: a cena para de crescer e fica no centro, para o rosto não passar do tamanho da tela */
+@media (min-width: 2561px) {
+  .heroi { max-width: 2560px; margin-inline: auto; min-height: max(100svh, calc(var(--cab) + var(--respiro) + 940px + var(--folga))); }
+}
+
+/* ---------- Ponteiro: o título desliza uns pixels por trás dele (só com mouse) ---------- */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .manchete { transform: translate3d(calc(var(--px, 0) * -8px), calc(var(--py, 0) * -4px), 0); transition: transform 1s var(--calma); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .indice { transition: none; }
+}

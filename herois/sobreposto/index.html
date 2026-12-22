@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Clínica Ranieri · herói Sobreposto</title>
+<meta name="description" content="Um médico acompanhando você do primeiro exame ao resultado. Clínica Ranieri, no Itaim Bibi, em São Paulo.">
+<!-- Estudo de primeira tela para aprovação. Tirar o noindex só no lançamento. -->
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#14171F">
+<link rel="icon" href="m/simbolo-champanhe.svg" type="image/svg+xml">
+<script>document.documentElement.className += ' js';</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Forum&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/base.css?v=20">
+<link rel="stylesheet" href="heroi.css?v=5">
+</head>
+<body>
+
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+<header class="cab grade">
+  <a class="cab__marca" href="./" aria-label="Clínica Ranieri, página inicial">
+    <img src="m/logo-marfim.png" alt="Clínica Ranieri" width="120" height="98">
+  </a>
+  <div class="cab__fim">
+    <nav class="cab__nav" aria-label="Páginas do site">
+      <a href="../../a/metodo.html">O método</a>
+      <a href="../../a/medico.html">O médico</a>
+      <a href="../../a/servicos.html">Serviços</a>
+      <a href="../../a/atendimento.html">Atendimento</a>
+    </nav>
+    <a class="btn btn--pequeno" href="https://wa.me/5511000000000?text=Ol%C3%A1%2C%20quero%20agendar%20uma%20avalia%C3%A7%C3%A3o" target="_blank" rel="noopener">Agendar avaliação</a>
+  </div>
+  <button class="cab__menu" type="button" data-menu aria-expanded="false" aria-controls="menu">Menu</button>
+</header>
+
+<nav class="menu" id="menu" aria-hidden="true" aria-label="Páginas do site" inert>
+  <ul class="menu__lista">
+    <li><a href="../../a/metodo.html">O método</a></li>
+    <li><a href="../../a/medico.html">O médico</a></li>
+    <li><a href="../../a/servicos.html">Serviços</a></li>
+    <li><a href="../../a/atendimento.html">Atendimento</a></li>
+  </ul>
+  <div class="menu__pe"><a class="btn" href="https://wa.me/5511000000000?text=Ol%C3%A1%2C%20quero%20agendar%20uma%20avalia%C3%A7%C3%A3o" target="_blank" rel="noopener">Agendar avaliação</a></div>
+</nav>
+
+<main id="conteudo">
+
+  <section class="heroi">
+    <div class="heroi__grade">
+
+      <figure class="placa" data-placa>
+        <picture>
+          <source media="(max-width: 960px)" srcset="m/retrato-cel.jpg" width="1152" height="1080">
+          <img src="m/retrato-pc.jpg" alt="Dr. Ranieri Paiva sentado na clínica, de terno escuro e camisa branca, olhando para a câmera" width="1400" height="1680" fetchpriority="high" decoding="async">
+        </picture>
+        <video data-filme data-cel="m/filme-cel.mp4" data-pc="m/filme-pc.mp4" muted loop playsinline disablepictureinpicture preload="none" tabindex="-1" aria-hidden="true"></video>
+      </figure>
+
+      <div class="frente">
+        <h1 class="titulo">
+          <span>Saúde por inteiro.</span>
+          <span>Para viver melhor.</span>
+        </h1>
+        <p class="apoio">Clínica Ranieri · Itaim, São Paulo. Um médico acompanhando você, do primeiro exame ao resultado.</p>
+        <div class="chamada">
+          <a class="btn" href="https://wa.me/5511000000000?text=Ol%C3%A1%2C%20quero%20agendar%20uma%20avalia%C3%A7%C3%A3o" target="_blank" rel="noopener">Agendar avaliação</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="seguinte grade" aria-labelledby="tentou">
+    <h2 id="tentou" class="display seguinte__titulo">
+      <span>Você já tentou.</span>
+      <span>E provavelmente não foi por falta de esforço.</span>
+    </h2>
+    <div class="seguinte__texto">
+      <p class="destaque">Dieta que durou um mês. Academia que parou em março. O peso que voltou, e a disposição que não.</p>
+      <p>Fazer sozinho funciona para uma minoria pequena. Para o resto, quase sempre tem alguma coisa no corpo atrapalhando, e ninguém foi medir.</p>
+    </div>
+  </section>
+
+</main>
+
+<script src="heroi.js?v=5" defer></script>
+</body>
+</html>

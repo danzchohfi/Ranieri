@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Clínica Ranieri · herói Atrás dele</title>
+<meta name="description" content="Um médico acompanhando você, do primeiro exame ao resultado. Clínica Ranieri, no Itaim Bibi, em São Paulo.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#14171F">
+<link rel="icon" href="m/simbolo-champanhe.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Forum&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/base.css">
+<link rel="stylesheet" href="heroi.css">
+<script>
+/* A entrada do título espera a Forum chegar (no máximo 1,4 s), para a frase não subir numa letra e trocar por outra. */
+(function (d) {
+  var h = d.documentElement;
+  h.classList.add('js');
+  function vai() { h.classList.add('pronto'); }
+  if (d.fonts && d.fonts.load) {
+    Promise.race([d.fonts.load('400 1em Forum'), new Promise(function (r) { setTimeout(r, 1400); })]).then(vai, vai);
+  } else { vai(); }
+})(document);
+</script>
+<script src="heroi.js" defer></script>
+</head>
+<body>
+
+<header class="cab">
+  <a class="cab__marca" href="../../a/index.html" aria-label="Clínica Ranieri, página inicial">
+    <img class="cab__assinatura" src="m/logo-marfim.png" alt="Clínica Ranieri" width="120" height="98">
+    <img class="cab__simbolo" src="m/simbolo-marfim.svg" alt="Clínica Ranieri" width="42" height="40">
+  </a>
+  <nav class="cab__nav" aria-label="Principal">
+    <a href="../../a/metodo.html">O método</a>
+    <a href="../../a/medico.html">O médico</a>
+    <a href="../../a/servicos.html">Serviços</a>
+    <a href="../../a/atendimento.html">Atendimento</a>
+  </nav>
+  <a class="btn btn--pequeno cab__agendar" href="https://wa.me/5511000000000?text=Ol%C3%A1%2C%20quero%20agendar%20uma%20avalia%C3%A7%C3%A3o" target="_blank" rel="noopener">Agendar avaliação</a>
+  <button class="cab__menu" type="button" popovertarget="indice" aria-controls="indice">Menu</button>
+</header>
+
+<nav class="indice" id="indice" popover aria-label="Menu">
+  <button class="indice__fechar" type="button" popovertarget="indice" popovertargetaction="hide">Fechar</button>
+  <ul class="indice__lista">
+    <li><a href="../../a/metodo.html">O método</a></li>
+    <li><a href="../../a/medico.html">O médico</a></li>
+    <li><a href="../../a/servicos.html">Serviços</a></li>
+    <li><a href="../../a/atendimento.html">Atendimento</a></li>
+  </ul>
+  <a class="btn" href="https://wa.me/5511000000000?text=Ol%C3%A1%2C%20quero%20agendar%20uma%20avalia%C3%A7%C3%A3o" target="_blank" rel="noopener">Agendar avaliação</a>
+</nav>
+
+<main>
+
+  <!-- A primeira tela. Três camadas no mesmo quadro: a fotografia, o título e, por cima do título, a mesma
+       fotografia só com a cabeça e os ombros dele. O título fica entre a sala e o médico. -->
+  <section class="heroi" aria-labelledby="titulo">
+    <div class="palco">
+      <picture>
+        <source media="(min-width: 900px) and (min-aspect-ratio: 21/25) and (min-height: 440px), (min-width: 600px) and (min-aspect-ratio: 21/25) and (min-height: 500px)" srcset="m/pc.jpg" width="2400" height="2160">
+        <img class="palco__foto" src="m/cel.jpg" width="1200" height="1800" fetchpriority="high" decoding="async"
+             alt="Dr. Ranieri Paiva à mesa do consultório, de terno azul, olhando para a câmera">
+      </picture>
+      <h1 class="manchete" id="titulo"><span>Saúde por inteiro.</span> <span>Para viver melhor.</span></h1>
+      <picture>
+        <source media="(min-width: 900px) and (min-aspect-ratio: 21/25) and (min-height: 440px), (min-width: 600px) and (min-aspect-ratio: 21/25) and (min-height: 500px)" srcset="m/pc-rec.webp" width="2400" height="2160">
+        <img class="palco__frente" src="m/cel-rec.webp" width="1200" height="1800" decoding="async" alt="" aria-hidden="true">
+      </picture>
+    </div>
+
+    <div class="heroi__texto grade">
+      <div class="heroi__bloco">
+        <p class="heroi__apoio"><span>Clínica Ranieri · Itaim, São Paulo.</span> <span>Um médico acompanhando você, do primeiro exame ao resultado.</span></p>
+        <a class="btn" href="https://wa.me/5511000000000?text=Ol%C3%A1%2C%20quero%20agendar%20uma%20avalia%C3%A7%C3%A3o" target="_blank" rel="noopener">Agendar avaliação</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- O bloco seguinte da home: uma faixa escura, título e texto empilhados na mesma margem. -->
+  <section class="tentou grade" aria-labelledby="tentou">
+    <h2 class="tentou__titulo" id="tentou"><span>Você já tentou.</span> <span>E provavelmente não foi por falta de esforço.</span></h2>
+    <div class="tentou__texto">
+      <p>Dieta que durou um mês. Academia que parou em março. O peso que voltou, e a disposição que não.</p>
+      <p>Fazer sozinho funciona para uma minoria pequena. Para o resto, quase sempre tem alguma coisa no corpo atrapalhando, e ninguém foi medir.</p>
+    </div>
+  </section>
+
+</main>
+
+</body>
+</html>
