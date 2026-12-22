@@ -92,8 +92,9 @@
     elo.addEventListener('focus', ativar);
   });
 
-  // Opção A: vídeo de fundo. O arquivo é escolhido pelo formato da tela (deitado ou em pé);
-  // com "reduzir movimento" ligado fica só o quadro parado, e o botão deixa tocar se a pessoa quiser.
+  // Opção A: vídeo de fundo. O arquivo é escolhido pelo formato da tela (deitado ou em pé). Não há controle
+  // na tela: o vídeo é mudo, toca sozinho e para quando a capa sai da tela. Com "reduzir movimento" ligado
+  // no aparelho fica só o quadro parado.
   var calmo = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   function tocarVideo(v) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
   var fundo = document.querySelector('video[data-fundo]');
@@ -101,20 +102,14 @@
     var emPe = window.matchMedia('(max-width: 860px) and (orientation: portrait)').matches;
     if (emPe) fundo.poster = fundo.getAttribute('data-cartaz-alto');
     fundo.src = fundo.getAttribute(emPe ? 'data-alto' : 'data-largo');
-    var pausa = document.querySelector('[data-pausa]');
-    var verbo = pausa && pausa.querySelector('[data-verbo]');
-    function rotular() {
-      if (verbo) verbo.textContent = fundo.paused ? 'Tocar' : 'Pausar';
-      if (pausa) pausa.classList.toggle('parado', fundo.paused);
+    if (!calmo) {
+      tocarVideo(fundo);
+      if ('IntersectionObserver' in window && !miniatura) {
+        new IntersectionObserver(function (itens) {
+          if (itens[0].isIntersecting) tocarVideo(fundo); else fundo.pause();
+        }, { threshold: 0.05 }).observe(fundo);
+      }
     }
-    fundo.addEventListener('play', rotular);
-    fundo.addEventListener('pause', rotular);
-    if (pausa && !miniatura) {
-      pausa.hidden = false;
-      pausa.addEventListener('click', function () { if (fundo.paused) tocarVideo(fundo); else fundo.pause(); });
-    }
-    if (!calmo) tocarVideo(fundo);
-    rotular();
   }
 
   // Opção A: carrossel de vídeos. Um cartão toca por vez: o que está sob o cursor, o que recebeu

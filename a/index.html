@@ -23,28 +23,16 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Forum&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/base.css?v=20">
-<link rel="stylesheet" href="../assets/a.css?v=20">
+<link rel="stylesheet" href="../assets/base.css?v=22">
+<link rel="stylesheet" href="../assets/a.css?v=22">
 <style>
 /* Opção A · Filme
    A primeira tela é o vídeo do Dr. Ranieri, em tela cheia. Depois a página alterna cenas de fotografia
    e faixas de texto, como na referência. Todo texto começa na coluna 1 e desce empilhado. */
 
-/* 1 · capa: o vídeo e o controle de pausa, na linha do botão */
+/* 1 · capa: o vídeo em tela cheia, um plano só, sem controle na tela */
 .capa { background: #0E141B; }
 .capa .cena__fundo video { object-position: 70% 40%; }
-.capa__pausa {
-  grid-column: 9 / -1; grid-row: 2; justify-self: end; align-self: end;
-  display: inline-flex; align-items: center; gap: 12px;
-  font: 400 11px/1 var(--sans); letter-spacing: .2em; text-transform: uppercase; color: var(--apoio);
-  transition: color .3s var(--calma);
-}
-.capa__pausa::before {
-  content: ''; width: 9px; height: 11px;
-  background: linear-gradient(90deg, currentColor 0 3px, transparent 3px 6px, currentColor 6px 9px);
-}
-.capa__pausa.parado::before { width: 9px; background: currentColor; clip-path: polygon(0 0, 100% 50%, 0 100%); }
-.capa__pausa:hover { color: var(--marfim); }
 
 /* 3 · método: ele trabalhando, a luz da prateleira à esquerda */
 .metodo .cena__fundo img { object-position: 50% 40%; }
@@ -108,7 +96,6 @@
 
 /* ---------- telas menores ---------- */
 @media (max-width: 860px) {
-  .capa__pausa { grid-column: 1 / -1; grid-row: auto; justify-self: start; margin-top: var(--e4); }
   .capa .cena__fundo video { object-position: 50% 30%; }
   .metodo .cena__fundo img { object-position: 50% 30%; }
   .cumpre .linhas { grid-column: 1 / -1; margin-top: var(--e5); }
@@ -156,8 +143,8 @@
 
   <section class="cena capa grade">
     <div class="cena__fundo">
-      <video data-fundo muted loop playsinline preload="metadata" poster="../assets/video/fundo.jpg"
-        data-largo="../assets/video/fundo.mp4" data-alto="../assets/video/fundo-vertical.mp4" data-cartaz-alto="../assets/video/fundo-vertical.jpg"
+      <video data-fundo muted loop playsinline preload="metadata" poster="../assets/video/fundo.jpg?v=22"
+        data-largo="../assets/video/fundo.mp4?v=22" data-alto="../assets/video/fundo-vertical.mp4?v=22" data-cartaz-alto="../assets/video/fundo-vertical.jpg?v=22"
         aria-label="Vídeo do Dr. Ranieri Paiva na clínica, falando para a câmera"></video>
     </div>
     <h1 class="display display--abertura degrau">
@@ -168,7 +155,6 @@
       <p class="entra" style="--d:2">Clínica Ranieri · Itaim, São Paulo. Um médico acompanhando você, do primeiro exame ao resultado.</p>
       <div class="acao entra" style="--d:3"><a class="btn" href="https://wa.me/5511000000000?text=Ol%C3%A1%2C%20quero%20agendar%20uma%20avalia%C3%A7%C3%A3o" target="_blank" rel="noopener">Agendar avaliação</a></div>
     </div>
-    <button class="capa__pausa" type="button" data-pausa hidden><span data-verbo>Pausar</span><span class="so-leitor"> o vídeo</span></button>
   </section>
 
   <section class="dupla problema grade">
@@ -374,8 +360,8 @@
 
 <div class="agendar-fixo" data-agendar-fixo><a class="btn" href="https://wa.me/5511000000000?text=Ol%C3%A1%2C%20quero%20agendar%20uma%20avalia%C3%A7%C3%A3o" target="_blank" rel="noopener">Agendar avaliação</a></div>
 
-<script src="../assets/site.js?v=20"></script>
-<script src="../assets/a.js?v=20"></script>
-<script src="../assets/instagram.js?v=20" defer></script>
+<script src="../assets/site.js?v=22"></script>
+<script src="../assets/a.js?v=22"></script>
+<script src="../assets/instagram.js?v=22" defer></script>
 </body>
 </html>
