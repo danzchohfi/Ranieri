@@ -100,13 +100,36 @@
   var fundo = document.querySelector('video[data-fundo]');
   if (fundo) {
     var emPe = window.matchMedia('(max-width: 860px) and (orientation: portrait)').matches;
-    if (emPe) fundo.poster = fundo.getAttribute('data-cartaz-alto');
-    fundo.src = fundo.getAttribute(emPe ? 'data-alto' : 'data-largo');
-    if (!calmo) {
-      tocarVideo(fundo);
+    if (emPe && fundo.getAttribute('data-cartaz-alto')) fundo.poster = fundo.getAttribute('data-cartaz-alto');
+    // O arquivo vem no HTML (<source>) e o navegador inicia sozinho (autoplay). O que segue é rede de segurança.
+    if (!fundo.querySelector('source') && !fundo.getAttribute('src')) {
+      fundo.src = fundo.getAttribute(emPe ? 'data-alto' : 'data-largo');
+    }
+    fundo.muted = true;
+    fundo.defaultMuted = true;
+    if (calmo) {
+      fundo.removeAttribute('autoplay');
+      fundo.pause();
+    } else {
+      var fundoNaTela = true;
+      var tentarFundo = function () {
+        if (fundoNaTela && fundo.paused && !document.hidden) tocarVideo(fundo);
+      };
+      ['loadedmetadata', 'loadeddata', 'canplay', 'suspend', 'stalled'].forEach(function (ev) {
+        fundo.addEventListener(ev, tentarFundo);
+      });
+      document.addEventListener('visibilitychange', tentarFundo);
+      window.addEventListener('pageshow', tentarFundo);
+      window.addEventListener('focus', tentarFundo);
+      ['pointerdown', 'pointermove', 'keydown', 'touchstart'].forEach(function (ev) {
+        window.addEventListener(ev, tentarFundo, { passive: true });
+      });
+      [300, 1200, 3000, 6000].forEach(function (ms) { setTimeout(tentarFundo, ms); });
+      tentarFundo();
       if ('IntersectionObserver' in window && !miniatura) {
         new IntersectionObserver(function (itens) {
-          if (itens[0].isIntersecting) tocarVideo(fundo); else fundo.pause();
+          fundoNaTela = itens[0].isIntersecting;
+          if (fundoNaTela) tentarFundo(); else fundo.pause();
         }, { threshold: 0.05 }).observe(fundo);
       }
     }

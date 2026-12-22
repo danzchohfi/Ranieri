@@ -143,9 +143,10 @@
 
   <section class="cena capa grade">
     <div class="cena__fundo">
-      <video data-fundo muted loop playsinline preload="metadata" poster="../assets/video/fundo.jpg?v=22"
+      <video data-fundo autoplay muted loop playsinline preload="auto" poster="../assets/video/fundo.jpg?v=22"
         data-largo="../assets/video/fundo.mp4?v=22" data-alto="../assets/video/fundo-vertical.mp4?v=22" data-cartaz-alto="../assets/video/fundo-vertical.jpg?v=22"
         aria-label="Vídeo do Dr. Ranieri Paiva na clínica, falando para a câmera"></video>
+      <script>(function (v) { var p = window.matchMedia('(max-width: 860px) and (orientation: portrait)').matches; if (p) v.poster = v.getAttribute('data-cartaz-alto'); v.src = v.getAttribute(p ? 'data-alto' : 'data-largo'); })(document.currentScript.previousElementSibling);</script>
     </div>
     <h1 class="display display--abertura degrau">
       <span class="entra" style="--d:0">Saúde por inteiro.</span>
@@ -360,7 +361,7 @@
 
 <div class="agendar-fixo" data-agendar-fixo><a class="btn" href="https://wa.me/5511000000000?text=Ol%C3%A1%2C%20quero%20agendar%20uma%20avalia%C3%A7%C3%A3o" target="_blank" rel="noopener">Agendar avaliação</a></div>
 
-<script src="../assets/site.js?v=22"></script>
+<script src="../assets/site.js?v=23"></script>
 <script src="../assets/a.js?v=22"></script>
 <script src="../assets/instagram.js?v=22" defer></script>
 </body>
