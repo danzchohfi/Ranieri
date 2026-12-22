@@ -388,3 +388,11 @@ p { text-wrap: pretty; }
   .js .moldura img { opacity: 1; }
   .menu__lista li { transition: none; }
 }
+
+/* toque: no celular os links de texto e os do rodapé ganham área de toque maior sem mudar o desenho */
+@media (max-width: 860px) {
+  .elo, .rodape a { position: relative; }
+  .elo::before, .rodape a::before { content: ""; position: absolute; inset: -12px -8px; }
+  .rodape__nav li + li { margin-top: 18px; }
+  .rodape__col p + p { margin-top: 14px; }
+}

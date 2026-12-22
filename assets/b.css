@@ -137,7 +137,7 @@
 .insta__lista { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--calha); }
 .insta__item a { display: block; transition: opacity .3s var(--calma); }
 .insta__item a:hover { opacity: .86; }
-.insta__item img, .insta__vazio { display: block; width: 100%; aspect-ratio: 9 / 16; object-fit: cover; background: var(--papel-escuro); }
+.insta__item img, .insta__vazio { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; object-fit: cover; background: var(--papel-escuro); }
 .insta__legenda {
   display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden;
   margin-top: var(--e2); font: 400 var(--t-nota)/1.5 var(--sans); letter-spacing: .02em; color: var(--texto);
