@@ -354,7 +354,7 @@
   function suave() {
     if (!fino) return;
     var el = document.createElement('script');
-    el.src = 'https://cdn.jsdelivr.net/npm/lenis@1.3.32/dist/lenis.min.js';
+    el.src = new URL('lib/lenis.min.js', AQUI || location.href).href;
     el.onload = function () {
       if (!window.Lenis) return;
       var l = new window.Lenis({ lerp: 0.105, wheelMultiplier: 0.9, anchors: true });
@@ -383,7 +383,7 @@
     var poupa = navigator.connection && navigator.connection.saveData;
     var nivel = (!fino || poupa || nucleos < 4 || window.innerWidth < 861) ? 0 : (nucleos >= 8 && memoria >= 8 ? 3 : 2);
     if (!nivel) return;
-    var ir = function () { import(new URL('tres.js', AQUI || location.href).href).then(function (m) { m.iniciar({ nivel: nivel, gsap: g, ScrollTrigger: ScrollTrigger }); }).catch(function (e) { window.__tresErro = String(e); }); };
+    var ir = function () { import(new URL('tres.js?v=30', AQUI || location.href).href).then(function (m) { m.iniciar({ nivel: nivel, gsap: g, ScrollTrigger: ScrollTrigger }); }).catch(function (e) { window.__tresErro = String(e); }); };
     if ('requestIdleCallback' in window) requestIdleCallback(ir, { timeout: 2500 }); else setTimeout(ir, 1200);
   }
 

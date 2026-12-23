@@ -4,8 +4,8 @@
    continua no HTML (com o texto alternativo) e volta a aparecer se isto aqui falhar ou for desligado (?3d=0).
    O que o shader faz: a foto cede um pouco com a velocidade da rolagem, abre com a mesma máscara da moldura
    e acompanha o ponteiro com um deslocamento curto. */
-import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.webgpu.min.js';
-import { texture, uv, uniform, vec2, sin, abs, smoothstep, float } from 'https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.tsl.min.js';
+import * as THREE from './lib/three.webgpu.min.js';
+import { texture, uv, uniform, vec2, sin, abs, smoothstep, float } from './lib/three.tsl.min.js';
 
 export async function iniciar(o) {
   const g = o.gsap;
