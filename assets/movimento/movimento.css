@@ -1,0 +1,149 @@
+/* Clínica Ranieri · opção A · camada de movimento
+   Só vale com <html class="mov">, que o script do <head> põe quando o aparelho não pede "reduzir movimento".
+   Sem essa classe (movimento reduzido, miniatura, biblioteca que não carregou) o site é o de sempre, parado.
+   O relógio das animações é o GSAP (movimento.js). Aqui ficam: os estados de partida, as microinterações,
+   os efeitos simples de rolagem em CSS puro (animation-timeline) e a passagem entre páginas. */
+
+:root {
+  --assenta: cubic-bezier(.16, .86, .22, 1);   /* chega e assenta: títulos, fotografias */
+  --desliza: cubic-bezier(.62, .04, .2, 1);    /* sai devagar, cruza, chega devagar: máscaras, filetes */
+  --traco: cubic-bezier(.45, .05, .15, 1);     /* o traço do R e o fio */
+}
+
+/* ---------- O que o movimento novo substitui do antigo ---------- */
+.mov .entra { animation: none; }
+.mov .moldura img { opacity: 1; transform: none; transition: none; }
+.mov main { position: relative; }
+.mov .videos { overflow-x: clip; }   /* o trilho chega de fora da tela sem alargar a página */
+
+/* A primeira tela espera o script. Se ele não vier em 3,5 s, o texto aparece sozinho. */
+@keyframes mov-socorro { to { visibility: visible; } }
+.mov:not(.mov-ok) .capa .display,
+.mov:not(.mov-ok) .capa .bloco,
+.mov:not(.mov-ok) .entrada .display,
+.mov:not(.mov-ok) .entrada .bloco { visibility: hidden; animation: mov-socorro 0s 3.5s forwards; }
+.mov-abre:not(.mov-topo) .topo__assinatura { opacity: 0; }
+
+/* ---------- Título por linha: a máscara de cada linha deixa passar o acento das maiúsculas ---------- */
+.ln-mask { padding-top: .2em; margin-top: -.2em; }
+.ln { will-change: transform; }
+
+/* ---------- O traço do R: a abertura ---------- */
+.abre {
+  position: fixed; left: 0; top: 0; z-index: 35;
+  pointer-events: none; overflow: visible;
+  transform-origin: 0 0;
+}
+.abre path { fill: var(--champanhe); }
+.abre mask path { fill: none; stroke: #fff; }
+
+/* ---------- O fio: sai do R, desce pela margem e fecha no R do fim da página ---------- */
+.fio {
+  position: absolute; left: 0; top: 0; width: 100%; z-index: 3;
+  pointer-events: none; overflow: visible;
+}
+.fio path { fill: none; stroke: var(--champanhe); stroke-width: 1; opacity: .72; }
+
+/* ---------- Listas com fio: o fio de cada linha é desenhado da esquerda para a direita ---------- */
+.mov .linhas > li, .mov .linhas > li:last-child { position: relative; box-shadow: none; }
+.mov .linhas > li::before, .mov .linhas > li:last-child::after {
+  content: ''; position: absolute; left: 0; right: 0; top: 0; height: 1px;
+  background: var(--fio);
+  transform: scaleX(var(--risca, 1)); transform-origin: left;
+}
+.mov .linhas > li:last-child::after { top: auto; bottom: 0; }
+
+/* ---------- Método (computador): a foto abre de janela a tela cheia, e o véu vem com o texto ---------- */
+.mov .cena.metodo::after { opacity: var(--veu, 1); }
+
+/* ---------- Efeitos simples de rolagem em CSS puro; sem suporte, ficam parados ---------- */
+@supports (animation-timeline: view()) {
+  @keyframes mov-capa-sai { to { scale: 1.07; opacity: .5; } }
+  .mov .capa .cena__fundo video {
+    animation: mov-capa-sai linear both;
+    animation-timeline: view(); animation-range: exit 0% exit 100%;
+  }
+  @keyframes mov-acompanha { from { translate: 0 -3.5%; } to { translate: 0 3.5%; } }
+  .mov .quem__foto img, .mov .pausa img {
+    scale: 1.08;
+    animation: mov-acompanha linear both;
+    animation-timeline: view();
+  }
+}
+
+/* ---------- Microinterações ---------- */
+/* botão: o marfim entra pela esquerda e sai pela direita */
+.mov .btn {
+  position: relative; overflow: hidden; isolation: isolate;
+  transition: color .5s var(--calma), box-shadow .4s var(--calma), transform .25s var(--calma);
+}
+.mov .btn:hover { background: var(--champanhe); }
+.mov .btn--fio:hover { background: transparent; }
+.mov .btn::after {
+  content: ''; position: absolute; inset: 0; z-index: -1;
+  background: var(--marfim);
+  transform: scaleX(0); transform-origin: right;
+  transition: transform .7s var(--desliza);
+}
+.mov .btn:focus-visible::after, .mov .btn:active::after { transform: none; transform-origin: left; }
+.mov .btn:active { transform: translateY(1px) scale(.985); }
+
+/* linha de lista que é link: o texto dá um passo para dentro */
+.mov .linhas--links a > span { transition: translate .7s var(--assenta); }
+.mov .linhas--links a:focus-visible > span, .mov .linhas--links a:active > span { translate: 10px 0; }
+
+/* setas do carrossel: a ponta anda */
+.mov .seta::before { transition: translate .45s var(--assenta); }
+.mov .seta:active:not(:disabled)::before { translate: 3px 0; }
+.mov .seta--volta:active:not(:disabled)::before { translate: -3px 0; }
+
+/* link com filete: no toque, o filete encurta enquanto o dedo está nele */
+.mov .elo:active::after { transform: scaleX(.35); }
+
+@media (hover: hover) {
+  .mov .btn:hover::after { transform: none; transform-origin: left; }
+  .mov .linhas--links a:hover > span { translate: 10px 0; }
+  .mov .seta:hover:not(:disabled)::before { translate: 3px 0; }
+  .mov .seta--volta:hover:not(:disabled)::before { translate: -3px 0; }
+  /* o filete sai pela direita e volta pela esquerda */
+  @keyframes mov-elo {
+    0% { transform: scaleX(1); transform-origin: right; }
+    46% { transform: scaleX(0); transform-origin: right; }
+    47% { transform: scaleX(0); transform-origin: left; }
+    100% { transform: scaleX(1); transform-origin: left; }
+  }
+  .mov .elo:hover::after, .mov .elo:focus-visible::after { transform: none; animation: mov-elo 1s var(--desliza); }
+}
+
+/* menu: cada item sobe de dentro da própria linha, com tempos diferentes */
+.mov .menu__lista li { overflow: hidden; padding-top: .2em; margin-top: -.2em; opacity: 1; transform: none; transition: none; }
+.mov .menu__lista a { translate: 0 110%; transition: translate .9s var(--assenta), color .3s var(--calma); }
+.mov.menu-aberto .menu__lista a { translate: 0 0; }
+.mov.menu-aberto .menu__lista li:nth-child(1) a { transition-delay: .08s, 0s; }
+.mov.menu-aberto .menu__lista li:nth-child(2) a { transition-delay: .15s, 0s; transition-duration: 1s, .3s; }
+.mov.menu-aberto .menu__lista li:nth-child(3) a { transition-delay: .2s, 0s; transition-duration: 1.05s, .3s; }
+.mov.menu-aberto .menu__lista li:nth-child(4) a { transition-delay: .29s, 0s; transition-duration: 1.15s, .3s; }
+.mov .menu__pe { opacity: 0; transition: opacity .6s var(--calma); }
+.mov.menu-aberto .menu__pe { opacity: 1; transition-delay: .5s; }
+
+/* perguntas (Atendimento): a resposta abre em altura, onde o navegador sabe fazer isso */
+@supports (interpolate-size: allow-keywords) {
+  .mov .perguntas details { interpolate-size: allow-keywords; }
+  .mov .perguntas details::details-content {
+    block-size: 0; overflow: clip;
+    transition: block-size .65s var(--assenta), content-visibility .65s allow-discrete;
+  }
+  .mov .perguntas details[open]::details-content { block-size: auto; }
+}
+
+/* ---------- Rolagem suave (computador): o que a Lenis precisa ---------- */
+html.lenis, html.lenis body { height: auto; }
+html.lenis { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: clip; }
+.lenis [data-lenis-prevent] { overscroll-behavior: contain; }
+
+/* ---------- Passagem entre páginas: a que sai recua um pouco, a que chega assenta ---------- */
+@keyframes mov-sai { to { opacity: 0; transform: translateY(-10px); } }
+@keyframes mov-chega { from { opacity: 0; transform: translateY(14px); } }
+.mov::view-transition-old(root) { animation: mov-sai .38s var(--desliza) both; }
+.mov::view-transition-new(root) { animation: mov-chega .62s var(--assenta) .12s both; }
