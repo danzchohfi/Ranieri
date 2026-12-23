@@ -18,10 +18,14 @@
 
 /* A primeira tela espera o script. Se ele não vier em 3,5 s, o texto aparece sozinho. */
 @keyframes mov-socorro { to { visibility: visible; } }
-.mov:not(.mov-ok) .capa .display,
-.mov:not(.mov-ok) .capa .bloco,
-.mov:not(.mov-ok) .entrada .display,
-.mov:not(.mov-ok) .entrada .bloco { visibility: hidden; animation: mov-socorro 0s 3.5s forwards; }
+/* Só no computador o texto da primeira tela espera a coreografia. No celular ele já está lá
+   desde o primeiro quadro: quem entra é o R, e a página não fica esperando script em rede lenta. */
+@media (min-width: 861px) and (hover: hover) {
+  .mov:not(.mov-ok) .capa .display,
+  .mov:not(.mov-ok) .capa .bloco,
+  .mov:not(.mov-ok) .entrada .display,
+  .mov:not(.mov-ok) .entrada .bloco { visibility: hidden; animation: mov-socorro 0s 3.5s forwards; }
+}
 .mov-abre:not(.mov-topo) .topo__assinatura { opacity: 0; }
 
 /* ---------- Título por linha: a máscara de cada linha deixa passar o acento das maiúsculas ---------- */
@@ -147,3 +151,6 @@ html.lenis { scroll-behavior: auto !important; }
 @keyframes mov-chega { from { opacity: 0; transform: translateY(14px); } }
 .mov::view-transition-old(root) { animation: mov-sai .38s var(--desliza) both; }
 .mov::view-transition-new(root) { animation: mov-chega .62s var(--assenta) .12s both; }
+
+/* ---------- A tela do shader: fixa, por cima das fotos, sem receber clique ---------- */
+.tela3d { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 2; pointer-events: none; }

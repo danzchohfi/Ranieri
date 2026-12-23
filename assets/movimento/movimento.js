@@ -6,6 +6,7 @@
 (function () {
   'use strict';
   var raiz = document.documentElement;
+  var AQUI = (document.currentScript && document.currentScript.src) || '';   // de onde este arquivo veio, para achar o tres.js
   if (!raiz.classList.contains('mov')) return;
   var g = window.gsap;
   if (!g || !window.ScrollTrigger || !window.SplitText || !window.CustomEase) {
@@ -28,6 +29,7 @@
   function $(s, c) { return (c || document).querySelector(s); }
   function $$(s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); }
   function largo() { return window.innerWidth > 860; }
+  var cheio = window.matchMedia('(min-width: 861px) and (hover: hover)').matches;   // a mesma condição do CSS da primeira tela
 
   /* ---------- Título por linha (SplitText): cada linha sobe de dentro da própria máscara ---------- */
   function partir(el) {
@@ -69,6 +71,8 @@
     g.fromTo(fig, { clipPath: CORTE[de] }, {
       clipPath: 'inset(0% 0% 0% 0%)', duration: o.d || 1.5, ease: 'desliza', scrollTrigger: st, clearProps: 'clipPath'
     });
+    fig._mov = { r: 0, de: de };
+    g.to(fig._mov, { r: 1, duration: o.d || 1.5, ease: 'desliza', scrollTrigger: st });
     var img = fig.querySelector('img');
     if (img && !o.semEscala) g.from(img, { scale: 1.12, duration: (o.d || 1.5) + 0.9, ease: 'calma', scrollTrigger: st });
   }
@@ -123,7 +127,7 @@
     svg.appendChild(a); svg.appendChild(b);
     main.appendChild(svg);
 
-    var S = { ys: [], passo: 6, total: 0, lb: 0, topo: 0, intro: abre ? 0 : 1, alvo: 0, atual: -1 };
+    var S = { pts: [], total: 0, lb: 0, topo: 0, intro: abre ? 0 : 1, alvo: 0, atual: -1 };
 
     function medir() {
       var mr = main.getBoundingClientRect();
@@ -136,7 +140,12 @@
       var x0 = L ? Math.max(18, pad - 46) : 10, w = L ? 22 : 8, r = L ? 9 : 4, ini = L ? 30 : 11;
       var hr = h1.getBoundingClientRect();
       var yS = hr.top - mr.top - (L ? 34 : 22);
-      var d = 'M' + (x0 + ini) + ' ' + yS + 'H' + (x0 + r) + 'A' + r + ' ' + r + ' 0 0 0 ' + x0 + ' ' + (yS + r);
+      var d = '', len = 0, cx = 0, cy = 0, pts = [];
+      function mv(x, y) { d += 'M' + x + ' ' + y; cx = x; cy = y; pts.push([0, y]); }
+      function hz(x) { d += 'H' + x; len += Math.abs(x - cx); cx = x; pts.push([len, cy]); }
+      function vt(y) { if (y <= cy) return; d += 'V' + y; len += y - cy; cy = y; pts.push([len, cy]); }
+      function ar(x, y, sw) { d += 'A' + r + ' ' + r + ' 0 0 ' + sw + ' ' + x + ' ' + y; len += Math.PI * r / 2; cx = x; cy = y; pts.push([len, cy]); }
+      mv(x0 + ini, yS); hz(x0 + r); ar(x0, yS + r, 0);
       // ao lado de cada título o fio dá um passo para dentro, com a curva do R
       $$('h2.display', main).forEach(function (h) {
         if (h.closest('.cena, .assinatura, .pin-spacer')) return;
@@ -145,27 +154,22 @@
         if (!rc.height) return;
         var lh = parseFloat(getComputedStyle(h).lineHeight) || rc.height;
         var t = rc.top - mr.top + 3, bt = t + lh - 6;
-        if (bt - t < 2 * r + 2) return;
-        d += 'V' + (t - r) + 'A' + r + ' ' + r + ' 0 0 0 ' + (x0 + r) + ' ' + t + 'H' + (x0 + w - r) +
-          'A' + r + ' ' + r + ' 0 0 1 ' + (x0 + w) + ' ' + (t + r) + 'V' + (bt - r) +
-          'A' + r + ' ' + r + ' 0 0 1 ' + (x0 + w - r) + ' ' + bt + 'H' + (x0 + r) +
-          'A' + r + ' ' + r + ' 0 0 0 ' + x0 + ' ' + (bt + r);
+        if (bt - t < 2 * r + 2 || t - r <= cy) return;
+        vt(t - r); ar(x0 + r, t, 0); hz(x0 + w - r); ar(x0 + w, t + r, 1);
+        vt(bt - r); ar(x0 + w - r, bt, 1); hz(x0 + r); ar(x0, bt + r, 0);
       });
       var db = '';
       if (logo) {
         var lr = logo.getBoundingClientRect();
         var xs = lr.left - mr.left + lr.width * (0.3079 + 0.4916 * 14.7 / 89.555);   // a haste do R dentro do logotipo
         var yE = lr.top - mr.top - (L ? 52 : 36);
-        d += 'V' + (yE - r);
+        vt(yE - r);
         db = 'M' + x0 + ' ' + (yE - r) + 'A' + r + ' ' + r + ' 0 0 0 ' + (x0 + r) + ' ' + yE + 'H' + (xs - r) +
           'A' + r + ' ' + r + ' 0 0 1 ' + xs + ' ' + (yE + r) + 'V' + (lr.top - mr.top - 4);
-      } else d += 'V' + (H - 48);
+      } else vt(H - 48);
       a.setAttribute('d', d);
-      S.total = a.getTotalLength();
-      a.style.strokeDasharray = S.total + ' ' + (S.total + 20);
-      S.ys = [];
-      var mx = -1e9;
-      for (var l = 0; l <= S.total; l += S.passo) { mx = Math.max(mx, a.getPointAtLength(l).y); S.ys.push(mx); }
+      S.total = len; S.pts = pts;
+      a.style.strokeDasharray = len + ' ' + (len + 40);
       if (db) {
         b.setAttribute('d', db);
         S.lb = b.getTotalLength();
@@ -177,11 +181,12 @@
       mirar();
     }
     function ate(y) {   // quanto do fio já passou da altura y
-      var lo = 0, hi = S.ys.length - 1;
-      if (hi < 0 || y <= S.ys[0]) return 0;
-      if (y >= S.ys[hi]) return S.total;
-      while (lo < hi) { var m = (lo + hi + 1) >> 1; if (S.ys[m] <= y) lo = m; else hi = m - 1; }
-      return lo * S.passo;
+      var p = S.pts, lo = 0, hi = p.length - 1;
+      if (hi < 1 || y <= p[0][1]) return 0;
+      if (y >= p[hi][1]) return S.total;
+      while (lo < hi) { var m = (lo + hi + 1) >> 1; if (p[m][1] <= y) lo = m; else hi = m - 1; }
+      var p0 = p[lo], p1 = p[lo + 1];
+      return p1[1] > p0[1] ? p0[0] + (p1[0] - p0[0]) * (y - p0[1]) / (p1[1] - p0[1]) : p0[0];
     }
     function mirar() { S.alvo = ate(window.scrollY + window.innerHeight * 0.62 - S.topo) * S.intro; }
     g.ticker.add(function () {
@@ -202,7 +207,8 @@
   function primeiraTela(s, fio) {
     var h1 = $('.display', s), bloco = $('.bloco', s), fundo = $('.cena__fundo', s);
     var p = bloco ? $$(':scope > *:not(.acao)', bloco) : [], acao = bloco && $('.acao', bloco);
-    var sp = h1 ? partir(h1) : { lines: [], revert: function () {} };
+    var sp = h1 && cheio ? partir(h1) : { lines: [], revert: function () {} };
+    if (!cheio) { p = []; acao = null; }
     if (p.length) g.set(p, { autoAlpha: 0 });
     if (acao) g.set(acao, { clipPath: 'inset(0% 100% 0% 0%)' });
     raiz.classList.add('mov-ok');
@@ -213,10 +219,10 @@
       var svg = construirR();
       var ps = $$('.abre__p', svg), ms = $$('mask path', svg);
       var vw = window.innerWidth, vh = window.innerHeight;
-      var Rw = Math.max(84, Math.min(150, Math.min(vw, vh) * 0.2)), k = Rw / 89.555, fora = 20 * k;
+      var Rw = cheio ? Math.max(84, Math.min(150, Math.min(vw, vh) * 0.2)) : 76, k = Rw / 89.555, fora = 20 * k;
       svg.style.width = 129.555 * k + 'px'; svg.style.height = 126.213 * k + 'px';
-      // em tela em pé o rosto dele fica no meio do vídeo: o R abre mais embaixo, onde depois entra a frase
-      g.set(svg, { x: (vw - Rw) / 2 - fora, y: vh * (vh > vw ? 0.7 : 0.44) - 43.1 * k - fora });
+      // no computador o R abre no meio da tela; no celular, logo abaixo do cabeçalho, acima do rosto dele
+      g.set(svg, { x: (vw - Rw) / 2 - fora, y: (cheio ? vh * 0.44 - 43.1 * k : 58) - fora });
       g.set(ps[0], { x: -10, y: 7 }); g.set(ps[1], { x: 9, y: -8 }); g.set(ps[2], { x: 15, y: 10 });
       if (fundo) tl.fromTo(fundo, { opacity: 0.28 }, { opacity: 1, duration: 2.6, ease: 'calma' }, 0.5);
       tl.to(ms[0], { attr: { 'stroke-dashoffset': 0 }, duration: 1.25, ease: 'traco' }, 0.15)
@@ -238,7 +244,7 @@
       // quem começa a rolar não espera a abertura
       ScrollTrigger.create({ start: 60, once: true, onEnter: function () { tl.timeScale(2.6); } });
     }
-    tl.from(sp.lines, { yPercent: 108, duration: 1.3, stagger: 0.17 }, T);
+    if (sp.lines.length) tl.from(sp.lines, { yPercent: 108, duration: 1.3, stagger: 0.17 }, T);
     if (p.length) tl.to(p, { autoAlpha: 1, duration: 1.3, ease: 'calma', stagger: 0.12 }, T + 0.7);
     if (acao) tl.to(acao, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1, ease: 'desliza', clearProps: 'clipPath' }, T + 1.05);
     if (fio) tl.to(fio.S, { intro: 1, duration: 1.6, ease: 'traco', onUpdate: fio.mirar }, T + 0.35);
@@ -371,11 +377,13 @@
   function tres() {
     var desligado = /[?&]3d=0/.test(location.search);
     try { if (/[?&]3d=1/.test(location.search)) localStorage.removeItem('ranieri-3d'); if (desligado) localStorage.setItem('ranieri-3d', '0'); desligado = desligado || localStorage.getItem('ranieri-3d') === '0'; } catch (e) {}
-    if (desligado || raiz.getAttribute('data-3d') === 'off' || !raiz.hasAttribute('data-3d-pronto')) return;
+    if (desligado || raiz.getAttribute('data-3d') === 'off' || !inicio) return;
+    // níveis: 0 = sem 3D (toque, aparelho fraco, economia de dados); 2 = resolução até 1,5x; 3 = até 2x
     var nucleos = navigator.hardwareConcurrency || 4, memoria = navigator.deviceMemory || 4;
-    var nivel = !fino ? (nucleos >= 6 && memoria >= 4 ? 1 : 0) : (nucleos >= 8 && memoria >= 8 ? 3 : 2);
+    var poupa = navigator.connection && navigator.connection.saveData;
+    var nivel = (!fino || poupa || nucleos < 4 || window.innerWidth < 861) ? 0 : (nucleos >= 8 && memoria >= 8 ? 3 : 2);
     if (!nivel) return;
-    var ir = function () { import('./tres.js').then(function (m) { m.iniciar({ nivel: nivel, gsap: g, ScrollTrigger: ScrollTrigger }); }).catch(function () {}); };
+    var ir = function () { import(new URL('tres.js', AQUI || location.href).href).then(function (m) { m.iniciar({ nivel: nivel, gsap: g, ScrollTrigger: ScrollTrigger }); }).catch(function (e) { window.__tresErro = String(e); }); };
     if ('requestIdleCallback' in window) requestIdleCallback(ir, { timeout: 2500 }); else setTimeout(ir, 1200);
   }
 
@@ -385,7 +393,7 @@
     var fio = criarFio();
     secoes(fio);
     suave();
-    window.addEventListener('load', function () { ScrollTrigger.refresh(); tres(); });
+    window.addEventListener('load', tres);
     if (document.readyState === 'complete') tres();
   }
   if (document.fonts && document.fonts.ready) { document.fonts.ready.then(iniciar); setTimeout(iniciar, 900); }
