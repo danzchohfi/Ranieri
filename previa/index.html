@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="pt-BR" data-pagina="inicio">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Clínica Ranieri · Saúde por inteiro. Para viver melhor.</title>
+<meta name="description" content="Um médico acompanhando você do primeiro exame ao resultado. Investigação completa antes de qualquer tratamento, no Itaim Bibi, em São Paulo.">
+<!-- Modelo para aprovação: as três versões do site estão no ar ao mesmo tempo. Tirar o noindex no lançamento. -->
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#14171F">
+<link rel="icon" href="../assets/marca/simbolo-champanhe.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Clínica Ranieri">
+<meta property="og:title" content="Clínica Ranieri · Saúde por inteiro. Para viver melhor.">
+<meta property="og:description" content="Um médico acompanhando você do primeiro exame ao resultado. Investigação completa antes de qualquer tratamento, no Itaim Bibi, em São Paulo.">
+<meta property="og:url" content="https://pages.vitaminapublicitaria.com.br/Ranieri/previa/">
+<meta property="og:image" content="https://pages.vitaminapublicitaria.com.br/Ranieri/assets/a/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script>document.documentElement.className += ' js';</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Forum&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/base.css?v=25">
+<link rel="stylesheet" href="../assets/a.css?v=25">
+<script>(function(d){var r=d.documentElement;if(/[?&]miniatura/.test(location.search)||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))return;r.className+=' mov';try{if(r.getAttribute('data-pagina')==='inicio'&&!sessionStorage.getItem('ranieri-abriu'))r.className+=' mov-abre'}catch(e){}})(document);</script>
+<link rel="stylesheet" href="../assets/movimento/movimento.css?v=29">
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/SplitText.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/CustomEase.min.js"></script>
+<script defer src="../assets/movimento/movimento.js?v=29"></script>
+<style>
+/* Opção A · Filme
+   A primeira tela é o vídeo do Dr. Ranieri, em tela cheia. Depois a página alterna cenas de fotografia
+   e faixas de texto, como na referência. Todo texto começa na coluna 1 e desce empilhado. */
+
+/* 1 · capa: o vídeo em tela cheia, um plano só, sem controle na tela */
+.capa { background: #0E141B; }
+.capa .cena__fundo video { object-position: 70% 40%; }
+
+/* 3 · método: ele trabalhando, a luz da prateleira à esquerda */
+.metodo .cena__fundo img { object-position: 50% 40%; }
+
+/* 4 · compromissos: o título e, abaixo, uma linha por compromisso; a última linha assenta na base da foto */
+.cumpre .linhas { grid-column: 1 / -1; margin-top: var(--e5); }
+.cumpre .linhas li { font: 400 var(--t-destaque)/1.4 var(--serif); letter-spacing: .01em; color: var(--marfim); }
+
+/* 5 · o médico: a fotografia larga na grade inteira, e o texto logo abaixo, na mesma margem */
+.quem { padding-block: var(--secao); }
+.quem__foto { grid-column: 1 / -1; aspect-ratio: 2 / 1; margin-bottom: var(--e7); }
+.quem__foto img { object-position: 50% 22%; }
+
+/* 6 · vídeos: o título, as setas na mesma linha do texto de apoio, e a trilha que sai pela direita */
+.videos { padding-block: var(--secao); background: var(--noite); }
+.videos .bloco { align-self: end; }
+.videos__setas { grid-column: 11 / -1; grid-row: 2; align-self: end; justify-self: end; display: flex; gap: var(--e1); }
+.seta {
+  position: relative; width: 52px; height: 52px;
+  box-shadow: inset 0 0 0 1px var(--fio);
+  transition: box-shadow .3s var(--calma), opacity .3s var(--calma);
+}
+.seta::before {
+  content: ''; position: absolute; left: 50%; top: 50%; width: 9px; height: 9px; margin: -5px 0 0 -7px;
+  border-top: 1px solid var(--marfim); border-right: 1px solid var(--marfim); transform: rotate(45deg);
+}
+.seta--volta::before { margin-left: -2px; transform: rotate(-135deg); }
+.seta:hover:not(:disabled) { box-shadow: inset 0 0 0 1px var(--champanhe); }
+.seta:disabled { opacity: .3; cursor: default; }
+.trilho {
+  --col: calc((100% - 11 * var(--calha)) / 12);
+  grid-column: 1 / -1;
+  display: flex; align-items: flex-start; gap: var(--calha);
+  margin-top: var(--e6); margin-right: calc(var(--borda) * -1); padding-right: var(--borda);
+  overflow-x: auto; overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory; scroll-padding-inline: 0 var(--borda);
+  scrollbar-width: none;
+}
+.trilho::-webkit-scrollbar { display: none; }
+.cartao { flex: 0 0 calc(3 * var(--col) + 2 * var(--calha)); min-width: 0; scroll-snap-align: start; text-align: left; }
+.cartao__quadro { position: relative; display: block; aspect-ratio: 4 / 5; overflow: hidden; background: var(--obsidiana); }
+.cartao__quadro video { width: 100%; height: 100%; object-fit: cover; }
+.cartao__quadro::after { content: ''; position: absolute; inset: 0; background: rgba(var(--tinta), .42); transition: opacity .6s var(--calma); }
+.cartao.ativo .cartao__quadro::after { opacity: 0; }
+.cartao__titulo { display: block; margin-top: var(--e3); max-width: 18em; font: 400 var(--t-destaque)/1.35 var(--serif); letter-spacing: .01em; color: var(--marfim); transition: color .3s var(--calma); }
+.cartao:hover .cartao__titulo, .cartao:focus-visible .cartao__titulo { color: var(--champanhe); }
+.videos__nota { grid-column: 1 / -1; margin-top: var(--e5); }
+
+/* 7 · as quatro frentes: uma linha por frente, na grade inteira */
+.frentes .linhas { grid-column: 1 / -1; margin-top: var(--e6); }
+.frentes .linhas a { font: 400 var(--t-destaque)/1.4 var(--serif); letter-spacing: .01em; color: var(--marfim); }
+.frentes .linhas a:hover, .frentes .linhas a:focus-visible { color: var(--champanhe); }
+.frentes .legal { grid-column: 1 / -1; margin-top: var(--e3); }
+
+.frentes .bloco { grid-column: 1 / span 6; }
+.frentes .linhas a { align-items: flex-start; }
+.frentes .linhas a > span { display: block; }
+.frentes .linhas small { display: block; margin-top: var(--e1); font: 300 var(--t-corpo)/1.55 var(--sans); letter-spacing: 0; color: var(--texto); }
+.frentes .linhas a::after { margin-top: .8em; }
+.frentes .elo { grid-column: 1 / -1; justify-self: start; margin-top: var(--e5); }
+
+/* ---------- telas menores ---------- */
+@media (max-width: 860px) {
+  .capa .cena__fundo video { object-position: 50% 30%; }
+  .metodo .cena__fundo img { object-position: 50% 30%; }
+  .cumpre .linhas { grid-column: 1 / -1; margin-top: var(--e5); }
+  /* foto que fecha uma seção cola na foto que abre a seguinte, as duas de tela cheia */
+  .problema, .cumpre { padding-bottom: 0; }
+  .quem { padding-block: 0 var(--e7); }
+  .quem__foto { aspect-ratio: 4 / 5; margin-inline: calc(var(--borda) * -1); margin-bottom: var(--e6); }
+  .quem__foto img { object-position: 50% 30%; }
+  .videos { padding-block: var(--e7); }
+  .videos__setas { display: none; }
+  .trilho { margin-inline: calc(var(--borda) * -1); padding-inline: var(--borda); scroll-padding-inline: var(--borda); }
+  .cartao { flex-basis: 72vw; }
+  .frentes .linhas { margin-top: var(--e5); }
+  .frentes .bloco { grid-column: 1 / -1; }
+}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "MedicalClinic", "name": "Clínica Ranieri", "url": "https://pages.vitaminapublicitaria.com.br/Ranieri/previa/", "image": "https://pages.vitaminapublicitaria.com.br/Ranieri/assets/a/og.jpg", "telephone": "+55 11 0000-0000", "address": {"@type": "PostalAddress", "addressLocality": "São Paulo", "addressRegion": "SP", "addressCountry": "BR", "streetAddress": "Itaim Bibi"}, "sameAs": ["https://www.instagram.com/dr.ranieri/", "https://www.instagram.com/clinica_rnl/"], "employee": {"@type": "Physician", "name": "Dr. Ranieri Paiva", "jobTitle": "Diretor Técnico", "url": "https://pages.vitaminapublicitaria.com.br/Ranieri/previa/medico.html", "identifier": {"@type": "PropertyValue", "propertyID": "CRM-SP", "value": "253.807"}}}</script>
+</head>
+<body>
+
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+<header class="topo" data-topo>
+  <button class="hamburguer" type="button" data-menu aria-expanded="false" aria-controls="menu" aria-label="Abrir ou fechar o menu">
+    <span class="hamburguer__tracos"><i></i><i></i></span><span class="hamburguer__rotulo"></span>
+  </button>
+  <a class="topo__marca" href="./" aria-label="Clínica Ranieri, página inicial">
+    <img class="topo__assinatura" src="../assets/marca/logo-marfim.png" alt="Clínica Ranieri" width="116" height="94">
+    <img class="topo__simbolo" src="../assets/marca/simbolo-champanhe.svg" alt="" width="34" height="33">
+  </a>
+  <div class="topo__fim"><a class="btn btn--pequeno" href="https://wa.me/5511000000000?text=Ol%C3%A1%2C%20quero%20agendar%20uma%20avalia%C3%A7%C3%A3o" target="_blank" rel="noopener">Agendar avaliação</a></div>
+</header>
+
+<nav class="menu" id="menu" aria-hidden="true" aria-label="Páginas do site">
+  <ul class="menu__lista">
+    <li><a href="metodo.html">O método</a></li>
+    <li><a href="medico.html">O médico</a></li>
+    <li><a href="servicos.html">Serviços</a></li>
+    <li><a href="atendimento.html">Atendimento</a></li>
+  </ul>
+  <div class="menu__pe"><a class="btn" href="https://wa.me/5511000000000?text=Ol%C3%A1%2C%20quero%20agendar%20uma%20avalia%C3%A7%C3%A3o" target="_blank" rel="noopener">Agendar avaliação</a><span class="legal">Itaim Bibi, São Paulo</span></div>
+</nav>
+
+<main id="conteudo">
+
+  <section class="cena capa grade">
+    <div class="cena__fundo">
+      <video data-fundo autoplay muted loop playsinline preload="auto" poster="../assets/video/fundo.jpg?v=25"
+        data-largo="../assets/video/fundo.mp4?v=25" data-alto="../assets/video/fundo-vertical.mp4?v=25" data-cartaz-alto="../assets/video/fundo-vertical.jpg?v=25"
+        aria-label="Vídeo do Dr. Ranieri Paiva na clínica, falando para a câmera"></video>
+      <script>(function (v) { var p = window.matchMedia('(max-width: 860px) and (orientation: portrait)').matches; if (p) v.poster = v.getAttribute('data-cartaz-alto'); v.src = v.getAttribute(p ? 'data-alto' : 'data-largo'); })(document.currentScript.previousElementSibling);</script>
+    </div>
+    <h1 class="display display--abertura degrau">
+      <span class="entra" style="--d:0">Saúde por inteiro.</span>
+      <span class="entra" style="--d:1">Para viver melhor.</span>
+    </h1>
+    <div class="bloco">
+      <p class="entra" style="--d:2">Clínica Ranieri · Itaim, São Paulo. Um médico acompanhando você, do primeiro exame ao resultado.</p>
+      <div class="acao entra" style="--d:3"><a class="btn" href="https://wa.me/5511000000000?text=Ol%C3%A1%2C%20quero%20agendar%20uma%20avalia%C3%A7%C3%A3o" target="_blank" rel="noopener">Agendar avaliação</a></div>
+    </div>
+  </section>
+
+  <section class="dupla problema grade">
+    <div class="dupla__texto">
+      <h2 class="display degrau">
+        <span>Você já tentou.</span>
+        <span>E provavelmente</span>
+        <span>não foi por falta</span>
+        <span>de esforço.</span>
+      </h2>
+      <div class="bloco">
+        <p class="destaque">Dieta que durou um mês. Academia que parou em março. O peso que voltou, e a disposição que não.</p>
+        <p>Fazer sozinho funciona para uma minoria pequena. Para o resto, quase sempre tem alguma coisa no corpo atrapalhando, e ninguém foi medir.</p>
+      </div>
+    </div>
+    <figure class="dupla__foto moldura">
+      <img src="../assets/foto/bracos-g.jpg" alt="Dr. Ranieri Paiva sentado à mesa do consultório, de braços cruzados, olhando para a câmera" loading="lazy" width="1400" height="2100">
+    </figure>
+  </section>
+
+  <section class="cena metodo grade">
+    <div class="cena__fundo">
+      <picture>
+        <source media="(max-width: 860px)" srcset="../assets/foto/trabalho-alto.jpg">
+        <img src="../assets/foto/trabalho-g.jpg" alt="Dr. Ranieri Paiva no consultório, trabalhando no notebook" loading="lazy" width="2400" height="1600">
+      </picture>
+    </div>
+    <h2 class="display degrau">
+      <span>Olhar tudo</span>
+      <span>antes de tratar</span>
+      <span>qualquer coisa.</span>
+    </h2>
+    <div class="bloco">
+      <p>A primeira consulta varre a sua vida inteira. Depois vêm os exames: sangue, hormônio, tireoide, vitamina, cardiológico, abdominal. Uma semana depois a gente lê cada um deles junto, na tela, sem jargão, e só então o tratamento é montado, em cima do que eles disseram.</p>
+      <a class="elo" href="metodo.html">Como funciona o método</a>
+    </div>
+  </section>
+
+  <section class="dupla cumpre grade">
+    <div class="dupla__texto">
+      <h2 class="display degrau">
+        <span>O que a gente</span>
+        <span>cumpre sempre</span>
+      </h2>
+      <ul class="linhas">
+        <li>Nenhuma receita antes de todos os exames</li>
+        <li>O mesmo médico da primeira consulta ao resultado</li>
+        <li>Acompanhamento toda semana, na clínica</li>
+        <li>Contato direto com o médico durante o tratamento</li>
+      </ul>
+    </div>
+    <figure class="dupla__foto moldura">
+      <img src="../assets/foto/digita-sorri-g.jpg" alt="Dr. Ranieri Paiva sorrindo enquanto escreve no notebook, à mesa do consultório" loading="lazy" width="1400" height="2100">
+    </figure>
+  </section>
+
+  <section class="faixa grade" aria-labelledby="para-quem">
+    <h2 id="para-quem" class="display degrau">
+      <span>Para quem passou dos 40</span>
+      <span>focado no trabalho</span>
+      <span>e agora quer cuidar</span>
+      <span>da saúde.</span>
+    </h2>
+    <div class="bloco">
+      <p>Se você quer perder dois quilos antes do verão, tem lugar melhor. Aqui o tratamento é completo, é acompanhado, e começa por entender o seu corpo inteiro.</p>
+    </div>
+  </section>
+
+  <section class="quem grade" aria-labelledby="medico">
+    <figure class="quem__foto moldura">
+      <picture>
+        <source media="(max-width: 860px)" srcset="../assets/foto/sorriso-alto.jpg">
+        <img src="../assets/foto/sorriso-g.jpg" alt="Dr. Ranieri Paiva sorrindo, de terno azul e camisa branca, no consultório" loading="lazy" width="2400" height="1600">
+      </picture>
+    </figure>
+    <h2 id="medico" class="display degrau">
+      <span>Quem pede os exames</span>
+      <span>é quem lê os exames.</span>
+    </h2>
+    <div class="bloco">
+      <p class="destaque">“Eu não começo pelo tratamento. Eu começo pela sua história, peço os exames que ela pede e explico cada resultado antes de propor qualquer coisa. Depois, eu acompanho.”</p>
+      <p class="nome"><b>Dr. Ranieri Paiva</b><span class="legal">Diretor Técnico · CRM-SP 253.807</span></p>
+      <a class="elo" href="medico.html">Conhecer o médico</a>
+    </div>
+  </section>
+
+  <section class="videos grade" aria-labelledby="responde">
+    <h2 id="responde" class="display degrau">
+      <span>O médico</span>
+      <span>responde.</span>
+    </h2>
+    <div class="bloco">
+      <p>As perguntas que mais chegam ao consultório, em menos de um minuto cada.</p>
+    </div>
+    <div class="videos__setas">
+      <button class="seta seta--volta" type="button" data-seta="-1" aria-label="Vídeos anteriores"></button>
+      <button class="seta" type="button" data-seta="1" aria-label="Próximos vídeos"></button>
+    </div>
+    <div class="trilho" data-trilho>
+      <button class="cartao" type="button" data-cartao>
+        <span class="cartao__quadro"><video muted loop playsinline preload="none" poster="../assets/video/trecho-1.jpg" src="../assets/video/trecho-1.mp4" aria-hidden="true"></video></span>
+        <span class="cartao__titulo">O que o médico avalia antes de indicar reposição hormonal</span>
+      </button>
+      <button class="cartao" type="button" data-cartao>
+        <span class="cartao__quadro"><video muted loop playsinline preload="none" poster="../assets/video/trecho-2.jpg" src="../assets/video/trecho-2.mp4" aria-hidden="true"></video></span>
+        <span class="cartao__titulo">Dormir mal engorda</span>
+      </button>
+      <button class="cartao" type="button" data-cartao>
+        <span class="cartao__quadro"><video muted loop playsinline preload="none" poster="../assets/video/trecho-3.jpg" src="../assets/video/trecho-3.mp4" aria-hidden="true"></video></span>
+        <span class="cartao__titulo">Tireoide e ganho de peso: qual é a relação</span>
+      </button>
+      <button class="cartao" type="button" data-cartao>
+        <span class="cartao__quadro"><video muted loop playsinline preload="none" poster="../assets/video/trecho-4.jpg" src="../assets/video/trecho-4.mp4" aria-hidden="true"></video></span>
+        <span class="cartao__titulo">Lipedema tem tratamento clínico</span>
+      </button>
+      <button class="cartao" type="button" data-cartao>
+        <span class="cartao__quadro"><video muted loop playsinline preload="none" poster="../assets/video/trecho-5.jpg" src="../assets/video/trecho-5.mp4" aria-hidden="true"></video></span>
+        <span class="cartao__titulo">Bioimpedância: o que ela mede além do peso</span>
+      </button>
+    </div>
+    <p class="nota videos__nota">Exemplo: os cinco trechos vêm de um vídeo dele já aprovado. No site, cada cartão toca o vídeo do tema.</p>
+  </section>
+
+  <section class="faixa frentes grade" aria-labelledby="frentes">
+    <h2 id="frentes" class="display degrau">
+      <span>Quatro portas<br class="quebra"> de entrada.</span>
+      <span>Uma investigação<br class="quebra"> inteira.</span>
+    </h2>
+    <div class="bloco">
+      <p>Quase todo mundo chega por um motivo só. Aqui ele é o começo da conversa, não o limite dela.</p>
+    </div>
+    <ul class="linhas linhas--links">
+      <li><a href="emagrecimento.html"><span>Emagrecimento e composição corporal<small>Para quem já tentou sozinho e quer entender o que trava.</small></span></a></li>
+      <li><a href="avaliacao-hormonal.html"><span>Avaliação hormonal<small>Disposição, sono, libido e humor, lidos no exame e na conversa.</small></span></a></li>
+      <li><a href="lipedema.html"><span>Lipedema<small>A gordura que a dieta não alcança tem nome.</small></span></a></li>
+      <li><a href="check-up.html"><span>Check-up<small>A investigação que não para no “dentro da referência”.</small></span></a></li>
+    </ul>
+    <a class="elo" href="servicos.html">Ver os serviços</a>
+  </section>
+
+  <section class="insta grade" aria-labelledby="agora">
+    <h2 id="agora" class="display degrau">
+      <span>O que ele está</span>
+      <span>respondendo agora.</span>
+    </h2>
+    <div class="bloco">
+      <p>Os vídeos mais recentes, direto do perfil do Dr. Ranieri.</p>
+      <a class="elo" href="https://www.instagram.com/dr.ranieri/" target="_blank" rel="noopener">Seguir @dr.ranieri</a>
+    </div>
+    <div class="insta__feed" data-instagram data-feed="" data-exemplo="../assets/instagram/exemplo.json" data-quantos="6">
+      <ul class="insta__lista" data-instagram-lista></ul>
+      <template data-instagram-modelo><li><a data-link><img data-foto alt="" width="540" height="960" data-slop-allow="broken-image"></a></li></template>
+    </div>
+    <p class="nota">Exemplo com capas de Reels dele. Com o feed ligado, aqui entram sozinhos os seis vídeos mais recentes do perfil.</p>
+  </section>
+
+  <section class="assinatura" id="agendar">
+    <img class="assinatura__logo" src="../assets/marca/logo-champanhe.png" alt="Clínica Ranieri" width="148" height="120" loading="lazy">
+    <p class="assinatura__frase">Saúde por inteiro. Para viver melhor.</p>
+    <a class="btn" href="https://wa.me/5511000000000?text=Ol%C3%A1%2C%20quero%20agendar%20uma%20avalia%C3%A7%C3%A3o" target="_blank" rel="noopener">Agendar avaliação</a>
+    <p class="legal">A conversa começa no WhatsApp, com gente do outro lado.</p>
+  </section>
+
+</main>
+
+<footer class="rodape grade">
+  <div class="rodape__col">
+    <p class="rodape__titulo">Clínica Ranieri</p>
+    <p>Itaim Bibi, São Paulo</p>
+    <p><a href="https://wa.me/5511000000000?text=Ol%C3%A1%2C%20quero%20agendar%20uma%20avalia%C3%A7%C3%A3o" target="_blank" rel="noopener">WhatsApp (11) 0000-0000</a></p>
+  </div>
+  <div class="rodape__col">
+    <p class="rodape__titulo">Páginas</p>
+    <ul class="rodape__nav">
+      <li><a href="metodo.html">O método</a></li>
+      <li><a href="medico.html">O médico</a></li>
+      <li><a href="servicos.html">Serviços</a></li>
+      <li><a href="atendimento.html">Atendimento</a></li>
+    </ul>
+  </div>
+  <div class="rodape__col">
+    <p class="rodape__titulo">Serviços</p>
+    <ul class="rodape__nav">
+      <li><a href="emagrecimento.html">Emagrecimento e composição corporal</a></li>
+      <li><a href="avaliacao-hormonal.html">Avaliação hormonal</a></li>
+      <li><a href="lipedema.html">Lipedema</a></li>
+      <li><a href="check-up.html">Check-up</a></li>
+    </ul>
+  </div>
+  <div class="rodape__col">
+    <p class="rodape__titulo">Instagram</p>
+    <ul class="rodape__nav">
+      <li><a href="https://www.instagram.com/dr.ranieri/" target="_blank" rel="noopener">@dr.ranieri</a></li>
+      <li><a href="https://www.instagram.com/clinica_rnl/" target="_blank" rel="noopener">@clinica_rnl</a></li>
+    </ul>
+  </div>
+  <div class="rodape__legal legal">
+    <span>Diretor Técnico: Dr. Ranieri Paiva · CRM-SP 253.807</span>
+    <span>Política de privacidade</span>
+    <a class="vitamina" href="https://vitaminapublicitaria.com.br/" target="_blank" rel="noopener" aria-label="Site feito pela Vitamina Publicitária">Site por <svg class="vitamina__marca" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 8069 1609" aria-hidden="true" focusable="false"><path fill="currentColor" transform="translate(5 1587) scale(1 -1)" d="M1168 1118 784 0H376L-5 1118H370L580 348H592L798 1118Z"/><path fill="currentColor" transform="translate(1065 1587) scale(1 -1)" d="M84 0V1118H440V0ZM261 1246Q186 1246 132.0 1296.0Q78 1346 78 1417Q78 1488 132.0 1537.5Q186 1587 261 1587Q337 1587 390.5 1537.5Q444 1488 444 1417Q444 1346 390.5 1296.0Q337 1246 261 1246Z"/><path fill="currentColor" transform="translate(1486 1587) scale(1 -1)" d="M714 1118V855H10V1118ZM157 1384H512V352Q512 307 534.0 284.5Q556 262 603 262Q621 262 644.5 266.0Q668 270 681 274L734 16Q674 -1 622.5 -8.5Q571 -16 521 -16Q343 -16 250.0 68.5Q157 153 157 312Z"/><path fill="currentColor" transform="translate(2139 1587) scale(1 -1)" d="M400 -20Q293 -20 209.5 16.5Q126 53 79.0 126.0Q32 199 32 310Q32 403 64.5 467.0Q97 531 154.5 571.0Q212 611 287.0 632.5Q362 654 447 660Q542 669 600.0 678.0Q658 687 684.5 706.0Q711 725 711 759V764Q711 819 673.0 850.0Q635 881 569 881Q498 881 455.5 850.0Q413 819 401 766L74 777Q88 879 148.5 959.5Q209 1040 315.5 1086.0Q422 1132 573 1132Q679 1132 769.0 1107.0Q859 1082 926.0 1034.0Q993 986 1030.0 917.0Q1067 848 1067 760V0H732V157H724Q693 99 647.0 60.0Q601 21 539.5 0.5Q478 -20 400 -20ZM509 214Q566 214 612.5 237.5Q659 261 686.5 302.0Q714 343 714 398V503Q699 495 677.5 488.5Q656 482 630.0 476.0Q604 470 577.5 466.0Q551 462 527 458Q476 451 440.5 433.5Q405 416 387.0 390.0Q369 364 369 327Q369 272 408.0 243.0Q447 214 509 214Z"/><path fill="currentColor" transform="translate(3187 1587) scale(1 -1)" d="M84 0V1118H421V912H434Q469 1014 552.5 1073.0Q636 1132 750 1132Q867 1132 950.0 1072.0Q1033 1012 1054 912H1066Q1098 1011 1189.0 1071.5Q1280 1132 1404 1132Q1562 1132 1661.0 1031.0Q1760 930 1760 753V0H1404V671Q1404 754 1361.0 798.0Q1318 842 1250 842Q1177 842 1135.0 794.5Q1093 747 1093 667V0H751V675Q751 752 709.0 797.0Q667 842 598 842Q551 842 515.5 819.5Q480 797 460.0 757.0Q440 717 440 661V0Z"/><path fill="currentColor" transform="translate(4929 1587) scale(1 -1)" d="M84 0V1118H440V0ZM261 1246Q186 1246 132.0 1296.0Q78 1346 78 1417Q78 1488 132.0 1537.5Q186 1587 261 1587Q337 1587 390.5 1537.5Q444 1488 444 1417Q444 1346 390.5 1296.0Q337 1246 261 1246Z"/><path fill="currentColor" transform="translate(5351 1587) scale(1 -1)" d="M440 637V0H84V1118H436V912H445Q483 1014 566.5 1073.0Q650 1132 774 1132Q892 1132 979.0 1079.5Q1066 1027 1114.0 932.5Q1162 838 1162 712V0H806V642Q806 735 759.0 787.5Q712 840 627 840Q571 840 529.0 816.0Q487 792 463.5 746.5Q440 701 440 637Z"/><path fill="currentColor" transform="translate(6494 1587) scale(1 -1)" d="M400 -20Q293 -20 209.5 16.5Q126 53 79.0 126.0Q32 199 32 310Q32 403 64.5 467.0Q97 531 154.5 571.0Q212 611 287.0 632.5Q362 654 447 660Q542 669 600.0 678.0Q658 687 684.5 706.0Q711 725 711 759V764Q711 819 673.0 850.0Q635 881 569 881Q498 881 455.5 850.0Q413 819 401 766L74 777Q88 879 148.5 959.5Q209 1040 315.5 1086.0Q422 1132 573 1132Q679 1132 769.0 1107.0Q859 1082 926.0 1034.0Q993 986 1030.0 917.0Q1067 848 1067 760V0H732V157H724Q693 99 647.0 60.0Q601 21 539.5 0.5Q478 -20 400 -20ZM509 214Q566 214 612.5 237.5Q659 261 686.5 302.0Q714 343 714 398V503Q699 495 677.5 488.5Q656 482 630.0 476.0Q604 470 577.5 466.0Q551 462 527 458Q476 451 440.5 433.5Q405 416 387.0 390.0Q369 364 369 327Q369 272 408.0 243.0Q447 214 509 214Z"/><path fill="var(--vitamina-ponto, #19b8ae)" transform="translate(7543 1587) scale(1 -1)" d="M335 -22Q254 -22 199.0 32.5Q144 87 144 167Q144 247 199.0 301.5Q254 356 335 356Q416 356 471.0 301.5Q526 247 526 167Q526 87 471.0 32.5Q416 -22 335 -22Z"/></svg></a>
+  </div>
+</footer>
+
+<div class="agendar-fixo" data-agendar-fixo><a class="btn" href="https://wa.me/5511000000000?text=Ol%C3%A1%2C%20quero%20agendar%20uma%20avalia%C3%A7%C3%A3o" target="_blank" rel="noopener">Agendar avaliação</a></div>
+
+<script src="../assets/site.js?v=25"></script>
+<script src="../assets/a.js?v=25"></script>
+<script src="../assets/instagram.js?v=25" defer></script>
+</body>
+</html>
