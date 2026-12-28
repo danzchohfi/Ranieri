@@ -26,7 +26,7 @@
 <link rel="stylesheet" href="../assets/base.css?v=25">
 <link rel="stylesheet" href="../assets/a.css?v=25">
 <script>(function(d){var r=d.documentElement;if(/[?&]miniatura/.test(location.search)||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))return;r.className+=' mov';try{if(r.getAttribute('data-pagina')==='inicio'&&!sessionStorage.getItem('ranieri-abriu'))r.className+=' mov-abre'}catch(e){}})(document);</script>
-<link rel="stylesheet" href="../assets/movimento/movimento.css?v=29">
+<link rel="stylesheet" href="../assets/movimento/movimento.css?v=31">
 <script defer src="../assets/movimento/lib/gsap.min.js"></script>
 <script defer src="../assets/movimento/lib/ScrollTrigger.min.js"></script>
 <script defer src="../assets/movimento/lib/SplitText.min.js"></script>
@@ -34,12 +34,11 @@
 <script defer src="../assets/movimento/movimento.js?v=30"></script>
 <style>
 /* Opção A · Filme
-   A primeira tela é o vídeo do Dr. Ranieri, em tela cheia. Depois a página alterna cenas de fotografia
+   A primeira tela é a fotografia do Dr. Ranieri, em tela cheia. Depois a página alterna cenas de fotografia
    e faixas de texto, como na referência. Todo texto começa na coluna 1 e desce empilhado. */
 
-/* 1 · capa: o vídeo em tela cheia, um plano só, sem controle na tela */
+/* 1 · capa: a fotografia dele trabalhando, em tela cheia */
 .capa { background: #0E141B; }
-.capa .cena__fundo video { object-position: 70% 40%; }
 
 /* 3 · método: ele trabalhando, a luz da prateleira à esquerda */
 .metodo .cena__fundo img { object-position: 50% 40%; }
@@ -103,7 +102,6 @@
 
 /* ---------- telas menores ---------- */
 @media (max-width: 860px) {
-  .capa .cena__fundo video { object-position: 50% 30%; }
   .metodo .cena__fundo img { object-position: 50% 30%; }
   .cumpre .linhas { grid-column: 1 / -1; margin-top: var(--e5); }
   /* foto que fecha uma seção cola na foto que abre a seguinte, as duas de tela cheia */
@@ -150,10 +148,7 @@
 
   <section class="cena capa grade">
     <div class="cena__fundo">
-      <video data-fundo autoplay muted loop playsinline preload="auto" poster="../assets/video/fundo.jpg?v=25"
-        data-largo="../assets/video/fundo.mp4?v=25" data-alto="../assets/video/fundo-vertical.mp4?v=25" data-cartaz-alto="../assets/video/fundo-vertical.jpg?v=25"
-        aria-label="Vídeo do Dr. Ranieri Paiva na clínica, falando para a câmera"></video>
-      <script>(function (v) { var p = window.matchMedia('(max-width: 860px) and (orientation: portrait)').matches; if (p) v.poster = v.getAttribute('data-cartaz-alto'); v.src = v.getAttribute(p ? 'data-alto' : 'data-largo'); })(document.currentScript.previousElementSibling);</script>
+      <picture><source media="(max-width: 860px)" srcset="../assets/foto/digita-olha-g.jpg"><img src="../assets/a/trabalho-largo.jpg" alt="Dr. Ranieri Paiva no consultório, trabalhando no notebook" width="2400" height="1500" fetchpriority="high" decoding="async"></picture>
     </div>
     <h1 class="display display--abertura degrau">
       <span class="entra" style="--d:0">Saúde por inteiro.</span>

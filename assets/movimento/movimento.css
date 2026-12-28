@@ -63,7 +63,7 @@
 /* ---------- Efeitos simples de rolagem em CSS puro; sem suporte, ficam parados ---------- */
 @supports (animation-timeline: view()) {
   @keyframes mov-capa-sai { to { scale: 1.07; opacity: .5; } }
-  .mov .capa .cena__fundo video {
+  .mov .capa .cena__fundo :is(video, img) {
     animation: mov-capa-sai linear both;
     animation-timeline: view(); animation-range: exit 0% exit 100%;
   }
