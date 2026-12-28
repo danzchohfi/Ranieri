@@ -31,7 +31,7 @@
 <script defer src="../assets/movimento/lib/ScrollTrigger.min.js"></script>
 <script defer src="../assets/movimento/lib/SplitText.min.js"></script>
 <script defer src="../assets/movimento/lib/CustomEase.min.js"></script>
-<script defer src="../assets/movimento/movimento.js?v=30"></script>
+<script defer src="../assets/movimento/movimento.js?v=31"></script>
 <style>
 /* Opção A · Filme
    A primeira tela é a fotografia do Dr. Ranieri, em tela cheia. Depois a página alterna cenas de fotografia
@@ -51,6 +51,17 @@
 .quem { padding-block: var(--secao); }
 .quem__foto { grid-column: 1 / -1; aspect-ratio: 2 / 1; margin-bottom: var(--e7); }
 .quem__foto img { object-position: 50% 22%; }
+
+/* 5b · nosso espaço: o texto na margem de sempre e, abaixo, os cinco quadros da clínica presos à grade.
+   Em cima, o quadro largo (colunas 1 a 8) e a parede com o R (9 a 12), da mesma altura. Embaixo, três quadros
+   de 4 colunas em 4:5, que deixam o teto de fora e mostram a sala. O foco de cada quadro vem em --foco. */
+.espaco { padding-block: var(--secao); }
+.espaco__fotos { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; row-gap: var(--calha); margin-top: var(--e6); }
+.espaco__foto { grid-column: span 4; aspect-ratio: 4 / 5; }
+.espaco__foto--alta { aspect-ratio: 9 / 16; }
+.espaco__foto--larga { grid-column: span 8; aspect-ratio: auto; }
+.espaco__foto img { position: absolute; inset: 0; object-position: 50% var(--foco, 50%); }
+.espaco .nota { grid-column: 1 / -1; margin-top: var(--e3); }
 
 /* 6 · vídeos: o título, as setas na mesma linha do texto de apoio, e a trilha que sai pela direita */
 .videos { padding-block: var(--secao); background: var(--noite); }
@@ -109,6 +120,12 @@
   .quem { padding-block: 0 var(--e7); }
   .quem__foto { aspect-ratio: 4 / 5; margin-inline: calc(var(--borda) * -1); margin-bottom: var(--e6); }
   .quem__foto img { object-position: 50% 30%; }
+  /* nosso espaço: o primeiro quadro de borda a borda e os outros quatro aos pares, todos em 4:5 */
+  .espaco { padding-block: var(--e7); }
+  .espaco__fotos { grid-template-columns: 1fr 1fr; gap: var(--e1); margin-inline: calc(var(--borda) * -1); }
+  .espaco__foto { grid-column: auto; }
+  .espaco__foto--larga { grid-column: 1 / -1; }
+  .espaco__foto--larga, .espaco__foto--alta { aspect-ratio: 4 / 5; }
   .videos { padding-block: var(--e7); }
   .videos__setas { display: none; }
   .trilho { margin-inline: calc(var(--borda) * -1); padding-inline: var(--borda); scroll-padding-inline: var(--borda); }
@@ -242,6 +259,37 @@
       <p class="nome"><b>Dr. Ranieri Paiva</b><span class="legal">Diretor Técnico · CRM-SP 253.807</span></p>
       <a class="elo" href="medico.html">Conhecer o médico</a>
     </div>
+  </section>
+
+  <section class="espaco grade" aria-labelledby="espaco">
+    <h2 id="espaco" class="display degrau">
+      <span>Nosso espaço</span>
+    </h2>
+    <div class="bloco">
+      <p>A recepção, a sala de espera e a parede de pedra com o R da clínica. É aqui, no Itaim, que a gente recebe você.</p>
+      <a class="elo" href="atendimento.html">Como é o atendimento</a>
+    </div>
+    <div class="espaco__fotos">
+      <figure class="espaco__foto espaco__foto--larga moldura" style="--foco: 78%">
+        <picture>
+          <source media="(max-width: 860px)" srcset="../assets/clinica/espera-alto.jpg">
+          <img src="../assets/clinica/espera-largo.jpg" srcset="../assets/clinica/espera-largo-p.jpg 1200w, ../assets/clinica/espera-largo.jpg 2000w" sizes="56vw" alt="Sala de espera da Clínica Ranieri, com poltronas claras, um sofá azul e, ao fundo, a parede de pedra com o símbolo da clínica" width="2000" height="1719" loading="lazy" decoding="async">
+        </picture>
+      </figure>
+      <figure class="espaco__foto espaco__foto--alta moldura" style="--foco: 16%">
+        <img src="../assets/clinica/parede-r.jpg" srcset="../assets/clinica/parede-r-p.jpg 600w, ../assets/clinica/parede-r.jpg 1000w" sizes="(max-width: 860px) 50vw, 28vw" alt="O símbolo da Clínica Ranieri em dourado, na parede de pedra" width="1000" height="1778" loading="lazy" decoding="async">
+      </figure>
+      <figure class="espaco__foto moldura" style="--foco: 88%">
+        <img src="../assets/clinica/recepcao.jpg" srcset="../assets/clinica/recepcao-p.jpg 600w, ../assets/clinica/recepcao.jpg 1000w" sizes="(max-width: 860px) 50vw, 28vw" alt="Recepção da Clínica Ranieri, com o balcão de madeira e as poltronas claras" width="1000" height="1778" loading="lazy" decoding="async">
+      </figure>
+      <figure class="espaco__foto moldura" style="--foco: 58%">
+        <img src="../assets/clinica/janelas.jpg" srcset="../assets/clinica/janelas-p.jpg 600w, ../assets/clinica/janelas.jpg 1000w" sizes="(max-width: 860px) 50vw, 28vw" alt="Sala de espera da Clínica Ranieri junto às janelas, com o sofá azul e as poltronas claras" width="1000" height="1778" loading="lazy" decoding="async">
+      </figure>
+      <figure class="espaco__foto moldura" style="--foco: 52%">
+        <img src="../assets/clinica/balcao.jpg" srcset="../assets/clinica/balcao-p.jpg 600w, ../assets/clinica/balcao.jpg 1000w" sizes="(max-width: 860px) 50vw, 28vw" alt="Balcão da recepção da Clínica Ranieri, com o símbolo dourado na parede de pedra ao fundo" width="1000" height="1778" loading="lazy" decoding="async">
+      </figure>
+    </div>
+    <p class="nota">Exemplo com quadros tirados da gravação de novembro. Uma sessão de fotos da clínica pode substituir estes.</p>
   </section>
 
   <section class="videos grade" aria-labelledby="responde">

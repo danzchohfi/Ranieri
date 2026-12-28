@@ -69,12 +69,12 @@
     o = o || {};
     var st = { trigger: fig, start: o.em || 'top 82%', once: true };
     g.fromTo(fig, { clipPath: CORTE[de] }, {
-      clipPath: 'inset(0% 0% 0% 0%)', duration: o.d || 1.5, ease: 'desliza', scrollTrigger: st, clearProps: 'clipPath'
+      clipPath: 'inset(0% 0% 0% 0%)', duration: o.d || 1.5, delay: o.a || 0, ease: 'desliza', scrollTrigger: st, clearProps: 'clipPath'
     });
     fig._mov = { r: 0, de: de };
-    g.to(fig._mov, { r: 1, duration: o.d || 1.5, ease: 'desliza', scrollTrigger: st });
+    g.to(fig._mov, { r: 1, duration: o.d || 1.5, delay: o.a || 0, ease: 'desliza', scrollTrigger: st });
     var img = fig.querySelector('img');
-    if (img && !o.semEscala) g.from(img, { scale: 1.12, duration: (o.d || 1.5) + 0.9, ease: 'calma', scrollTrigger: st });
+    if (img && !o.semEscala) g.from(img, { scale: 1.12, duration: (o.d || 1.5) + 0.9, delay: o.a || 0, ease: 'calma', scrollTrigger: st });
   }
   /* lista com fio: o fio de cada linha é traçado e o texto chega logo atrás, em tempos desiguais */
   var PASSO = [0, 0.1, 0.17, 0.29, 0.36, 0.48];
@@ -322,6 +322,11 @@
         foto($('.quem__foto', s), 'centro', { d: 1.8, semEscala: true });
         titulo(h, { d: 1.25, s: 0.16 });
         clareia($('.destaque', s), { a: 0.2, s: 0.12 });
+      } else if (inicio && c.contains('espaco')) {       // o texto assenta primeiro; os quadros abrem um a um, cada qual de um lado e no seu tempo
+        titulo(h, { d: 1.1, s: 0.12 });
+        some(bloco, { a: 0.35, gatilho: h, em: 'top 84%' });
+        var lado = ['baixo', 'cima', 'cima', 'baixo', 'cima'], vez = [0, 0.24, 0, 0.16, 0.31];
+        $$('.espaco__foto', s).forEach(function (f, i) { foto(f, lado[i], { d: 1.5 + (i % 2) * 0.2, a: vez[i], semEscala: i > 0 }); });
       } else if (inicio && c.contains('videos')) {       // o trilho inteiro chega de uma vez, da direita
         titulo(h, { d: 1, s: 0.13 });
         g.from($('.trilho', s), { x: 90, opacity: 0, duration: 1.5, ease: 'assenta', scrollTrigger: { trigger: $('.trilho', s), start: 'top 88%', once: true } });
